@@ -40,7 +40,7 @@ npm run export                   # working copy  -> build/FixTrack_Informe_previ
 npm run export -- --release 1.0  # new version   -> exports/FixTrack_Informe_v1.0.pdf
 ```
 
-The table of contents is generated from the chapter headings (levels 1 to 3), with page numbers. A released version is never overwritten; after exporting it, add its row to `exports/README.md` and its entry to `CHANGELOG.md`.
+The table of contents is generated from the chapter headings (levels 1 to 3), with page numbers. Figures are written as an image alone in its paragraph followed by an italic caption that starts with "Figura", for example `*Figura 1. Análisis 5W2H de la problemática.*`; the export turns them into numbered figures and builds the list of figures (Índice de figuras). A released version is never overwritten; after exporting it, add its row to `exports/README.md` and its entry to `CHANGELOG.md`.
 
 ## Related repositories
 

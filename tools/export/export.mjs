@@ -62,16 +62,35 @@ function renderMermaid(source) {
   return relative(BUILD, output).replaceAll('\\', '/');
 }
 
+// Figures: an image alone in its paragraph, followed by a caption paragraph in italics that
+// starts with "Figura" (e.g. *Figura 1. Análisis 5W2H.*). On GitHub both lines show as written;
+// in the PDF they become one <figure> and the caption goes to the list of figures.
+const figures = [];
+const FIGURE = /<p><img src="([^"]+)" alt="([^"]*)"><\/p>\s*<p><em>(Figura[^<]*)<\/em><\/p>/g;
+function toFigures(html) {
+  return html.replace(FIGURE, (_, src, alt, caption) => {
+    const id = `fig-${figures.length + 1}`;
+    figures.push({ id, caption });
+    return `<figure class="figure" id="${id}"><img src="${src}" alt="${alt}"><figcaption>${caption}</figcaption></figure>`;
+  });
+}
+
 const chapters = config.chapters.map((file) => {
   const text = readFileSync(join(ROOT, 'docs', file), 'utf8');
   // Images in docs/ point to ../assets/...; the HTML lives in build/, which is also one level down.
-  return `<section class="chapter">\n${md.render(text)}</section>`;
+  return `<section class="chapter">\n${toFigures(md.render(text))}</section>`;
 });
 
 // ---------- Table of contents (with page numbers via Paged.js target-counter) ----------
 const toc = headings
   .map((h) => `<li class="toc-l${h.level}"><a href="#${h.slug}">${escapeHtml(h.title)}</a></li>`)
   .join('\n');
+
+const figureList = figures.length
+  ? `<nav class="toc lof">\n  <h2 class="toc-title">Índice de figuras</h2>\n  <ol>\n${figures
+      .map((f) => `<li class="toc-l2"><a href="#${f.id}">${f.caption}</a></li>`)
+      .join('\n')}\n  </ol>\n</nav>`
+  : '';
 
 // ---------- Assemble ----------
 const today = new Date().toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -86,6 +105,7 @@ const html = template
   .replaceAll('{{version}}', version)
   .replaceAll('{{date}}', today)
   .replace('{{toc}}', toc)
+  .replace('{{figures}}', figureList)
   .replace('{{content}}', chapters.join('\n'));
 
 const htmlPath = join(BUILD, 'report.html');

@@ -1,0 +1,16 @@
+{
+  "title": "FixTrack",
+  "subtitle": "Informe del proyecto",
+  "author": "Harold Benigno",
+  "organization": "github.com/fixtrack-pe",
+  "mode": "Desarrollado por el autor con asistencia de IA",
+  "fileName": "FixTrack_Informe",
+  "chapters": [
+    "01-introduction.md",
+    "02-requirements-elicitation.md",
+    "03-requirements-specification.md",
+    "04-software-design.md",
+    "05-implementation.md",
+    "annexes.md"
+  ]
+}

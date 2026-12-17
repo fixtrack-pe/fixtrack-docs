@@ -28,6 +28,12 @@ Los talleres pequeños de reparación de celulares y laptops de Lima no tienen u
 
 ### 1.2.2 Análisis 5W2H
 
+![Rueda 5W2H: el problema al centro y las siete preguntas alrededor](../assets/images/fig-01-5w2h.png)
+
+*Figura 1. Análisis 5W2H de la problemática.*
+
+La tabla siguiente amplía cada respuesta y cita sus fuentes.
+
 | Pregunta | Respuesta                                                                                                                               |
 |----------|-----------------------------------------------------------------------------------------------------------------------------------------|
 | Qué      | El cliente no conoce el estado de su equipo y desconfía del presupuesto y de las piezas \[C1, C3\].                                     |

@@ -1,2 +1,64 @@
 # fixtrack-docs
-FixTrack project report: requirements, UX/UI design, architecture and sprints (in Spanish).
+
+Project report of **FixTrack**, a multi-tenant web platform for phone and laptop repair shops. The report is written in Spanish; the repository files and tooling are in English.
+
+## Contents
+
+| Chapter | File |
+|---|---|
+| 1. Introducción | [docs/01-introduction.md](docs/01-introduction.md) |
+| 2. Requirements Elicitation & Analysis | [docs/02-requirements-elicitation.md](docs/02-requirements-elicitation.md) |
+| 3. Requirements Specification | [docs/03-requirements-specification.md](docs/03-requirements-specification.md) |
+| 4. Software Design | [docs/04-software-design.md](docs/04-software-design.md) |
+| 5. Implementation & Delivery | [docs/05-implementation.md](docs/05-implementation.md) |
+| Anexos | [docs/annexes.md](docs/annexes.md) |
+
+Exported PDF versions: [exports/](exports/) · Change history: [CHANGELOG.md](CHANGELOG.md)
+
+## Repository structure
+
+```
+fixtrack-docs/
+├─ docs/                Report chapters in Markdown (source of truth)
+├─ assets/              Logo and images used by the report
+├─ diagrams/
+│  ├─ structurizr/      C4 model (workspace.dsl)
+│  └─ mermaid/          Standalone Mermaid sources, if any
+├─ tools/export/        Markdown → PDF export (template, stylesheet, script)
+├─ exports/             Exported PDF versions (read-only history)
+├─ CHANGELOG.md
+└─ README.md
+```
+
+## Exporting the report to PDF
+
+Requirements: Node.js 20 or newer.
+
+```bash
+npm install                      # once
+npm run export                   # working copy  -> build/FixTrack_Informe_preview.pdf
+npm run export -- --release 1.0  # new version   -> exports/FixTrack_Informe_v1.0.pdf
+```
+
+The table of contents is generated from the chapter headings (levels 1 to 3), with page numbers. A released version is never overwritten; after exporting it, add its row to `exports/README.md` and its entry to `CHANGELOG.md`.
+
+## Related repositories
+
+| Repository | Content |
+|---|---|
+| [fixtrack-landing](https://github.com/fixtrack-pe/fixtrack-landing) | Landing page |
+| [fixtrack-frontend](https://github.com/fixtrack-pe/fixtrack-frontend) | Web application for shops and customers |
+| [fixtrack-api](https://github.com/fixtrack-pe/fixtrack-api) | RESTful API and background jobs |
+| fixtrack-docs | This report |
+
+## Development with AI assistance
+
+FixTrack is developed by its author with the assistance of an AI coding assistant (Claude). The AI proposes content and code; the author reviews, understands, corrects and approves every change before committing it. Nothing is merged without that review. The way AI is used, and the rules that apply to it, are described in section 1.4.5 of the report.
+
+## Author
+
+Harold Benigno · [github.com/fixtrack-pe](https://github.com/fixtrack-pe)
+
+## License
+
+[MIT](LICENSE)

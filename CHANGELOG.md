@@ -10,3 +10,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Repository structure: five chapters plus annexes in `docs/`, `assets/`, `diagrams/` and `exports/`.
 - PDF export tooling (`npm run export`) with cover page, table of contents with page numbers and page footer.
+- Chapter 1, Introducción: project summary, problem statement (5W2H and success metrics), project decisions and project setup (repositories, Jira, Scrum, sprint length, AI-assisted development).
+- Annex A, Fuentes: sources cited in the report.
+

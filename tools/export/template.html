@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>{{title}} · {{subtitle}}</title>
+<link rel="stylesheet" href="../tools/export/print.css">
+</head>
+<body>
+
+<section class="cover">
+  <img class="cover-logo" src="../assets/fixtrack-logo-dark.svg" alt="FixTrack">
+  <h1 class="cover-title">{{subtitle}}</h1>
+  <div class="cover-line"></div>
+  <dl class="cover-meta">
+    <dt>Autor</dt><dd>{{author}}</dd>
+    <dt>Organización</dt><dd>{{organization}}</dd>
+    <dt>Versión</dt><dd>{{version}}</dd>
+    <dt>Fecha</dt><dd>{{date}}</dd>
+    <dt>Modalidad</dt><dd>{{mode}}</dd>
+  </dl>
+</section>
+
+<nav class="toc">
+  <h2 class="toc-title">Contenido</h2>
+  <ol>
+{{toc}}
+  </ol>
+</nav>
+
+{{content}}
+
+</body>
+</html>

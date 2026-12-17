@@ -2,4 +2,33 @@
 
 ## A Fuentes
 
-> Pendiente.
+S1–S33 y los temas C1–C6 provienen de la investigación documental (lista completa en ese documento). S34–S53 se consultaron entre el 14 y el 16 de diciembre de 2026.
+
+| ID       | Fuente                                                                                                                                                                 |
+|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| S3       | Mobile Time — Erestel 2025 para OSIPTEL: smartphones en hogares. mobiletime.la                                                                                         |
+| S4       | Gestión — Las Malvinas en reinvención. gestion.pe                                                                                                                      |
+| S8       | Reparatec — Términos y Condiciones del Servicio. reparatec.pe/terminos                                                                                                 |
+| S14, S15 | Perú Hardware y Foros Perú — talleres en Wilson (2016, 2018)                                                                                                           |
+| S19      | UNITEC/CEUTEC — Procesos en tiendas de reparación de celulares (Honduras, 2024)                                                                                        |
+| S21      | GetApp — RepairDesk: precio desde 99 USD/mes                                                                                                                           |
+| S29      | NIST SP 800-63B-4 — Authenticators. pages.nist.gov/800-63-4/sp800-63b/authenticators                                                                                   |
+| S31, S32 | Ley 29733 (Protección de Datos Personales) y Ley 29571 (Código del Consumidor)                                                                                         |
+| S34      | OWASP Top 10:2025 — Introduction (lista A01–A10). top10.owasp.org/2025                                                                                                 |
+| S35      | OWASP Application Security Verification Standard 5.0.0 (mayo 2025). github.com/OWASP/ASVS                                                                              |
+| S36      | OWASP API Security Top 10 2023. owasp.org/API-Security/editions/2023                                                                                                   |
+| S37      | OWASP Password Storage Cheat Sheet. cheatsheetseries.owasp.org                                                                                                         |
+| S38      | OWASP File Upload Cheat Sheet y ASVS 5.0 capítulo V12 (Files and Resources). cheatsheetseries.owasp.org · github.com/OWASP/ASVS                                        |
+| S39      | OWASP Multi-Tenant Application Security Cheat Sheet (citado vía análisis secundarios) y ASVS 5.0 V8.4.1                                                                |
+| S40      | Meta — Pricing on the WhatsApp Business Platform. developers.facebook.com/documentation/business-messaging/whatsapp/pricing                                            |
+| S41      | Scrum.org — What is a Sprint in Scrum; 5 misconceptions about Scrum's Sprint event (Guía Scrum 2020)                                                                   |
+| S42      | IETF RFC 9457 — Problem Details for HTTP APIs                                                                                                                          |
+| S43      | AWS Well-Architected SaaS Lens — SEC 1: tenant context. wa.aws.amazon.com                                                                                              |
+| S44      | Invent — WhatsApp template pricing in Peru (tarifas de Meta desde el 1/10/2026). useinvent.com/whatsapp-pricing/peru · fuente secundaria                               |
+| S47      | Meta — WhatsApp Cloud API Get Started (número de prueba, hasta 5 destinatarios). developers.facebook.com                                                               |
+| S48      | Microsoft — Azure for Students; Azure free services; PostgreSQL Flexible Server con cuenta gratuita; plan F1 de App Service. azure.microsoft.com · learn.microsoft.com |
+| S49      | Microsoft — Azure Static Web Apps: precios, planes y cuotas. azure.microsoft.com · learn.microsoft.com                                                                 |
+| S50      | MITRE / CISA — 2025 CWE Top 25 Most Dangerous Software Weaknesses. cwe.mitre.org/top25                                                                                 |
+| S51      | OWASP Top 10 Proactive Controls 2024. owasp.org/www-project-proactive-controls                                                                                         |
+| S52      | OWASP Developer Guide — lista de proyectos Top 10 estables (incluye Top 10 CI/CD Security Risks). devguide.owasp.org                                                   |
+| S53      | GitHub Docs — How use of GitHub Actions is measured. docs.github.com                                                                                                   |

@@ -48,7 +48,7 @@ md.renderer.rules.fence = (tokens, idx, options, env, self) => {
   const token = tokens[idx];
   if (token.info.trim() !== 'mermaid') return defaultFence(tokens, idx, options, env, self);
   const svg = renderMermaid(token.content);
-  return `<figure class="diagram"><img src="${svg}" alt="Diagrama"></figure>\n`;
+  return `<figure class="diagram"><img src="${svg}" alt="Diagrama"></figure>`;
 };
 
 function renderMermaid(source) {
@@ -66,7 +66,8 @@ function renderMermaid(source) {
 // starts with "Figura" (e.g. *Figura 1. Análisis 5W2H.*). On GitHub both lines show as written;
 // in the PDF they become one <figure> and the caption goes to the list of figures.
 const figures = [];
-const FIGURE = /<p><img src="([^"]+)" alt="([^"]*)"><\/p>\s*<p><em>(Figura[^<]*)<\/em><\/p>/g;
+// Mermaid diagrams followed by a "Figura" caption are numbered the same way.
+const FIGURE = /(?:<p>|<figure class="diagram">)<img src="([^"]+)" alt="([^"]*)">(?:<\/p>|<\/figure>)\s*<p><em>(Figura[^<]*)<\/em><\/p>/g;
 function toFigures(html) {
   return html.replace(FIGURE, (_, src, alt, caption) => {
     const id = `fig-${figures.length + 1}`;

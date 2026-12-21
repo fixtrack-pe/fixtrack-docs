@@ -9,8 +9,9 @@ Project report of **FixTrack**, a multi-tenant web platform for phone and laptop
 | 1. Introducción | [docs/01-introduction.md](docs/01-introduction.md) |
 | 2. Requirements Elicitation & Analysis | [docs/02-requirements-elicitation.md](docs/02-requirements-elicitation.md) |
 | 3. Requirements Specification | [docs/03-requirements-specification.md](docs/03-requirements-specification.md) |
-| 4. Software Design | [docs/04-software-design.md](docs/04-software-design.md) |
-| 5. Implementation & Delivery | [docs/05-implementation.md](docs/05-implementation.md) |
+| 4. Product Design | [docs/04-product-design.md](docs/04-product-design.md) |
+| 5. Software Design | [docs/05-software-design.md](docs/05-software-design.md) |
+| 6. Implementation & Delivery | [docs/06-implementation.md](docs/06-implementation.md) |
 | Anexos | [docs/annexes.md](docs/annexes.md) |
 
 Exported PDF versions: [exports/](exports/) · Change history: [CHANGELOG.md](CHANGELOG.md)

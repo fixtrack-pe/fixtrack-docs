@@ -9,8 +9,9 @@
     "01-introduction.md",
     "02-requirements-elicitation.md",
     "03-requirements-specification.md",
-    "04-software-design.md",
-    "05-implementation.md",
+    "04-product-design.md",
+    "05-software-design.md",
+    "06-implementation.md",
     "annexes.md"
   ]
 }

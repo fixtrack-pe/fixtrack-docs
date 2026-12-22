@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A3-movil – Órdenes móvil (Wireframe)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --wf-bg: #ffffff;
+      --wf-surface: #f5f5f5;
+      --wf-surface-alt: #ebebeb;
+      --wf-border: #bdbdbd;
+      --wf-border-strong: #424242;
+      --wf-text-primary: #1a1a1a;
+      --wf-text-secondary: #525252;
+      --wf-solid: #2b2b2b;
+      --wf-on-solid: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--wf-surface);
+      color: var(--wf-text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 390px;
+      min-height: 844px;
+      margin: 0 auto;
+      background-color: var(--wf-bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border-left: 1px solid var(--wf-border);
+      border-right: 1px solid var(--wf-border);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+
+    /* Top App Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 60px;
+      padding: 8px 16px;
+      background-color: var(--wf-bg);
+      border-bottom: 1.5px solid var(--wf-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-placeholder {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--wf-border-strong);
+      background-color: var(--wf-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--wf-text-primary);
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--wf-text-primary);
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--wf-border);
+      background-color: var(--wf-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--wf-text-primary);
+      cursor: pointer;
+    }
+
+    .avatar-placeholder {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--wf-border-strong);
+      background-color: var(--wf-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--wf-text-primary);
+    }
+
+    /* Filter Chips */
+    .filters-scroll {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--wf-surface-alt);
+      scrollbar-width: none;
+    }
+
+    .filters-scroll::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--wf-border);
+      background-color: var(--wf-bg);
+      color: var(--wf-text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .filter-chip.is-selected {
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+      border-color: var(--wf-solid);
+      font-weight: 600;
+    }
+
+    /* Order Cards List */
+    .content {
+      padding: 16px 16px 152px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .order-card {
+      background-color: var(--wf-surface);
+      border: 1.5px solid var(--wf-border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mono-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--wf-border-strong);
+      background-color: var(--wf-bg);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+      white-space: nowrap;
+    }
+
+    .device-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--wf-text-primary);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--wf-text-secondary);
+      padding-top: 8px;
+      border-top: 1px solid var(--wf-border);
+    }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      bottom: 84px;
+      right: calc(50% - 195px + 16px);
+      height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--wf-solid);
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      z-index: 25;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 390px;
+      height: 68px;
+      background-color: var(--wf-surface);
+      border-top: 1.5px solid var(--wf-border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px;
+      z-index: 30;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--wf-text-secondary);
+      cursor: pointer;
+    }
+
+    .nav-item.is-selected {
+      color: var(--wf-text-primary);
+      font-weight: 700;
+    }
+
+    .nav-pill {
+      width: 52px;
+      height: 28px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-item.is-selected .nav-pill {
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <div class="logo-placeholder" aria-label="Logo del taller">TE</div>
+        <h1 class="page-title">Órdenes</h1>
+      </div>
+      <div class="top-bar-actions">
+        <button type="button" class="icon-btn" aria-label="Buscar orden">
+          <span class="material-symbols-outlined">search</span>
+        </button>
+        <div class="avatar-placeholder" aria-label="Usuario Jorge Huamán">JH</div>
+      </div>
+    </header>
+
+    <div class="filters-scroll" role="group" aria-label="Filtrar por estado">
+      <button type="button" class="filter-chip is-selected">Todas (12)</button>
+      <button type="button" class="filter-chip">Recibido</button>
+      <button type="button" class="filter-chip">En diagnóstico</button>
+      <button type="button" class="filter-chip">Esperando aprobación (3)</button>
+      <button type="button" class="filter-chip">En reparación</button>
+      <button type="button" class="filter-chip">Listo para recoger (2)</button>
+      <button type="button" class="filter-chip">Por devolver</button>
+    </div>
+
+    <main class="content">
+      <article class="order-card">
+        <div class="card-top">
+          <span class="mono-code">7K2M-9QXA-C4RB1</span>
+          <span class="status-chip">
+            <span class="material-symbols-outlined" style="font-size: 15px;">hourglass_top</span>
+            Esperando aprobación
+          </span>
+        </div>
+        <h2 class="device-name">Samsung Galaxy A54</h2>
+        <div class="card-meta">
+          <span>Lucía Torres</span>
+          <span>Hoy, 11:00 a. m.</span>
+        </div>
+      </article>
+
+      <article class="order-card">
+        <div class="card-top">
+          <span class="mono-code">9P4L-2MNV-B8ZT3</span>
+          <span class="status-chip">
+            <span class="material-symbols-outlined" style="font-size: 15px;">build</span>
+            En reparación
+          </span>
+        </div>
+        <h2 class="device-name">iPhone 13</h2>
+        <div class="card-meta">
+          <span>Carlos Mendoza</span>
+          <span>Hoy, 10:25 a. m.</span>
+        </div>
+      </article>
+
+      <article class="order-card">
+        <div class="card-top">
+          <span class="mono-code">3F8W-6YKP-D1QR5</span>
+          <span class="status-chip">
+            <span class="material-symbols-outlined" style="font-size: 15px;">inbox</span>
+            Recibido
+          </span>
+        </div>
+        <h2 class="device-name">Lenovo IdeaPad 3</h2>
+        <div class="card-meta">
+          <span>Andrea Quispe</span>
+          <span>Hoy, 9:40 a. m.</span>
+        </div>
+      </article>
+
+      <article class="order-card">
+        <div class="card-top">
+          <span class="mono-code">5N1R-8HXC-F7WM2</span>
+          <span class="status-chip">
+            <span class="material-symbols-outlined" style="font-size: 15px;">inventory_2</span>
+            Listo para recoger
+          </span>
+        </div>
+        <h2 class="device-name">Xiaomi Redmi Note 12</h2>
+        <div class="card-meta">
+          <span>Miguel Paredes</span>
+          <span>Ayer, 5:15 p. m.</span>
+        </div>
+      </article>
+
+      <article class="order-card">
+        <div class="card-top">
+          <span class="mono-code">4P9N-2WKL-M8TY3</span>
+          <span class="status-chip">
+            <span class="material-symbols-outlined" style="font-size: 15px;">search</span>
+            En diagnóstico
+          </span>
+        </div>
+        <h2 class="device-name">MacBook Air M1</h2>
+        <div class="card-meta">
+          <span>Sofía Vargas</span>
+          <span>Ayer, 3:10 p. m.</span>
+        </div>
+      </article>
+    </main>
+
+    <button type="button" class="fab">
+      <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+      Nueva orden
+    </button>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-item is-selected" aria-current="page">
+        <span class="nav-pill">
+          <span class="material-symbols-outlined filled">assignment</span>
+        </span>
+        <span>Órdenes</span>
+      </button>
+      <button type="button" class="nav-item">
+        <span class="nav-pill">
+          <span class="material-symbols-outlined">add_circle</span>
+        </span>
+        <span>Nueva orden</span>
+      </button>
+      <button type="button" class="nav-item">
+        <span class="nav-pill">
+          <span class="material-symbols-outlined">settings</span>
+        </span>
+        <span>Configuración</span>
+      </button>
+      <button type="button" class="nav-item">
+        <span class="nav-pill">
+          <span class="material-symbols-outlined">badge</span>
+        </span>
+        <span>Personal</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L1 – Landing page FixTrack (Wireframe)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --wf-bg: #ffffff;
+      --wf-surface: #f5f5f5;
+      --wf-surface-alt: #ebebeb;
+      --wf-surface-highlight: #e0e0e0;
+      --wf-border: #bdbdbd;
+      --wf-border-strong: #424242;
+      --wf-text-primary: #1a1a1a;
+      --wf-text-secondary: #525252;
+      --wf-text-muted: #757575;
+      --wf-solid: #2b2b2b;
+      --wf-on-solid: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--wf-bg);
+      color: var(--wf-text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 22px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-filled {
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+      border: 1.5px solid var(--wf-solid);
+    }
+
+    .btn-outlined {
+      background-color: var(--wf-bg);
+      color: var(--wf-text-primary);
+      border: 1.5px solid var(--wf-border-strong);
+    }
+
+    .btn-text {
+      background-color: transparent;
+      color: var(--wf-text-primary);
+      border: 1.5px solid transparent;
+      padding: 0 12px;
+      text-decoration: underline;
+    }
+
+    /* 1. Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--wf-bg);
+      border-bottom: 1.5px solid var(--wf-border);
+    }
+
+    .header-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-placeholder {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1.5px dashed var(--wf-border-strong);
+      background-color: var(--wf-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-placeholder svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      stroke: var(--wf-border);
+      stroke-width: 1;
+    }
+
+    .logo-placeholder span {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--wf-text-secondary);
+      background: var(--wf-surface);
+      padding: 1px 2px;
+      z-index: 1;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--wf-text-primary);
+      letter-spacing: -0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--wf-text-secondary);
+      text-decoration: none;
+      padding: 8px 4px;
+    }
+
+    .nav-link:hover {
+      color: var(--wf-text-primary);
+      text-decoration: underline;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--wf-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle .is-active {
+      font-weight: 700;
+      color: var(--wf-text-primary);
+      text-decoration: underline;
+    }
+
+    .lang-toggle .sep {
+      color: var(--wf-border);
+    }
+
+    /* 2. Hero Section */
+    .hero-section {
+      padding: 64px 0 72px;
+      border-bottom: 1.5px solid var(--wf-surface-alt);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-headline {
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 52px;
+      letter-spacing: -0.6px;
+      color: var(--wf-text-primary);
+      margin-bottom: 16px;
+    }
+
+    .hero-subheadline {
+      font-size: 18px;
+      line-height: 28px;
+      color: var(--wf-text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .video-placeholder {
+      width: 100%;
+      height: 360px;
+      border-radius: 14px;
+      border: 2px dashed var(--wf-border-strong);
+      background-color: var(--wf-surface);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .video-placeholder svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      stroke: var(--wf-surface-highlight);
+      stroke-width: 1.5;
+    }
+
+    .play-badge {
+      position: relative;
+      z-index: 1;
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background-color: var(--wf-bg);
+      border: 2px solid var(--wf-border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--wf-text-primary);
+    }
+
+    .play-badge .material-symbols-outlined {
+      font-size: 32px;
+    }
+
+    .video-caption {
+      position: relative;
+      z-index: 1;
+      background-color: var(--wf-bg);
+      border: 1px solid var(--wf-border);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--wf-text-secondary);
+      letter-spacing: 0.4px;
+    }
+
+    /* Section Header Common */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background-color: var(--wf-surface);
+      border-top: 1.5px solid var(--wf-border);
+      border-bottom: 1.5px solid var(--wf-border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 40px;
+      color: var(--wf-text-primary);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--wf-text-secondary);
+    }
+
+    /* 3. Segment Tabs & Benefit Cards */
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 24px;
+      background-color: var(--wf-surface-alt);
+      border: 1.5px solid var(--wf-border);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 0 24px;
+      border-radius: 20px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--wf-text-secondary);
+      cursor: pointer;
+    }
+
+    .tab-btn.is-active {
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+    }
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.is-active {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .benefit-card {
+      background-color: var(--wf-surface);
+      border: 1.5px solid var(--wf-border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .benefit-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: var(--wf-bg);
+      border: 1.5px solid var(--wf-border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--wf-text-primary);
+    }
+
+    .benefit-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+    }
+
+    .benefit-desc {
+      font-size: 14px;
+      color: var(--wf-text-secondary);
+    }
+
+    /* 4. Cómo funciona (3 numbered steps) */
+    .step-card {
+      background-color: var(--wf-bg);
+      border: 1.5px solid var(--wf-border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--wf-text-secondary);
+    }
+
+    /* 5. App Screenshot Placeholder (Laptop + Phone) */
+    .showcase-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 32px;
+      padding: 16px 0;
+    }
+
+    .laptop-frame {
+      width: 720px;
+      border-radius: 14px;
+      border: 2px solid var(--wf-border-strong);
+      background-color: var(--wf-bg);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .laptop-topbar {
+      height: 36px;
+      background-color: var(--wf-surface-alt);
+      border-bottom: 1.5px solid var(--wf-border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--wf-border-strong);
+    }
+
+    .laptop-url {
+      margin-left: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--wf-text-secondary);
+    }
+
+    .laptop-screen {
+      height: 360px;
+      background-color: var(--wf-surface);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 16px;
+    }
+
+    .mock-rail {
+      background-color: var(--wf-bg);
+      border: 1.5px dashed var(--wf-border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 6px;
+      gap: 12px;
+    }
+
+    .mock-rail-item {
+      width: 36px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: var(--wf-surface-alt);
+      border: 1px solid var(--wf-border);
+    }
+
+    .mock-main {
+      background-color: var(--wf-bg);
+      border: 1.5px dashed var(--wf-border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mock-bar {
+      height: 28px;
+      width: 45%;
+      border-radius: 6px;
+      background-color: var(--wf-surface-alt);
+    }
+
+    .mock-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .mock-row {
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--wf-border);
+      background-color: var(--wf-surface);
+    }
+
+    .phone-frame {
+      width: 240px;
+      border-radius: 24px;
+      border: 2px solid var(--wf-border-strong);
+      background-color: var(--wf-bg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .phone-notch {
+      width: 72px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--wf-surface-alt);
+      border: 1px solid var(--wf-border);
+      margin: 0 auto 4px;
+    }
+
+    .phone-screen {
+      height: 330px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--wf-border);
+      background-color: var(--wf-surface);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phone-card {
+      background-color: var(--wf-bg);
+      border: 1px solid var(--wf-border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--wf-text-secondary);
+    }
+
+    .phone-timeline {
+      flex: 1;
+      background-color: var(--wf-bg);
+      border: 1px solid var(--wf-border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tl-line {
+      height: 14px;
+      border-radius: 4px;
+      background-color: var(--wf-surface-alt);
+    }
+
+    /* 6. FAQ Accordion */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background-color: var(--wf-surface);
+      border: 1.5px solid var(--wf-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 20px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      padding: 0 20px 16px;
+      font-size: 14px;
+      color: var(--wf-text-secondary);
+      line-height: 21px;
+      display: none;
+    }
+
+    .faq-item.is-open .faq-answer {
+      display: block;
+    }
+
+    /* 7. Final CTA Band */
+    .cta-band {
+      background-color: var(--wf-surface-alt);
+      border-top: 1.5px solid var(--wf-border);
+      border-bottom: 1.5px solid var(--wf-border);
+      padding: 56px 0;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--wf-text-primary);
+      margin-bottom: 10px;
+    }
+
+    .cta-desc {
+      font-size: 16px;
+      color: var(--wf-text-secondary);
+      margin-bottom: 24px;
+    }
+
+    /* 8. Footer */
+    .site-footer {
+      background-color: var(--wf-bg);
+      padding: 36px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-link {
+      font-size: 13px;
+      color: var(--wf-text-secondary);
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+      color: var(--wf-text-primary);
+    }
+
+    .footer-origin {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="logo-placeholder" aria-label="Logo FixTrack">
+          <svg viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="0" x2="40" y2="40" />
+            <line x1="40" y1="0" x2="0" y2="40" />
+          </svg>
+          <span>LOGO</span>
+        </div>
+        <span class="brand-name">FixTrack</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#beneficios" class="nav-link">Beneficios</a>
+        <a href="#como-funciona" class="nav-link">Cómo funciona</a>
+        <a href="#preguntas" class="nav-link">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+          <span class="is-active">ES</span>
+          <span class="sep">|</span>
+          <span>EN</span>
+        </button>
+        <button type="button" class="btn btn-outlined">Iniciar sesión</button>
+        <button type="button" class="btn btn-filled">Registrar mi taller</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-headline">
+            Tus clientes siempre saben cómo va su reparación
+          </h1>
+          <p class="hero-subheadline">
+            Organiza las órdenes de tu taller, envía presupuestos claros y manda avisos automáticos por WhatsApp para evitar llamadas repetidas.
+          </p>
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-filled">Registrar mi taller gratis</button>
+            <a href="#como-funciona" class="btn btn-text">Ver cómo funciona</a>
+          </div>
+        </div>
+
+        <div class="video-placeholder" aria-label="Video de demostración en bucle">
+          <svg viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="0" x2="600" y2="360" />
+            <line x1="600" y1="0" x2="0" y2="360" />
+          </svg>
+          <div class="play-badge">
+            <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+          </div>
+          <div class="video-caption">VIDEO EN BUCLE · DEMOSTRACIÓN DE FIXTRACK</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Segment Tabs -->
+    <section id="beneficios" class="section">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Pensado para tu taller y tus clientes</h2>
+          <p class="section-subtitle">
+            Menos mensajes preguntando "¿ya está listo?" y más confianza en cada entrega.
+          </p>
+        </header>
+
+        <div class="tabs-bar">
+          <div class="segmented-control" role="tablist" aria-label="Beneficios por segmento">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="talleres">
+              Para talleres
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="clientes">
+              Para clientes
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel: Para talleres -->
+        <div id="panel-talleres" class="tab-panel is-active" role="tabpanel">
+          <article class="benefit-card">
+            <div class="benefit-icon">
+              <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+            </div>
+            <h3 class="benefit-title">Órdenes con fotos de ingreso</h3>
+            <p class="benefit-desc">Registra rayones, accesorios y fallas al recibir el equipo en menos de un minuto.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">
+              <span class="material-symbols-outlined" aria-hidden="true">request_quote</span>
+            </div>
+            <h3 class="benefit-title">Presupuestos aprobados en un toque</h3>
+            <p class="benefit-desc">Envía el detalle en soles y recibe la aprobación del cliente sin malentendidos.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">
+              <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            </div>
+            <h3 class="benefit-title">Avisos por WhatsApp y correo</h3>
+            <p class="benefit-desc">Tu cliente recibe su enlace único cuando ingresa, al cotizar y cuando está listo.</p>
+          </article>
+        </div>
+
+        <!-- Panel: Para clientes -->
+        <div id="panel-clientes" class="tab-panel" role="tabpanel">
+          <article class="benefit-card">
+            <div class="benefit-icon">
+              <span class="material-symbols-outlined" aria-hidden="true">qr_code_scanner</span>
+            </div>
+            <h3 class="benefit-title">Seguimiento sin crear cuenta</h3>
+            <p class="benefit-desc">Consulta el estado real de tu equipo con tu código o escaneando el QR.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">
+              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+            </div>
+            <h3 class="benefit-title">Presupuesto claro antes de reparar</h3>
+            <p class="benefit-desc">Revisa repuestos, mano de obra y garantía antes de aprobar el trabajo.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">
+              <span class="material-symbols-outlined" aria-hidden="true">history</span>
+            </div>
+            <h3 class="benefit-title">Todo tu historial en un lugar</h3>
+            <p class="benefit-desc">Guarda tus reparaciones de distintos talleres si decides crear tu cuenta.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Cómo funciona -->
+    <section id="como-funciona" class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Cómo funciona</h2>
+          <p class="section-subtitle">Tres pasos simples desde que entra el equipo hasta la entrega.</p>
+        </header>
+
+        <div class="cards-grid-3">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3 class="step-title">Registra la orden</h3>
+            <p class="step-desc">Anota los datos del cliente, el equipo y el estado de ingreso con fotos.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3 class="step-title">Envía el presupuesto</h3>
+            <p class="step-desc">Detalla repuestos y mano de obra y comparte el enlace por WhatsApp.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3 class="step-title">Tu cliente sigue su reparación</h3>
+            <p class="step-desc">Ve cada avance en línea hasta que el equipo queda listo para recoger.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. App Screenshot Placeholder (Laptop + Phone) -->
+    <section class="section">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Un panel claro para tu equipo, una vista simple para tu cliente</h2>
+        </header>
+
+        <div class="showcase-wrap">
+          <div class="laptop-frame" aria-label="Vista previa de escritorio del panel del taller">
+            <div class="laptop-topbar">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="laptop-url">app.fixtrack.pe/ordenes</span>
+            </div>
+            <div class="laptop-screen">
+              <div class="mock-rail">
+                <div class="mock-rail-item"></div>
+                <div class="mock-rail-item"></div>
+                <div class="mock-rail-item"></div>
+                <div class="mock-rail-item"></div>
+              </div>
+              <div class="mock-main">
+                <div class="mock-bar"></div>
+                <div class="mock-rows">
+                  <div class="mock-row"></div>
+                  <div class="mock-row"></div>
+                  <div class="mock-row"></div>
+                  <div class="mock-row"></div>
+                  <div class="mock-row"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-frame" aria-label="Vista previa móvil para el cliente">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-card">Taller Electro Lima</div>
+              <div class="phone-card">Samsung Galaxy A54 · En reparación</div>
+              <div class="phone-timeline">
+                <div class="tl-line" style="width: 85%;"></div>
+                <div class="tl-line" style="width: 70%;"></div>
+                <div class="tl-line" style="width: 90%;"></div>
+                <div class="tl-line" style="width: 60%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ Accordion -->
+    <section id="preguntas" class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Preguntas frecuentes</h2>
+        </header>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>¿Mis clientes necesitan descargar una app o crear cuenta?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_less</span>
+            </button>
+            <div class="faq-answer">
+              No. Solo abren el enlace que les llega por WhatsApp o escanean el código QR de su comprobante para ver el estado y aprobar el presupuesto.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cómo se envían los avisos por WhatsApp?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-answer">
+              FixTrack genera mensajes listos para enviar con el código y enlace de seguimiento en cada cambio importante de la orden.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Puedo registrar varios técnicos o recepcionistas?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-answer">
+              Sí. Puedes invitar a tu equipo desde Personal y asignar roles de Dueño, Recepcionista o Técnico según lo que necesite cada persona.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cuánto cuesta empezar a usar FixTrack?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-answer">
+              Puedes registrar tu taller gratis y comenzar a crear órdenes de inmediato sin tarjeta de crédito.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Final CTA Band -->
+    <section class="cta-band">
+      <div class="container">
+        <h2 class="cta-title">Empieza hoy</h2>
+        <p class="cta-desc">Crea la página de tu taller en minutos y ordena tus reparaciones desde la primera orden.</p>
+        <button type="button" class="btn btn-filled">Registrar mi taller</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-group">
+        <span class="brand-name">FixTrack</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#beneficios" class="footer-link">Beneficios</a>
+        <a href="#como-funciona" class="footer-link">Cómo funciona</a>
+        <a href="#preguntas" class="footer-link">Preguntas</a>
+        <a href="#" class="footer-link">Términos y privacidad</a>
+      </div>
+
+      <div class="footer-origin">Hecho en Lima</div>
+    </div>
+  </footer>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabButtons.forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tabPanels.forEach((p) => p.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById('panel-' + target).classList.add('is-active');
+      });
+    });
+
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        trigger.querySelector('.material-symbols-outlined').textContent = isOpen
+          ? 'expand_less'
+          : 'expand_more';
+      });
+    });
+  </script>
+</body>
+</html>

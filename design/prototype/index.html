@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo FixTrack</title>
+<meta name="claude:search" content="Prototipo navegable de FixTrack, una plataforma para talleres de reparación de celulares y laptops. Se recorren las pantallas tocando sus botones, como en la aplicación real: el flujo del cliente que sigue su reparación y aprueba el presupuesto, y el flujo del taller que registra una orden. Pantallas en un marco de celular o de escritorio sobre fondo oscuro.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E1513;--card:#1A211F;--hi:#252B2A;--ink:#DDE4E1;--muted:#BBCAC5;--line:#3C4946;--tq:#2DD4BF;--tq2:#57F1DB;--am:#FFAD3A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tq2);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px clamp(16px,3vw,32px);border-bottom:1px solid var(--line)}
+.top img{height:30px}
+.top h1{font-size:17px;font-weight:600;margin:0;color:var(--muted)}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 60px)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+aside{padding:20px;border-right:1px solid var(--line)}
+@media(max-width:900px){aside{border-right:0;border-bottom:1px solid var(--line)}}
+aside h2{font-size:13px;font-weight:600;color:var(--muted);margin:18px 0 8px}
+.flow{display:flex;flex-direction:column;gap:4px}
+.flow button{display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;min-height:44px;cursor:pointer;font-size:15px}
+.flow button:hover{background:var(--hi)}
+.flow button.on{background:rgba(45,212,191,.14);color:var(--tq2)}
+.flow b{flex:none;width:34px;font:600 12px/1 Inter;color:var(--muted)}
+.flow button.on b{color:var(--tq2)}
+.note{font-size:14px;color:var(--muted);margin:0 0 4px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 12px 40px}
+#frame{width:100%;display:flex;justify-content:center}
+.cur{font-size:14px;color:var(--muted)}
+.cur strong{color:var(--ink)}
+.phone{width:414px;max-width:100%;border:12px solid #252B2A;border-radius:44px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.phone iframe{display:block;width:390px;height:780px;border:0;max-width:100%}
+.desk{width:100%;max-width:1180px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.desk .bar{height:30px;background:#252B2A;display:flex;align-items:center;gap:6px;padding:0 12px}
+.desk .bar i{width:9px;height:9px;border-radius:50%;background:#3C4946}
+.desk .vp{position:relative;overflow:hidden}
+.desk iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.tip{font-size:13px;color:var(--muted);text-align:center;max-width:520px}
+</style>
+<header class="top">
+  <img src="assets/fixtrack-logo-horizontal-dark.svg" alt="FixTrack">
+  <h1>Prototipo navegable</h1>
+</header>
+<div class="wrap">
+  <aside>
+    <p class="note">Elige un flujo y toca los botones de cada pantalla para avanzar. Datos de ejemplo.</p>
+    <h2>Flujo del cliente</h2>
+    <div class="flow" id="fc"></div>
+    <h2>Flujo del taller</h2>
+    <div class="flow" id="ft"></div>
+    <h2>Otras pantallas</h2>
+    <div class="flow" id="fo"></div>
+  </aside>
+  <main class="stage">
+    <div class="cur" id="cur"></div>
+    <div id="frame"></div>
+    <p class="tip">Si tocas fuera de un elemento interactivo, se resaltan en turquesa las zonas que puedes tocar.</p>
+  </main>
+</div>
+<script>
+{
+const S={
+ n1a:['Aviso por WhatsApp','m'],c2:['Seguimiento de la orden','m'],c3:['Aprobar presupuesto','m'],c3b:['Confirmar rechazo','m'],c3c:['Presupuesto aprobado','m'],
+ l1:['Landing page','d'],a2:['Inicio de sesión','d'],a3:['Órdenes','d'],a41:['Nueva orden: cliente y equipo','d'],a42:['Nueva orden: estado de ingreso','d'],a43:['Nueva orden: confirmación','d'],a5:['Detalle de la orden','d'],a6:['Diagnóstico y presupuesto','d'],
+ a1:['Registro del taller','d'],a3e:['Órdenes sin órdenes','d'],a6e:['Presupuesto vencido','d'],a7:['Configuración','d'],a8:['Personal','d'],
+ c1:['Página del taller y consulta','m'],c4a:['Crear cuenta','m'],c4b:['Mis reparaciones','m'],n1b:['Aviso por correo','m'],
+ a12:['Registro: tu cuenta','d'],a2r1:['Recuperar contraseña','d'],a2r2:['Nueva contraseña','d'],a3l:['Órdenes cargando','d'],a3m:['Órdenes en celular','m'],a5d1:['Cambiar estado','d'],a5d2:['Registrar entrega','d'],a5d3:['Aprobación presencial','d'],a5d4:['Regenerar código','d'],a5d5:['Auditoría','d'],a5m:['Detalle en celular','m'],a7i:['Configuración: idioma','d'],c2l:['Seguimiento cargando','m'],c2r:['Listo para recoger','m'],c2d:['Por devolver','m'],l1m:['Landing en celular','m']};
+const F={fc:['n1a','c2','c3','c3c','c3b'],ft:['l1','a2','a3','a41','a42','a43','a5','a6'],fo:['a1','a12','a2r1','a2r2','a3l','a3e','a3m','a5d1','a5d2','a5d3','a5d4','a5d5','a5m','a6e','a7','a7i','a8','l1m','c1','c2l','c2r','c2d','c4a','c4b','n1b']};
+const code=k=>k.toUpperCase().replace(/^A4(\d)$/,'A4.$1');
+for(const [id,ks] of Object.entries(F)){
+  document.getElementById(id).innerHTML=ks.map(k=>`<button data-k="${k}"><b>${code(k)}</b>${S[k][0]}</button>`).join('');
+}
+const fr=document.getElementById('frame'),cur=document.getElementById('cur');
+let kind='',ifr=null;
+function fit(){ if(kind!=='d'||!ifr) return; const vp=fr.querySelector('.vp'); const w=vp.clientWidth; const s=w/1440; ifr.style.transform=`scale(${s})`; vp.style.height=(900*s)+'px'; }
+const ro=new ResizeObserver(fit);
+function show(k){
+  const t=S[k][1];
+  if(t!==kind){
+    kind=t;
+    fr.innerHTML=t==='m'?`<div class="phone"><iframe title="Pantalla del prototipo"></iframe></div>`:`<div class="desk"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><iframe title="Pantalla del prototipo"></iframe></div></div>`;
+    ifr=fr.querySelector('iframe');
+    if(t==='d'){ro.observe(fr.querySelector('.vp'));}
+    ifr.addEventListener('load',()=>{const m=(ifr.contentWindow.location.pathname.match(/\/(\w+)\.html$/)||[])[1]; if(m&&S[m]){ if(S[m][1]!==kind){show(m);return;} mark(m);} });
+  }
+  ifr.src='s/'+k+'.html'; mark(k); fit();
+}
+function mark(k){
+  cur.innerHTML=`<strong>${code(k)}</strong> · ${S[k][0]}`;
+  document.querySelectorAll('.flow button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  try{history.replaceState(null,'','#'+k)}catch(e){}
+}
+document.querySelector('aside').addEventListener('click',e=>{const b=e.target.closest('button[data-k]'); if(b) show(b.dataset.k);});
+const h=location.hash.slice(1);
+show(S[h]?h:'n1a');
+}
+</script>
+</body>
+</html>

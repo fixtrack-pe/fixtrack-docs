@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L1-movil – Landing page móvil (Wireframe)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --wf-bg: #ffffff;
+      --wf-surface: #f5f5f5;
+      --wf-surface-alt: #ebebeb;
+      --wf-border: #bdbdbd;
+      --wf-border-strong: #424242;
+      --wf-text-primary: #1a1a1a;
+      --wf-text-secondary: #525252;
+      --wf-solid: #2b2b2b;
+      --wf-on-solid: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--wf-surface);
+      color: var(--wf-text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 390px;
+      margin: 0 auto;
+      background-color: var(--wf-bg);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--wf-border);
+      border-right: 1px solid var(--wf-border);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 24px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 60px;
+      padding: 0 16px;
+      background-color: var(--wf-bg);
+      border-bottom: 1.5px solid var(--wf-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--wf-text-primary);
+    }
+
+    .brand-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1.5px dashed var(--wf-border-strong);
+      background-color: var(--wf-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .brand-name { font-size: 18px; font-weight: 700; }
+
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid var(--wf-border);
+      background-color: var(--wf-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--wf-text-primary);
+      cursor: pointer;
+    }
+
+    /* Sections */
+    .section { padding: 32px 16px; border-bottom: 1px solid var(--wf-surface-alt); }
+    .section-alt { background-color: var(--wf-surface); }
+
+    .hero-headline {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--wf-text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-filled {
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+      border: 1.5px solid var(--wf-solid);
+    }
+
+    .btn-text {
+      background: transparent;
+      border: none;
+      color: var(--wf-text-primary);
+      text-decoration: underline;
+      margin-top: 8px;
+    }
+
+    .video-card {
+      margin-top: 20px;
+      height: 210px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--wf-border-strong);
+      background-color: var(--wf-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .play-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-caption {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--wf-text-secondary);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--wf-text-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background-color: var(--wf-surface-alt);
+      border: 1px solid var(--wf-border);
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--wf-text-secondary);
+      cursor: pointer;
+    }
+
+    .tab-btn.is-active {
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+
+    .benefit-card {
+      background-color: var(--wf-surface);
+      border: 1.5px solid var(--wf-border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .benefit-card .material-symbols-outlined {
+      color: var(--wf-text-primary);
+      font-size: 24px;
+    }
+
+    .card-title { font-size: 16px; font-weight: 700; }
+    .card-desc { font-size: 13px; color: var(--wf-text-secondary); }
+
+    /* Steps */
+    .step-card {
+      background-color: var(--wf-bg);
+      border: 1.5px solid var(--wf-border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background-color: var(--wf-bg);
+      border: 1.5px solid var(--wf-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .faq-answer {
+      padding: 0 14px 14px;
+      font-size: 13px;
+      color: var(--wf-text-secondary);
+    }
+
+    /* CTA & Footer */
+    .cta-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer {
+      padding: 24px 16px;
+      background-color: var(--wf-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--wf-text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .footer-links a { color: var(--wf-text-secondary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <header class="site-header">
+      <a href="#" class="brand-group">
+        <div class="brand-box">FT</div>
+        <span class="brand-name">FixTrack</span>
+      </a>
+      <button type="button" class="menu-btn" aria-label="Abrir menú">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="section">
+        <h1 class="hero-headline">Tus clientes siempre saben cómo va su reparación</h1>
+        <p class="hero-sub">
+          Organiza las órdenes de tu taller, envía presupuestos claros y manda avisos automáticos por WhatsApp para evitar llamadas repetidas.
+        </p>
+        <button type="button" class="btn btn-filled">Registrar mi taller gratis</button>
+        <a href="#como-funciona" class="btn btn-text">Ver cómo funciona</a>
+
+        <div class="video-card" aria-label="Video de demostración">
+          <div class="play-circle"><span class="material-symbols-outlined">play_arrow</span></div>
+          <span class="video-caption">VIDEO EN BUCLE · DEMOSTRACIÓN</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Pensado para tu taller y tus clientes</h2>
+        <p class="section-sub">Menos mensajes preguntando "¿ya está listo?" y más confianza en cada entrega.</p>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true">Para talleres</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false">Para clientes</button>
+        </div>
+
+        <div class="stack">
+          <article class="benefit-card">
+            <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+            <h3 class="card-title">Órdenes con fotos de ingreso</h3>
+            <p class="card-desc">Registra rayones, accesorios y fallas al recibir el equipo en menos de un minuto.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="material-symbols-outlined" aria-hidden="true">request_quote</span>
+            <h3 class="card-title">Presupuestos aprobados en un toque</h3>
+            <p class="card-desc">Envía el detalle en soles y recibe la aprobación del cliente sin malentendidos.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            <h3 class="card-title">Avisos por WhatsApp y correo</h3>
+            <p class="card-desc">Tu cliente recibe su enlace único cuando ingresa, al cotizar y cuando está listo.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="como-funciona" class="section section-alt">
+        <h2 class="section-title">Cómo funciona</h2>
+        <p class="section-sub">Tres pasos simples desde que entra el equipo hasta la entrega.</p>
+
+        <div class="stack">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3 class="card-title">Registra la orden</h3>
+            <p class="card-desc">Anota los datos del cliente, el equipo y el estado de ingreso con fotos.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3 class="card-title">Envía el presupuesto</h3>
+            <p class="card-desc">Detalla repuestos y mano de obra y comparte el enlace por WhatsApp.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3 class="card-title">Tu cliente sigue su reparación</h3>
+            <p class="card-desc">Ve cada avance en línea hasta que el equipo queda listo para recoger.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Preguntas frecuentes</h2>
+        <div class="stack" style="margin-top: 14px;">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>¿Mis clientes necesitan descargar una app?</span>
+              <span class="material-symbols-outlined">expand_less</span>
+            </button>
+            <div class="faq-answer">
+              No. Solo abren el enlace que les llega por WhatsApp o escanean el código QR para ver el estado y aprobar el presupuesto.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cómo se envían los avisos por WhatsApp?</span>
+              <span class="material-symbols-outlined">expand_more</span>
+            </button>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Puedo registrar varios técnicos?</span>
+              <span class="material-symbols-outlined">expand_more</span>
+            </button>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cuánto cuesta empezar a usar FixTrack?</span>
+              <span class="material-symbols-outlined">expand_more</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="cta-box">
+          <h2 class="section-title" style="margin-bottom: 0;">Empieza hoy</h2>
+          <p class="card-desc">Crea la página de tu taller en minutos y ordena tus reparaciones desde la primera orden.</p>
+          <button type="button" class="btn btn-filled">Registrar mi taller</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="#">Beneficios</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#">Términos</a>
+        <a href="#">Privacidad</a>
+      </div>
+      <strong>Hecho en Lima, Perú · FixTrack</strong>
+    </footer>
+  </div>
+</body>
+</html>

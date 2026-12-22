@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="es-PE"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C3c – Presupuesto aprobado (Mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <style data-stitch-css-vh="badcaa6f8443270c===
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-low: #EFF5F2;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline-variant: #C4D0CC;
+      --fx-success-container: #64FCBF;
+      --fx-on-success-container: #002114;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--fx-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Top App Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+    }
+
+    .shop-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shop-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--fx-on-surface);
+      flex: 1;
+    }
+
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 6px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle .is-active {
+      font-weight: 700;
+      color: var(--fx-primary);
+      text-decoration: underline;
+    }
+
+    .lang-toggle .sep {
+      color: var(--fx-outline-variant);
+    }
+
+    /* Centered Success State */
+    .success-content {
+      flex: 1;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .success-icon-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background-color: var(--fx-success-container);
+      color: var(--fx-on-success-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .success-icon-circle .material-symbols-outlined {
+      font-size: 36px;
+      font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600, &#39;GRAD&#39; 0, &#39;opsz&#39; 36;
+    }
+
+    .success-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 28px;
+      color: var(--fx-on-surface);
+    }
+
+    .success-body {
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--fx-on-surface-variant);
+      max-width: 290px;
+    }
+
+    .btn-filled {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 12px;
+      border-radius: 24px;
+      border: 1.5px solid var(--fx-primary);
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 0 20px;
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+  ">
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-low: #EFF5F2;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline-variant: #C4D0CC;
+      --fx-success-container: #64FCBF;
+      --fx-on-success-container: #002114;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 884px;
+      background-color: var(--fx-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Top App Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+    }
+
+    .shop-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shop-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--fx-on-surface);
+      flex: 1;
+    }
+
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 6px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle .is-active {
+      font-weight: 700;
+      color: var(--fx-primary);
+      text-decoration: underline;
+    }
+
+    .lang-toggle .sep {
+      color: var(--fx-outline-variant);
+    }
+
+    /* Centered Success State */
+    .success-content {
+      flex: 1;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .success-icon-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background-color: var(--fx-success-container);
+      color: var(--fx-on-success-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .success-icon-circle .material-symbols-outlined {
+      font-size: 36px;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 36;
+    }
+
+    .success-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 28px;
+      color: var(--fx-on-surface);
+    }
+
+    .success-body {
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--fx-on-surface-variant);
+      max-width: 290px;
+    }
+
+    .btn-filled {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 12px;
+      border-radius: 24px;
+      border: 1.5px solid var(--fx-primary);
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 0 20px;
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <header class="top-bar">
+      <div class="shop-monogram" aria-label="Logo de Taller Electro Lima">TE</div>
+      <span class="shop-name">Taller Electro Lima</span>
+      <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+        <span class="is-active">ES</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <span>EN</span>
+      </button>
+    </header>
+
+    <main class="success-content">
+      <div class="success-icon-circle" aria-hidden="true">
+        <span class="material-symbols-outlined">check</span>
+      </div>
+      <h1 class="success-title">Presupuesto aprobado</h1>
+      <p class="success-body">
+        Te avisaremos por WhatsApp cuando tu equipo esté listo.
+      </p>
+      <button type="button" class="btn-filled">
+        Ver seguimiento
+      </button>
+    </main>
+
+    <footer class="footer">
+      Con la tecnología de FixTrack
+    </footer>
+  </div>
+
+
+<style>.proto-hot{outline:2px dashed rgba(45,212,191,.0);transition:outline-color .2s}body.proto-hint .proto-hot{outline-color:rgba(45,212,191,.9);outline-offset:2px}</style>
+<script>{const M={"Ver seguimiento": "c2.html"};
+const clean=t=>t.replace(/\s+/g,' ').trim();
+const els=[...document.querySelectorAll('a,button,[role=button],label,li,tr,.btn,[class*=card],[class*=row],[class*=item],div,span')];
+const used=new Set();
+for(const [t,href] of Object.entries(M)){
+ let best=null;
+ for(const e of els){const tx=clean(e.textContent); if(!tx.includes(t)) continue; if(!best||e.textContent.length<best.textContent.length) best=e;}
+ if(!best) continue;
+ const tgt=best.closest('a,button,[role=button],tr,li,[class*=card],[class*=row],[class*=item],[class*=nav]')||best;
+ tgt.classList.add('proto-hot'); tgt.style.cursor='pointer';
+ tgt.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation(); if(href!=='#') location.href=href;});
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.proto-hot')){e.preventDefault();document.body.classList.add('proto-hint');setTimeout(()=>document.body.classList.remove('proto-hint'),900);}});
+document.addEventListener('submit',e=>e.preventDefault(),true);
+try{parent.postMessage({proto:'c3c',title:document.title},'*')}catch(e){}
+}</script>
+</body></html>

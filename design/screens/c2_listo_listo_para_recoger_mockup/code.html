@@ -1,0 +1,1105 @@
+<!DOCTYPE html><html lang="es-PE"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C2-listo – Listo para recoger (Mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <style data-stitch-css-vh="5a076a86899d1019===
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+      --fx-success-container: #64FCBF;
+      --fx-on-success-container: #002114;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--fx-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .material-symbols-outlined.filled {
+      font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 500, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .shop-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shop-name {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--fx-on-surface);
+      flex: 1;
+    }
+
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 6px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle .is-active { font-weight: 700; color: var(--fx-primary); text-decoration: underline; }
+    .lang-toggle .sep { color: var(--fx-outline-variant); }
+
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--fx-on-surface);
+      margin-bottom: 8px;
+    }
+
+    .device-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .device-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: var(--fx-surface-lowest);
+      border: 1px solid var(--fx-outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--fx-primary);
+    }
+
+    .device-name {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--fx-on-surface);
+    }
+
+    .reception-date {
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--fx-on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--fx-surface-lowest);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 8px;
+      padding: 6px 4px 6px 12px;
+      margin-bottom: 12px;
+    }
+
+    .code-caption {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--fx-on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: block;
+    }
+
+    .order-code {
+      font-family: &#39;JetBrains Mono&#39;, monospace;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--fx-on-surface);
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--fx-primary);
+      cursor: pointer;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 18px;
+    }
+
+    .chip--success {
+      background-color: var(--fx-success-container);
+      color: var(--fx-on-success-container);
+    }
+
+    .timeline-card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .timeline-card .card-title { margin-bottom: 16px; }
+
+    .timeline { list-style: none; display: flex; flex-direction: column; }
+
+    .timeline-step { display: flex; gap: 12px; position: relative; }
+
+    .step-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 28px;
+      flex-shrink: 0;
+    }
+
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .step-line {
+      width: 2px;
+      flex: 1;
+      min-height: 20px;
+      margin: 4px 0;
+    }
+
+    .timeline-step:last-child .step-line { display: none; }
+
+    .step-body {
+      flex: 1;
+      padding-bottom: 16px;
+      padding-top: 2px;
+    }
+
+    .timeline-step:last-child .step-body { padding-bottom: 0; }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      color: var(--fx-on-surface);
+    }
+
+    .step-time {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .step-note {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fx-primary);
+      background-color: var(--fx-surface-lowest);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 6px;
+      padding: 2px 8px;
+    }
+
+    .timeline-step.is-done .step-dot { background-color: var(--fx-primary); color: var(--fx-on-primary); }
+    .timeline-step.is-done .step-line { background-color: var(--fx-primary); }
+
+    .timeline-step.is-current .step-dot {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.28);
+    }
+
+    .timeline-step.is-current .step-line { background-color: var(--fx-outline-variant); }
+
+    .timeline-step.is-current .step-body--current {
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-primary-container);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .current-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--fx-on-primary-container);
+      background-color: var(--fx-primary-container);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .timeline-step.is-future .step-dot {
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      color: var(--fx-on-surface-variant);
+    }
+
+    .timeline-step.is-future .step-title {
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .quote-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .quote-amount {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 30px;
+      color: var(--fx-on-surface);
+    }
+
+    .quote-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+
+    .quote-meta { font-size: 13px; color: var(--fx-on-surface-variant); }
+
+    .link-btn {
+      min-height: 48px;
+      padding: 0 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fx-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .next-step-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .next-step-header .material-symbols-outlined { color: var(--fx-primary); }
+    .next-step-header .card-title { margin-bottom: 0; }
+
+    .next-step-body {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 0 20px;
+    }
+
+    .btn-outlined {
+      background-color: var(--fx-surface-lowest);
+      color: var(--fx-primary);
+      border: 1.5px solid var(--fx-outline);
+    }
+
+    .btn-filled {
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      border: none;
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--fx-on-surface-variant);
+      border-top: 1px solid var(--fx-outline-variant);
+      margin-top: 8px;
+    }
+  ">
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+      --fx-success-container: #64FCBF;
+      --fx-on-success-container: #002114;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 884px;
+      background-color: var(--fx-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .shop-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shop-name {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--fx-on-surface);
+      flex: 1;
+    }
+
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 6px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle .is-active { font-weight: 700; color: var(--fx-primary); text-decoration: underline; }
+    .lang-toggle .sep { color: var(--fx-outline-variant); }
+
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--fx-on-surface);
+      margin-bottom: 8px;
+    }
+
+    .device-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .device-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: var(--fx-surface-lowest);
+      border: 1px solid var(--fx-outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--fx-primary);
+    }
+
+    .device-name {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--fx-on-surface);
+    }
+
+    .reception-date {
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--fx-on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--fx-surface-lowest);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 8px;
+      padding: 6px 4px 6px 12px;
+      margin-bottom: 12px;
+    }
+
+    .code-caption {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--fx-on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: block;
+    }
+
+    .order-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--fx-on-surface);
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--fx-primary);
+      cursor: pointer;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 18px;
+    }
+
+    .chip--success {
+      background-color: var(--fx-success-container);
+      color: var(--fx-on-success-container);
+    }
+
+    .timeline-card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .timeline-card .card-title { margin-bottom: 16px; }
+
+    .timeline { list-style: none; display: flex; flex-direction: column; }
+
+    .timeline-step { display: flex; gap: 12px; position: relative; }
+
+    .step-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 28px;
+      flex-shrink: 0;
+    }
+
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .step-line {
+      width: 2px;
+      flex: 1;
+      min-height: 20px;
+      margin: 4px 0;
+    }
+
+    .timeline-step:last-child .step-line { display: none; }
+
+    .step-body {
+      flex: 1;
+      padding-bottom: 16px;
+      padding-top: 2px;
+    }
+
+    .timeline-step:last-child .step-body { padding-bottom: 0; }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      color: var(--fx-on-surface);
+    }
+
+    .step-time {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .step-note {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fx-primary);
+      background-color: var(--fx-surface-lowest);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 6px;
+      padding: 2px 8px;
+    }
+
+    .timeline-step.is-done .step-dot { background-color: var(--fx-primary); color: var(--fx-on-primary); }
+    .timeline-step.is-done .step-line { background-color: var(--fx-primary); }
+
+    .timeline-step.is-current .step-dot {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.28);
+    }
+
+    .timeline-step.is-current .step-line { background-color: var(--fx-outline-variant); }
+
+    .timeline-step.is-current .step-body--current {
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-primary-container);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .current-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--fx-on-primary-container);
+      background-color: var(--fx-primary-container);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .timeline-step.is-future .step-dot {
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      color: var(--fx-on-surface-variant);
+    }
+
+    .timeline-step.is-future .step-title {
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .quote-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .quote-amount {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 30px;
+      color: var(--fx-on-surface);
+    }
+
+    .quote-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+
+    .quote-meta { font-size: 13px; color: var(--fx-on-surface-variant); }
+
+    .link-btn {
+      min-height: 48px;
+      padding: 0 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fx-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .next-step-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .next-step-header .material-symbols-outlined { color: var(--fx-primary); }
+    .next-step-header .card-title { margin-bottom: 0; }
+
+    .next-step-body {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 0 20px;
+    }
+
+    .btn-outlined {
+      background-color: var(--fx-surface-lowest);
+      color: var(--fx-primary);
+      border: 1.5px solid var(--fx-outline);
+    }
+
+    .btn-filled {
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      border: none;
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--fx-on-surface-variant);
+      border-top: 1px solid var(--fx-outline-variant);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <header class="top-bar">
+      <div class="shop-monogram" aria-label="Logo de Taller Electro Lima">TE</div>
+      <span class="shop-name">Taller Electro Lima</span>
+      <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+        <span class="is-active">ES</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <span>EN</span>
+      </button>
+    </header>
+
+    <main class="content">
+      <section class="card" aria-label="Resumen de la orden">
+        <div class="device-info">
+          <div class="device-icon-box" aria-hidden="true">
+            <span class="material-symbols-outlined">smartphone</span>
+          </div>
+          <div>
+            <h1 class="device-name">Samsung Galaxy A54</h1>
+            <p class="reception-date">Recibido el 18 dic 2026</p>
+          </div>
+        </div>
+
+        <div class="code-row">
+          <div>
+            <span class="code-caption">Código de seguimiento</span>
+            <span class="order-code">7K2M-9QXA-C4RB1</span>
+          </div>
+          <button type="button" class="icon-btn" aria-label="Copiar código de seguimiento">
+            <span class="material-symbols-outlined">content_copy</span>
+          </button>
+        </div>
+
+        <div class="status-row">
+          <span class="status-label">Estado actual</span>
+          <span class="chip chip--success">
+            <span class="material-symbols-outlined filled" style="font-size: 16px;">inventory_2</span>
+            Listo para recoger
+          </span>
+        </div>
+      </section>
+
+      <section class="timeline-card" aria-label="Historial de la orden">
+        <h2 class="card-title">Seguimiento de la orden</h2>
+
+        <ol class="timeline">
+          <li class="timeline-step is-done">
+            <div class="step-track">
+              <div class="step-dot"><span class="material-symbols-outlined" style="font-size: 16px;">check</span></div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-top">
+                <span class="step-title">Recibido</span>
+                <span class="step-time">18 dic, 10:15 a. m.</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline-step is-done">
+            <div class="step-track">
+              <div class="step-dot"><span class="material-symbols-outlined" style="font-size: 16px;">check</span></div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-top">
+                <span class="step-title">En diagnóstico</span>
+                <span class="step-time">18 dic, 2:30 p. m.</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline-step is-done">
+            <div class="step-track">
+              <div class="step-dot"><span class="material-symbols-outlined" style="font-size: 16px;">check</span></div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-top">
+                <span class="step-title">Esperando aprobación</span>
+                <span class="step-time">19 dic, 11:00 a. m.</span>
+              </div>
+              <p class="step-note">
+                <span class="material-symbols-outlined" style="font-size: 16px;">verified</span>
+                Presupuesto aprobado
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-step is-done">
+            <div class="step-track">
+              <div class="step-dot"><span class="material-symbols-outlined" style="font-size: 16px;">check</span></div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-top">
+                <span class="step-title">En reparación</span>
+                <span class="step-time">20 dic, 9:20 a. m.</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline-step is-current" aria-current="step">
+            <div class="step-track">
+              <div class="step-dot"><span class="material-symbols-outlined filled" style="font-size: 16px;">inventory_2</span></div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body step-body--current">
+              <div class="step-top">
+                <span class="step-title">Listo para recoger</span>
+                <span class="step-time">Hoy, 4:10 p. m.</span>
+              </div>
+              <span class="current-badge">Paso actual</span>
+            </div>
+          </li>
+
+          <li class="timeline-step is-future">
+            <div class="step-track">
+              <div class="step-dot"><span class="material-symbols-outlined" style="font-size: 16px;">handshake</span></div>
+            </div>
+            <div class="step-body">
+              <div class="step-top">
+                <span class="step-title">Entregado</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card" aria-label="Tu presupuesto">
+        <h2 class="card-title">Tu presupuesto</h2>
+        <div class="quote-row">
+          <span class="quote-amount">S/ 180.00</span>
+          <span class="chip chip--success">
+            <span class="material-symbols-outlined filled" style="font-size: 16px;">check_circle</span>
+            Aprobado
+          </span>
+        </div>
+        <div class="quote-footer">
+          <span class="quote-meta">Cambio de puerto de carga</span>
+          <button type="button" class="link-btn">
+            Ver detalle
+            <span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="¿Qué sigue?">
+        <div class="next-step-header">
+          <span class="material-symbols-outlined">storefront</span>
+          <h2 class="card-title">¿Qué sigue?</h2>
+        </div>
+        <p class="next-step-body">
+          Tu equipo está listo. Recógelo en Av. Wilson 1240, Cercado de Lima, de lunes a sábado de 9:00 a. m. a 7:00 p. m. Tienes 15 días para recogerlo.
+        </p>
+      </section>
+
+      <section class="actions" aria-label="Acciones">
+        <button type="button" class="btn btn-outlined">
+          <span class="material-symbols-outlined">directions</span>
+          Cómo llegar
+        </button>
+        <button type="button" class="btn btn-filled">
+          <span class="material-symbols-outlined">call</span>
+          Contactar al taller
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Con la tecnología de FixTrack
+    </footer>
+  </div>
+
+
+</body></html>

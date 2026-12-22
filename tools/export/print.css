@@ -72,3 +72,4 @@ figcaption { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
 figure.diagram img, img { max-width: 100%; }
 figure.diagram img { max-height: 110mm; width: auto; }
 figure.diagram { margin: 4mm 0; text-align: center; break-inside: avoid; }
+figure.figure img[src*="-wireframe.png"], figure.figure img[src*="-mockup.png"] { max-width: 150mm; }

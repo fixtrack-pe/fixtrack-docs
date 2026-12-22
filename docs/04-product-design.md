@@ -93,7 +93,7 @@ Los formularios siguen estas prácticas (S62):
 
 Además de los estándares externos, el diseño cumple siete reglas que salen de los capítulos 2 y 3:
 
-1. **Trazabilidad.** Cada pantalla indica qué user stories cubre, y ninguna story funcional queda sin pantalla.
+1. **Trazabilidad.** Cada pantalla indica qué user stories cubre, y ninguna story funcional queda sin pantalla. Falta una: US39 (reingreso por garantía, Sprint 8) se agregó al backlog durante la revisión del diseño y su pantalla está pendiente.
 2. **Lenguaje ubicuo.** Los textos de la interfaz usan los términos de la sección 3.2.
 3. **El cliente primero en celular.** El cliente llega desde un WhatsApp o un QR (Figuras 3 y 5), así que su vista se diseña primero para celular.
 4. **Cinco estados por pantalla.** Cada pantalla se diseña en su estado normal, vacío, de carga, de error y de éxito, no solo en el ideal.
@@ -183,6 +183,7 @@ flowchart TB
         C1["C1 Página del taller y consulta"]
         C2["C2 Seguimiento"]
         C3["C3 Aprobar presupuesto"]
+        C3R["C3 Presupuesto en solo lectura"]
         C4["C4 Cuenta y Mis reparaciones"]
     end
     N1["N1 Avisos WhatsApp y correo"]
@@ -202,7 +203,7 @@ flowchart TB
     N1 --> C2
     N1 --> C3
     C1 --> C2
-    C2 --> C3
+    C2 --> C3R
     C2 --> C4
 ```
 
@@ -216,9 +217,9 @@ flowchart TB
 
 ## 4.4 Landing page
 
-Cada pantalla se diseñó primero como *wireframe* (boceto en escala de grises que solo define la estructura) y después como *mockup* (versión final con la paleta, la tipografía y los componentes de la sección 4.2). Ambos se hicieron en Stitch, la herramienta de diseño con IA de Google, a partir del archivo `design/DESIGN.md`. El HTML de todas las pantallas está en `design/screens/` del repositorio. Se partió de la exportación de Stitch (`design/stitch-export.zip`), y en el HTML se insertaron después el logo real y las capturas de la landing y del inicio de sesión.
+Cada pantalla se diseñó primero como *wireframe* (boceto en escala de grises que solo define la estructura) y después como *mockup* (versión final con la paleta, la tipografía y los componentes de la sección 4.2). El archivo de Figma enlazado en la sección 4.7 es la versión de referencia del diseño. Las primeras pantallas se generaron en Stitch, la herramienta de diseño con IA de Google, a partir del archivo `design/DESIGN.md`; se corrigieron en HTML (logo real, capturas del producto y los hallazgos de la sección 4.8) y se pasaron a Figma. Ese HTML está en `design/screens/` del repositorio, junto a la exportación original (`design/stitch-export.zip`).
 
-La regla de los cinco estados (sección 4.1.7) se aplicó a las pantallas principales: carga (A3 y C2), vacío (A3), error (A2 y C1) y éxito (A4 paso 3 y C3 aprobado). Las demás pantallas reutilizan los mismos patrones (filas de esqueleto, mensaje vacío con una acción, error junto al campo y confirmación con el siguiente paso), así que no se dibujaron una por una. También se diseñaron los diálogos y el menú de A5 y una vista del seguimiento para cada estado de la orden, de modo que el ciclo de vida de la Figura 9 se puede recorrer completo en el prototipo. Las pantallas que más se usan en celular (la landing, la lista y el detalle de órdenes) tienen además su versión para la clase de ventana compacta. En total son 42 pantallas.
+La regla de los cinco estados (sección 4.1.7) se aplicó a las pantallas principales: carga (A3 y C2), vacío (A3), error (A2 y C1) y éxito (A4 paso 3 y C3 aprobado). Las demás pantallas reutilizan los mismos patrones (filas de esqueleto, mensaje vacío con una acción, error junto al campo y confirmación con el siguiente paso), así que no se dibujaron una por una. También se diseñaron los diálogos y el menú de A5 y una vista del seguimiento para cada estado de la orden, de modo que el ciclo de vida de la Figura 9 se puede recorrer completo en el prototipo. Las pantallas que más se usan en celular (la landing, la lista y el detalle de órdenes) tienen además su versión para la clase de ventana compacta. En total son 44 pantallas.
 
 ### 4.4.1 L1 Landing page
 
@@ -582,7 +583,7 @@ Cuando el presupuesto vence, la pantalla explica por qué con un aviso y ofrece 
 
 **User stories:** US23, US25, US31.
 
-La configuración agrupa el perfil del taller y los plazos en pestañas. Cada plazo explica su efecto, por ejemplo que tras dos avisos sin recojo la orden pasa a «Abandonado» (H10).
+La configuración agrupa el perfil del taller y los plazos en pestañas. Cada plazo explica su efecto, por ejemplo que, pasados 30 días y dos avisos sin recojo, el dueño puede confirmar el abandono y la orden pasa a «Abandonado» (H10, US25).
 
 ![A7 Configuración del taller: wireframe](../assets/images/fig-62-a7-configuracion-wireframe.png)
 
@@ -650,138 +651,160 @@ La página pública del taller es la única entrada manual del cliente. El campo
 
 ### 4.6.2 C2 Seguimiento de la orden
 
-**User stories:** US17, US19.
+**User stories:** US16, US17, US19.
 
-El seguimiento muestra el estado actual en dos lugares, el chip y el paso resaltado de la línea de tiempo (H1). Cada estado lleva ícono y texto, no solo color (WCAG 1.4.1). La tarjeta «¿Qué sigue?» dice qué pasa ahora y cómo se le avisará (regla de cierre), y el presupuesto muestra el tipo de repuesto, lo que pidió la persona Lucía.
+El seguimiento muestra el estado actual en dos lugares, el chip y el paso resaltado de la línea de tiempo (H1). Cada estado lleva ícono y texto, no solo color (WCAG 1.4.1). La tarjeta «¿Qué sigue?» dice qué pasa ahora y cómo se le avisará (regla de cierre), y el presupuesto muestra el tipo de repuesto, lo que pidió la persona Lucía. «Ver detalle» abre el presupuesto en solo lectura (ES03).
 
 ![C2 Seguimiento de la orden: wireframe y mockup](../assets/images/fig-70-c2-seguimiento.png)
 
 *Figura 70. C2 Seguimiento de la orden: wireframe y mockup.*
 
 
-### 4.6.3 C2 Seguimiento cargando
+### 4.6.3 C2 Presupuesto por responder
+
+**User stories:** US16, US19, US27.
+
+Mientras la orden está en «Esperando aprobación», el seguimiento muestra el total y la vigencia, pero no permite responder: quien solo conoce el código no puede aprobar ni rechazar (ES03). En su lugar explica por qué y ofrece «Reenviarme el enlace», que llega solo al WhatsApp o correo registrado en la orden (H9, US27).
+
+![C2 Presupuesto por responder: wireframe y mockup](../assets/images/fig-71-c2-presupuesto-por-responder.png)
+
+*Figura 71. C2 Presupuesto por responder: wireframe y mockup.*
+
+
+### 4.6.4 C2 Seguimiento cargando
 
 **User stories:** US16.
 
 Mientras se carga la orden, el cliente ve el esqueleto de la tarjeta y de la línea de tiempo con la misma forma que tendrá la pantalla (H1).
 
-![C2 Seguimiento cargando: wireframe y mockup](../assets/images/fig-71-c2-seguimiento-cargando.png)
+![C2 Seguimiento cargando: wireframe y mockup](../assets/images/fig-72-c2-seguimiento-cargando.png)
 
-*Figura 71. C2 Seguimiento cargando: wireframe y mockup.*
+*Figura 72. C2 Seguimiento cargando: wireframe y mockup.*
 
 
-### 4.6.4 C2 Seguimiento: listo para recoger
+### 4.6.5 C2 Seguimiento: listo para recoger
 
 **User stories:** US19, US25.
 
 Cuando el equipo está listo, el estado se muestra con el color de éxito y la tarjeta «¿Qué sigue?» cambia: indica el horario del taller, la dirección y el plazo para recoger antes de que la orden pase a «Abandonado» (US25).
 
-![C2 Seguimiento: listo para recoger: wireframe y mockup](../assets/images/fig-72-c2-listo-recoger.png)
+![C2 Seguimiento: listo para recoger: wireframe y mockup](../assets/images/fig-73-c2-listo-recoger.png)
 
-*Figura 72. C2 Seguimiento: listo para recoger: wireframe y mockup.*
+*Figura 73. C2 Seguimiento: listo para recoger: wireframe y mockup.*
 
 
-### 4.6.5 C2 Seguimiento: por devolver
+### 4.6.6 C2 Seguimiento: por devolver
 
 **User stories:** US15, US19.
 
 Si el cliente rechazó el presupuesto o el equipo no tiene reparación, la pantalla lo explica sin culpar a nadie, indica que puede recoger el equipo sin reparar y cuánto cuesta el diagnóstico informado (H9, US11).
 
-![C2 Seguimiento: por devolver: wireframe y mockup](../assets/images/fig-73-c2-por-devolver.png)
+![C2 Seguimiento: por devolver: wireframe y mockup](../assets/images/fig-74-c2-por-devolver.png)
 
-*Figura 73. C2 Seguimiento: por devolver: wireframe y mockup.*
+*Figura 74. C2 Seguimiento: por devolver: wireframe y mockup.*
 
 
-### 4.6.6 C2 Equipo entregado
+### 4.6.7 C2 Equipo entregado
 
 **User stories:** US16, US19, US11.
 
 Cierra el ciclo de la orden para el cliente. La línea de tiempo marca «Entregado» como paso actual y termina con la fecha de fin de la garantía, y «¿Qué sigue?» explica qué cubre la garantía y qué hacer si el equipo vuelve a fallar (H1, H10). El botón de cómo llegar ya no aparece.
 
-![C2 Equipo entregado: mockup](../assets/images/fig-74-c2-entregado.png)
+![C2 Equipo entregado: mockup](../assets/images/fig-75-c2-entregado.png)
 
-*Figura 74. C2 Equipo entregado: mockup.*
+*Figura 75. C2 Equipo entregado: mockup.*
 
 
-### 4.6.7 C3 Aprobar presupuesto
+### 4.6.8 C3 Aprobar presupuesto
 
 **User stories:** US14.
 
-El presupuesto muestra el diagnóstico, el detalle con el tipo de repuesto, el tiempo estimado, la garantía y la fecha de vencimiento. «Aprobar presupuesto» es la acción principal y «Rechazar» queda debajo, separada y con menor peso (ley de Fitts).
+El presupuesto muestra el diagnóstico, el detalle con el tipo de repuesto, el tiempo estimado, la garantía y la fecha de vencimiento. «Aprobar presupuesto» es la acción principal y «Rechazar» queda debajo, separada y con menor peso (ley de Fitts). A esta pantalla se llega únicamente desde el enlace de un solo uso del aviso, nunca desde el código o el QR (ES03).
 
-![C3 Aprobar presupuesto: wireframe y mockup](../assets/images/fig-75-c3-aprobar-presupuesto.png)
+![C3 Aprobar presupuesto: wireframe y mockup](../assets/images/fig-76-c3-aprobar-presupuesto.png)
 
-*Figura 75. C3 Aprobar presupuesto: wireframe y mockup.*
+*Figura 76. C3 Aprobar presupuesto: wireframe y mockup.*
 
 
-### 4.6.8 C3 Confirmación del rechazo
+### 4.6.9 C3 Confirmación del rechazo
 
 **User stories:** US15.
 
 Rechazar pide confirmación y explica la consecuencia: el equipo se devuelve sin reparar (H5). El botón destructivo usa el color de error y hay una salida para volver (H3).
 
-![C3 Confirmación del rechazo: wireframe y mockup](../assets/images/fig-76-c3b-rechazo.png)
+![C3 Confirmación del rechazo: wireframe y mockup](../assets/images/fig-77-c3b-rechazo.png)
 
-*Figura 76. C3 Confirmación del rechazo: wireframe y mockup.*
+*Figura 77. C3 Confirmación del rechazo: wireframe y mockup.*
 
 
-### 4.6.9 C3 Presupuesto aprobado
+### 4.6.10 C3 Presupuesto aprobado
 
 **User stories:** US14.
 
 La confirmación de la aprobación cierra el flujo: dice qué pasó y cómo se avisará cuando el equipo esté listo (regla de cierre).
 
-![C3 Presupuesto aprobado: wireframe y mockup](../assets/images/fig-77-c3c-aprobado.png)
+![C3 Presupuesto aprobado: wireframe y mockup](../assets/images/fig-78-c3c-aprobado.png)
 
-*Figura 77. C3 Presupuesto aprobado: wireframe y mockup.*
+*Figura 78. C3 Presupuesto aprobado: wireframe y mockup.*
 
 
-### 4.6.10 C4 Crear cuenta de cliente
+### 4.6.11 C3 Presupuesto en solo lectura
+
+**User stories:** US14, US16.
+
+Es el detalle que se abre desde el seguimiento cuando el presupuesto ya fue respondido. Muestra el diagnóstico, los ítems, el total y la fecha de la respuesta, sin botones de aprobar ni rechazar (H5, ES03).
+
+![C3 Presupuesto en solo lectura: wireframe y mockup](../assets/images/fig-79-c3-solo-lectura.png)
+
+*Figura 79. C3 Presupuesto en solo lectura: wireframe y mockup.*
+
+
+### 4.6.12 C4 Crear cuenta de cliente
 
 **User stories:** US34.
 
 La cuenta es opcional. La pantalla explica para qué sirve, muestra el requisito de la contraseña antes de escribirla, al menos 15 caracteres como pide NF03 (H5) y pide aceptar la política de privacidad según la Ley 29733.
 
-![C4 Crear cuenta de cliente: wireframe y mockup](../assets/images/fig-78-c4a-crear-cuenta.png)
+![C4 Crear cuenta de cliente: wireframe y mockup](../assets/images/fig-80-c4a-crear-cuenta.png)
 
-*Figura 78. C4 Crear cuenta de cliente: wireframe y mockup.*
+*Figura 80. C4 Crear cuenta de cliente: wireframe y mockup.*
 
 
-### 4.6.11 C4 Mis reparaciones
+### 4.6.13 C4 Mis reparaciones
 
 **User stories:** US35, US36.
 
 «Mis reparaciones» reúne las órdenes del cliente de distintos talleres, cada una con su estado. Para agregar una orden basta con su código (US36).
 
-![C4 Mis reparaciones: wireframe y mockup](../assets/images/fig-79-c4b-mis-reparaciones.png)
+![C4 Mis reparaciones: wireframe y mockup](../assets/images/fig-81-c4b-mis-reparaciones.png)
 
-*Figura 79. C4 Mis reparaciones: wireframe y mockup.*
+*Figura 81. C4 Mis reparaciones: wireframe y mockup.*
 
 
-### 4.6.12 N1 Aviso por WhatsApp
+### 4.6.14 N1 Aviso por WhatsApp
 
 **User stories:** US30.
 
 Los avisos de WhatsApp usan un tono corto y amable y llevan siempre el enlace a la pantalla que corresponde, para que el cliente no tenga que buscar nada (H6).
 
-![N1 Aviso por WhatsApp: wireframe y mockup](../assets/images/fig-80-n1a-aviso-whatsapp.png)
+![N1 Aviso por WhatsApp: wireframe y mockup](../assets/images/fig-82-n1a-aviso-whatsapp.png)
 
-*Figura 80. N1 Aviso por WhatsApp: wireframe y mockup.*
+*Figura 82. N1 Aviso por WhatsApp: wireframe y mockup.*
 
 
-### 4.6.13 N1 Aviso por correo
+### 4.6.15 N1 Aviso por correo
 
 **User stories:** US18.
 
 El correo repite el estado con el mismo chip y el mismo nombre que la aplicación (H4) y ofrece dejar de recibir avisos.
 
-![N1 Aviso por correo: wireframe y mockup](../assets/images/fig-81-n1b-aviso-correo.png)
+![N1 Aviso por correo: wireframe y mockup](../assets/images/fig-83-n1b-aviso-correo.png)
 
-*Figura 81. N1 Aviso por correo: wireframe y mockup.*
+*Figura 83. N1 Aviso por correo: wireframe y mockup.*
 
 ## 4.7 Flujos de usuario y prototipo
 
-Los *user flows* (flujos de usuario) muestran el recorrido de pantallas que sigue cada persona para cumplir su tarea principal. La Figura 82 es el flujo del taller para registrar una orden y enviar el presupuesto, y la Figura 83 el del cliente para seguir su reparación y aprobar el presupuesto.
+Los *user flows* (flujos de usuario) muestran el recorrido de pantallas que sigue cada persona para cumplir su tarea principal. La Figura 84 es el flujo del taller para registrar una orden y enviar el presupuesto, y la Figura 85 el del cliente para seguir su reparación y aprobar el presupuesto.
 
 ```mermaid
 flowchart LR
@@ -796,22 +819,26 @@ flowchart LR
     A6 -.->|"vence sin respuesta"| A6E["A6 Presupuesto vencido"]
 ```
 
-*Figura 82. Flujo del taller: registrar una orden y enviar el presupuesto.*
+*Figura 84. Flujo del taller: registrar una orden y enviar el presupuesto.*
 
 ```mermaid
 flowchart LR
-    N1["N1 Aviso por WhatsApp o correo"] --> C2["C2 Seguimiento"]
+    N1["N1 Aviso por WhatsApp o correo"] -->|"enlace de aprobación"| C3["C3 Presupuesto"]
+    N1 -->|"enlace de seguimiento"| C2["C2 Seguimiento"]
     QR["QR del comprobante"] --> C2
     C1["C1 Página del taller: código"] --> C2
-    N1 --> C3["C3 Presupuesto"]
-    C2 --> C3
     C3 -->|"Aprobar"| C3C["C3 Presupuesto aprobado"]
     C3 -->|"Rechazar"| C3B["C3 Confirmar rechazo"]
     C3C --> C2
+    C2 -->|"ya respondido"| C3D["C3 Solo lectura"]
+    C2 -->|"por responder"| R["Reenviarme el enlace"]
+    R --> N1
     C2 -.->|"opcional"| C4["C4 Mis reparaciones"]
 ```
 
-*Figura 83. Flujo del cliente: seguir la reparación y aprobar el presupuesto.*
+*Figura 85. Flujo del cliente: seguir la reparación y aprobar el presupuesto.*
+
+El presupuesto solo se puede aprobar o rechazar desde el enlace del aviso. Con el código o el QR se ve el estado, y si el presupuesto sigue pendiente se puede pedir que el enlace se reenvíe al contacto registrado (ES03, US27).
 
 El cliente llega a su pantalla en un solo toque desde el aviso, sin crear cuenta ni escribir el código (hipótesis H5 del capítulo 2). El taller registra una orden completa en tres pasos.
 
@@ -819,11 +846,11 @@ El cliente llega a su pantalla en un solo toque desde el aviso, sin crear cuenta
 
 Enlace del prototipo: https://claude.ai/artifact/JWfpM3N5s7rmFDCw4J33ru
 
-Los 42 mockups también están en Figma como capas editables, ordenados en tres secciones (Landing, App del taller y Vistas del cliente), con el mismo prototipo conectado en siete flujos: cuatro del cliente (aviso por WhatsApp, aviso por correo, consulta por código y equipo entregado), uno del taller desde la landing hasta la entrega y dos del taller en celular. Los botones que en la app real abren otra aplicación (mapas, llamada, WhatsApp) o que no tienen pantalla propia (imprimir, descargar, invitar) muestran un aviso que lo explica. Las pantallas de carga pasan solas a la siguiente después de un segundo, para seguir diseñando sobre ellos en los próximos sprints: https://www.figma.com/design/H65AQvu2edymNFGMKAOtxV
+Los 44 mockups también están en Figma como capas editables, para seguir diseñando sobre ellos en los próximos sprints. Están ordenados en tres secciones (Landing, App del taller y Vistas del cliente) y conectados en siete flujos navegables: cuatro del cliente (aviso por WhatsApp, aviso por correo, consulta por código y equipo entregado), uno del taller desde la landing hasta la entrega y dos del taller en celular. Los botones que en la app real abren otra aplicación (mapas, llamada, WhatsApp) o que no tienen pantalla propia (imprimir, descargar, invitar) muestran un aviso que lo explica. Las pantallas de carga pasan solas a la siguiente después de un segundo. Enlace: https://www.figma.com/design/H65AQvu2edymNFGMKAOtxV
 
 ## 4.8 Evaluación heurística
 
-Cada pantalla se revisó contra los principios de la sección 4.1, primero en el wireframe y después en el mockup. Cada problema se calificó con la escala de severidad de Nielsen: 0 (no es un problema), 1 (cosmético), 2 (menor), 3 (mayor) y 4 (catastrófico). Los de severidad 3 y 4 se corrigieron antes de cerrar el capítulo; en esta revisión también se corrigieron los de severidad 1 y 2. Los problemas 1 a 11 salieron de la revisión contra la sección 4.1, los 12 a 14 de la revisión del autor sobre los mockups y los 15 a 17 de la revisión de las pantallas de estados y celular contra el capítulo 3.
+Cada pantalla se revisó contra los principios de la sección 4.1, primero en el wireframe y después en el mockup. Cada problema se calificó con la escala de severidad de Nielsen: 0 (no es un problema), 1 (cosmético), 2 (menor), 3 (mayor) y 4 (catastrófico). Los de severidad 3 y 4 se corrigieron antes de cerrar el capítulo; en esta revisión también se corrigieron los de severidad 1 y 2. Los problemas 1 a 11 salieron de la revisión contra la sección 4.1, los 12 a 14 de la revisión del autor sobre los mockups y los 15 a 17 de la revisión de las pantallas de estados y celular contra el capítulo 3, y el 18 de una revisión externa del prototipo.
 
 | # | Pantalla | Problema encontrado | Principio | Sev. | Corrección |
 |---|---|---|---|---|---|
@@ -844,9 +871,10 @@ Cada pantalla se revisó contra los principios de la sección 4.1, primero en el
 | 15 | C2 por devolver | La línea de tiempo terminaba en «Entregado», aunque el equipo se devuelve sin reparar | H2, ciclo de vida (Figura 9) | 2 | El último paso se llama «Devuelto sin reparar» |
 | 16 | C2 listo para recoger | Decía «Tienes 30 días para recogerlo», pero US25 da 15 días por defecto; los 30 días son el plazo antes del abandono | H2, US25 | 2 | «Tienes 15 días para recogerlo» en C2 listo y en C2 por devolver, y el horario con el mismo formato de C1 y A7 |
 | 17 | A3 y A5 en celular | En la captura, la barra inferior y el botón «Nueva orden» quedaban a media página y tapaban contenido | WCAG 2.4.11 | 1 | Captura con la ventana del alto de la página, como en un celular |
+| 18 | C2, C3 y landing | Desde el código o el QR se llegaba al presupuesto con «Aprobar» activo, y la landing decía que el QR servía para aprobar | H5, ES03 | 4 | C2 abre el presupuesto en solo lectura u ofrece reenviar el enlace; solo el enlace del aviso permite responder |
 
 *Tabla 4.6. Problemas encontrados en la evaluación heurística y su corrección.*
 
-**Contraste de los mockups.** Además de la revisión visual, se midió por código el contraste de cada texto de los 38 mockups exportados de Stitch contra su fondo, con la fórmula de WCAG. Todos los textos cumplen 4.5:1 (o 3:1 si son grandes). Las únicas excepciones son el separador decorativo del selector «ES | EN», una flecha de paginación deshabilitada y las horas y el enlace de los mensajes en la imitación de WhatsApp (N1), que reproduce la interfaz de esa aplicación; WCAG no exige contraste a elementos decorativos ni deshabilitados.
+**Contraste de los mockups.** Además de la revisión visual, se midió por código el contraste de cada texto de los 40 mockups hechos en HTML contra su fondo, con la fórmula de WCAG. Todos los textos cumplen 4.5:1 (o 3:1 si son grandes). Las únicas excepciones son el separador decorativo del selector «ES | EN», una flecha de paginación deshabilitada y las horas y el enlace de los mensajes en la imitación de WhatsApp (N1), que reproduce la interfaz de esa aplicación; WCAG no exige contraste a elementos decorativos ni deshabilitados.
 
 **Limitación.** NN/g recomienda que la evaluación heurística la hagan varios evaluadores por separado, porque uno solo pasa por alto problemas (S57). Esta revisión la hicieron el autor y la IA que lo asiste, así que se complementa con las pruebas de usabilidad del prototipo (sección 4.7).

@@ -440,7 +440,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | acepté recibir avisos por WhatsApp al registrarme | se crea mi orden, recibe un presupuesto, queda lista para recoger o se acerca el fin del plazo de recojo | recibo un mensaje de plantilla aprobada con el estado y mi enlace |
+| 1 | acepté recibir avisos por WhatsApp al registrarme | se crea mi orden (US06), recibo un presupuesto (US13), la orden pasa a «Listo para recoger» o «Por devolver», vence el plazo de recojo (US25) o cambia mi código (US33) | recibo un mensaje de plantilla aprobada con el estado y mi enlace |
 | 2 | no acepté avisos por WhatsApp | ocurre un evento | el sistema solo envía correo y no usa mi número para WhatsApp |
 | 3 | respondo «STOP» o retiro mi aceptación | ocurre otro evento | el sistema deja de enviarme mensajes por WhatsApp y lo registra |
 

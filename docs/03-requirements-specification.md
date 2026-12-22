@@ -18,7 +18,7 @@ Los óvalos turquesa marcan los **momentos de la verdad**: los puntos del recorr
 | Entrega     | +1    | +1    | Orden digital con código y QR, por WhatsApp y correo        |
 | Diagnóstico | −2    | +1    | Consulta el estado sin llamar ni crear una cuenta           |
 | Presupuesto | −2    | +1    | Ve el repuesto y el monto, y aprueba en línea con registro  |
-| Reparación  | −1    | +1    | Recibe un aviso en cada cambio de estado                    |
+| Reparación  | −1    | +1    | Recibe un correo en cada cambio de estado (US18) y un WhatsApp en los momentos importantes (US30) |
 | Recojo      | +1    | +2    | Paga el monto aprobado; el historial queda en la orden      |
 
 Los riesgos que siguen después de FixTrack (diagnóstico lento, falta de repuestos, presupuesto que vence a los 7 días sin respuesta) no dependen del sistema, pero el cliente ahora los ve a tiempo.
@@ -50,11 +50,14 @@ El *ubiquitous language* (lenguaje ubicuo) es el vocabulario común del dominio 
 | Notification Channel | Canal de aviso | Correo o WhatsApp. WhatsApp solo si el cliente lo aceptó. |
 | Outbox Message | Aviso en bandeja de salida | Aviso guardado en la misma transacción que el evento que lo origina y enviado después por un proceso en segundo plano, para que no se pierda ninguno. |
 | Pickup Deadline / Warranty | Plazo de recojo / garantía | Días para recoger el equipo tras el aviso; días de cobertura desde la entrega. |
+| Warranty Return | Reingreso por garantía | Orden nueva, vinculada a una ya entregada, para atender una falla dentro del plazo de garantía. |
 | Audit Log | Registro de auditoría | Registro de solo inserción: quién, qué, cuándo, desde dónde y por qué canal. |
 
 ## 3.3 Ciclo de vida de la orden de reparación
 
 La orden y el presupuesto tienen ciclos de vida separados. «Rechazado» es un estado del presupuesto, no de la orden: si el cliente rechaza, la orden pasa a «Por devolver». El dominio rechaza cualquier transición que no esté en los diagramas (US09, TS02).
+
+La orden puede llegar a «Por devolver» desde cualquier etapa anterior a «Listo para recoger»: porque el cliente desiste antes de recibir el presupuesto, porque lo rechaza o lo deja vencer, o porque el equipo no se puede reparar, ya sea en el diagnóstico o a mitad de la reparación. En todos los casos queda registrado el motivo. Un reingreso por garantía es una orden nueva vinculada a la original, que no cambia de estado; si la garantía cubre la falla, la orden nueva pasa del diagnóstico a la reparación sin presupuesto (US39).
 
 ```mermaid
 stateDiagram-v2
@@ -74,7 +77,10 @@ stateDiagram-v2
     IR --> W: presupuesto adicional (US26)
     IR --> L: termina
     L --> E: entrega
-    D --> PD: irreparable
+    R --> PD: el cliente desiste
+    D --> PD: irreparable, o el cliente desiste
+    D --> IR: falla cubierta por garantía (US39)
+    IR --> PD: no se pudo completar
     W --> PD: rechazo, o vencido sin nueva versión (US29)
     PD --> DS: devuelve
     L --> A: 30 días y 2 avisos
@@ -111,7 +117,7 @@ Cada story sigue el patrón *Como [rol], quiero [acción], para [beneficio]* y t
 
 Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcionista, técnico y dueño.
 
-**37 stories · 105 story points.**
+**39 stories · 110 story points.**
 
 ### 3.4.1 EP01 · Landing Page
 
@@ -157,8 +163,9 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | el sitio se muestra en inglés por defecto | el visitante selecciona español | todos los textos se presentan en español |
-| 2 | el visitante eligió un idioma | navega entre secciones o vuelve otro día | el sitio mantiene el idioma elegido |
+| 1 | el visitante entra por primera vez | carga el sitio | se presenta en el idioma de su navegador y, si no es inglés ni español, en español |
+| 2 | el sitio se muestra en un idioma | el visitante selecciona el otro | todos los textos se presentan en el idioma elegido |
+| 3 | el visitante eligió un idioma | navega entre secciones o vuelve otro día | el sitio mantiene el idioma elegido |
 
 ### 3.4.2 EP02 · Repair Order Management
 
@@ -232,7 +239,9 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | 1 | la orden está en «Recibido» | el técnico inicia el diagnóstico | la orden pasa a «En diagnóstico» y el cambio queda en el historial con fecha y responsable |
 | 2 | la orden está en «En reparación» | el técnico termina el trabajo | la orden pasa a «Listo para recoger» |
 | 3 | el equipo es técnicamente irreparable | el técnico lo registra durante el diagnóstico | la orden pasa a «Por devolver» con el motivo |
-| 4 | la transición no está permitida en el diagrama de estados | el técnico intenta aplicarla | el sistema la rechaza e indica el motivo |
+| 4 | la orden está en «En reparación» y la reparación no se puede completar | el técnico lo registra con el motivo | la orden pasa a «Por devolver» y la reparación aprobada no se cobra |
+| 5 | la orden está en «Recibido» o «En diagnóstico» y el cliente desiste | el taller registra el desistimiento | la orden pasa a «Por devolver» con el motivo |
+| 6 | la transición no está permitida en el diagrama de estados | el técnico intenta aplicarla | el sistema la rechaza e indica el motivo |
 
 #### US10 · Asignar técnico a una orden
 
@@ -254,7 +263,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
 | 1 | la orden está en «Listo para recoger» | registro la entrega con los días de garantía (por defecto los del taller) | la orden pasa a «Entregado» y se calcula la fecha de fin de garantía |
-| 2 | la orden está en «Por devolver» | registro la devolución | la orden pasa a «Devuelto sin reparar» y solo queda como cobro el diagnóstico informado |
+| 2 | la orden está en «Por devolver» | registro la devolución | la orden pasa a «Devuelto sin reparar» y solo queda como cobro el diagnóstico informado, si el diagnóstico llegó a iniciarse |
 | 3 | la orden está en «En reparación» | intento registrar la entrega | el sistema rechaza la operación |
 
 #### US33 · Regenerar el código de seguimiento
@@ -267,6 +276,19 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 |---|---|---|---|
 | 1 | la orden está activa | regenero su código | el sistema emite un código y QR nuevos, el anterior deja de funcionar y el cambio queda en la auditoría |
 | 2 | el cliente tiene correo o WhatsApp | se regenera el código | el sistema le envía el código nuevo por esos canales |
+
+#### US39 · Registrar un reingreso por garantía
+
+`FT-98` · EP02 · **3 SP** · Sprint 8 · Jira: *US39 Register warranty return*
+
+**Como** recepcionista, **quiero** registrar el reingreso de un equipo que sigue en garantía, **para** atender el reclamo sin cobrarle de nuevo al cliente ni perder la relación con la reparación original.
+
+| # | Dado que | Cuando | Entonces |
+|---|---|---|---|
+| 1 | la orden está en «Entregado» y su garantía está vigente | registro el reingreso con la falla reportada | el sistema crea una orden nueva en «Recibido», vinculada a la original y con costo de diagnóstico cero |
+| 2 | la orden es un reingreso y está en «En diagnóstico» | el técnico confirma que la garantía cubre la falla | la orden pasa a «En reparación» sin presupuesto y el motivo queda en el historial |
+| 3 | la orden es un reingreso y está en «En diagnóstico» | el técnico registra con su motivo que la garantía no cubre la falla | la reparación sigue el flujo normal y requiere un presupuesto aprobado |
+| 4 | la garantía ya venció | intento registrar el reingreso | el sistema lo rechaza y ofrece crear una orden normal |
 
 ### 3.4.3 EP03 · Quotes & Approvals
 
@@ -396,7 +418,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
 | 1 | la orden tiene cambios de estado | consulto el seguimiento | el sistema presenta cada estado con su fecha en orden cronológico |
-| 2 | la orden solo fue recibida | consulto el seguimiento | el sistema presenta únicamente «Recibido» |
+| 2 | la orden solo fue recibida | consulto el seguimiento | el sistema presenta «Recibido» con su fecha como paso actual y los pasos siguientes atenuados y sin fecha |
 
 #### US18 · Recibir avisos por correo
 
@@ -418,7 +440,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | acepté recibir avisos por WhatsApp al registrarme | mi orden recibe un presupuesto, queda lista para recoger o se acerca el fin del plazo de recojo | recibo un mensaje de plantilla aprobada con el estado y mi enlace |
+| 1 | acepté recibir avisos por WhatsApp al registrarme | se crea mi orden, recibe un presupuesto, queda lista para recoger o se acerca el fin del plazo de recojo | recibo un mensaje de plantilla aprobada con el estado y mi enlace |
 | 2 | no acepté avisos por WhatsApp | ocurre un evento | el sistema solo envía correo y no usa mi número para WhatsApp |
 | 3 | respondo «STOP» o retiro mi aceptación | ocurre otro evento | el sistema deja de enviarme mensajes por WhatsApp y lo registra |
 
@@ -483,6 +505,19 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | 2 | las credenciales son incorrectas | intento iniciar sesión | el sistema niega el acceso con un mensaje genérico que no revela qué dato es incorrecto |
 | 3 | cierro sesión o pasan 30 minutos sin actividad | intento seguir trabajando | el sistema pide iniciar sesión otra vez |
 
+#### US38 · Restablecer la contraseña
+
+`FT-97` · EP05 · **2 SP** · Sprint 7 · Jira: *US38 Reset password*
+
+**Como** usuario con cuenta (del taller o cliente), **quiero** restablecer mi contraseña si la olvidé, **para** volver a entrar sin pedir ayuda.
+
+| # | Dado que | Cuando | Entonces |
+|---|---|---|---|
+| 1 | ingreso mi correo en «¿Olvidaste tu contraseña?» | lo envío | el sistema muestra siempre el mismo mensaje, exista o no la cuenta, y si existe envía un enlace de un solo uso que vence en 30 minutos |
+| 2 | abro un enlace vigente | defino una contraseña nueva que cumple NF03 | el sistema la guarda, invalida el enlace y cierra las demás sesiones abiertas |
+| 3 | el enlace venció o ya se usó | lo abro | el sistema lo rechaza y ofrece pedir uno nuevo |
+| 4 | la cuenta quedó bloqueada por intentos fallidos (ES01) | restablezco la contraseña | la cuenta se desbloquea |
+
 #### US22 · Gestionar cuentas del personal
 
 `FT-68` · EP05 · **5 SP** · Sprint 6 · Jira: *US22 Manage staff accounts*
@@ -514,7 +549,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | la aplicación se presenta en el idioma del navegador o en inglés por defecto | selecciono español | los textos y mensajes se presentan en español |
+| 1 | la aplicación se presenta en el idioma del navegador o, si no es inglés ni español, en español | selecciono el otro idioma | los textos y mensajes se presentan en el idioma elegido |
 | 2 | elegí un idioma | vuelvo a ingresar | la aplicación conserva mi elección |
 
 ### 3.4.6 EP07 · Customer Portal
@@ -1189,24 +1224,26 @@ El *product backlog* es la lista ordenada de todo el trabajo del producto. Está
 | 65 | FT-77 | ES08 | Negar una aprobación | EP06 | 2 | S7 |
 | 66 | FT-78 | ES01 | Fuerza bruta en el inicio de sesión | EP06 | 3 | S7 |
 | 67 | FT-79 | NF12 | Observabilidad sin datos personales | EP08 | 2 | S7 |
-| 68 | FT-80 | US34 | Crear una cuenta de cliente | EP07 | 3 | S8 |
-| 69 | FT-81 | US35 | Ver mis reparaciones | EP07 | 3 | S8 |
-| 70 | FT-82 | US36 | Vincular una orden a mi cuenta | EP07 | 3 | S8 |
-| 71 | FT-83 | TS20 | Endpoints de cuenta de cliente | EP07 | 3 | S8 |
-| 72 | FT-84 | ES10 | Vincular una orden ajena | EP06 | 2 | S8 |
-| 73 | FT-85 | NF05 | Retención y anonimización | EP08 | 2 | S8 |
-| 74 | FT-86 | NF06 | Respaldo y restauración | EP08 | 2 | S8 |
-| 75 | FT-87 | NF08 | Gestión de incidentes | EP08 | 1 | S8 |
-| 76 | FT-88 | US01 | Conocer la propuesta de valor | EP01 | 2 | S9 |
-| 77 | FT-89 | US02 | Conocer los beneficios por segmento | EP01 | 2 | S9 |
-| 78 | FT-90 | US03 | Acceder a la aplicación desde la landing | EP01 | 2 | S9 |
-| 79 | FT-91 | US04 | Cambiar el idioma de la landing | EP01 | 1 | S9 |
-| 80 | FT-92 | US23 | Cambiar el idioma de la aplicación | EP05 | 2 | S9 |
-| 81 | FT-93 | NF09 | Internacionalización | EP08 | 1 | S9 |
-| 82 | FT-94 | NF01 | Accesibilidad WCAG 2.2 AA | EP08 | 3 | S9 |
-| 83 | FT-95 | NF02 | Rendimiento | EP08 | 2 | S9 |
-| 84 | FT-96 | NF11 | Verificación ASVS 5.0 nivel 2 | EP08 | 3 | S9 |
-| | | | **Total** | | **225** | |
+| 68 | FT-97 | US38 | Restablecer la contraseña | EP05 | 2 | S7 |
+| 69 | FT-80 | US34 | Crear una cuenta de cliente | EP07 | 3 | S8 |
+| 70 | FT-81 | US35 | Ver mis reparaciones | EP07 | 3 | S8 |
+| 71 | FT-82 | US36 | Vincular una orden a mi cuenta | EP07 | 3 | S8 |
+| 72 | FT-83 | TS20 | Endpoints de cuenta de cliente | EP07 | 3 | S8 |
+| 73 | FT-84 | ES10 | Vincular una orden ajena | EP06 | 2 | S8 |
+| 74 | FT-85 | NF05 | Retención y anonimización | EP08 | 2 | S8 |
+| 75 | FT-86 | NF06 | Respaldo y restauración | EP08 | 2 | S8 |
+| 76 | FT-87 | NF08 | Gestión de incidentes | EP08 | 1 | S8 |
+| 77 | FT-98 | US39 | Registrar un reingreso por garantía | EP02 | 3 | S8 |
+| 78 | FT-88 | US01 | Conocer la propuesta de valor | EP01 | 2 | S9 |
+| 79 | FT-89 | US02 | Conocer los beneficios por segmento | EP01 | 2 | S9 |
+| 80 | FT-90 | US03 | Acceder a la aplicación desde la landing | EP01 | 2 | S9 |
+| 81 | FT-91 | US04 | Cambiar el idioma de la landing | EP01 | 1 | S9 |
+| 82 | FT-92 | US23 | Cambiar el idioma de la aplicación | EP05 | 2 | S9 |
+| 83 | FT-93 | NF09 | Internacionalización | EP08 | 1 | S9 |
+| 84 | FT-94 | NF01 | Accesibilidad WCAG 2.2 AA | EP08 | 3 | S9 |
+| 85 | FT-95 | NF02 | Rendimiento | EP08 | 2 | S9 |
+| 86 | FT-96 | NF11 | Verificación ASVS 5.0 nivel 2 | EP08 | 3 | S9 |
+| | | | **Total** | | **230** | |
 
 | Sprint | Objetivo (sprint goal) | Stories | SP |
 |---|---|---|---|
@@ -1217,15 +1254,15 @@ El *product backlog* es la lista ordenada de todo el trabajo del producto. Está
 | Sprint 4 · Presupuestos | El técnico envía un presupuesto con tipo de repuesto y el cliente lo aprueba o rechaza con un toque. | 8 | 27 |
 | Sprint 5 · Avisos | El cliente recibe avisos por correo y WhatsApp sin que se pierda ninguno. **Release v0.2.0 · Presupuestos y avisos.** | 8 | 24 |
 | Sprint 6 · Cierre de la orden y personal | El taller cierra cada orden con constancia (entrega, devolución, abandono) y gestiona a su personal. | 8 | 23 |
-| Sprint 7 · Taller público y auditoría | Cada taller tiene su página pública y el dueño puede probar cualquier acción ante un reclamo. **Release v0.3.0 · Plataforma multi-taller.** | 10 | 22 |
-| Sprint 8 · Portal del cliente | El cliente ve en una sola cuenta sus reparaciones de todos los talleres. | 8 | 19 |
+| Sprint 7 · Taller público y auditoría | Cada taller tiene su página pública, el dueño puede probar cualquier acción ante un reclamo y cualquier usuario puede restablecer su contraseña. **Release v0.3.0 · Plataforma multi-taller.** | 11 | 24 |
+| Sprint 8 · Portal del cliente | El cliente ve en una sola cuenta sus reparaciones de todos los talleres y el taller atiende los reingresos por garantía. | 9 | 22 |
 | Sprint 9 · Landing y release | La landing presenta el producto, todo funciona en dos idiomas y la versión pasa la verificación ASVS nivel 2. **Release v1.0.0 · Producto completo.** | 9 | 18 |
 
 ### 3.8.1 Backlog en Jira
 
 El backlog está cargado en el proyecto FixTrack de Jira (`fixtrack.atlassian.net`, clave FT) con las mismas claves, story points, épicas y etiquetas (`landing`, `frontend`, `api`, `technical`, `security`, `nfr`).
 
-Las Figuras 11 a 15 muestran el backlog completo en Jira, de FT-13 a FT-96, sin repetir ninguna story. El encabezado de la Figura 11 indica 84 actividades y 225 story points, el mismo total de la sección 3.8. Todas están en «Por hacer» porque aún no empieza ningún sprint.
+Las Figuras 11 a 15 muestran el backlog en Jira, de FT-13 a FT-96, sin repetir ninguna story. Se capturaron antes de agregar US38 (FT-97) y US39 (FT-98), que se sumaron al revisar el diseño del capítulo 4; por eso el encabezado de la Figura 11 indica 84 actividades y 225 story points, y no las 86 y 230 de la sección 3.8. Todas están en «Por hacer» porque aún no empieza ningún sprint.
 
 ![Backlog de FixTrack en Jira, stories FT-13 a FT-26, con el encabezado con 84 actividades y 225 story points](../assets/images/fig-11-jira-backlog-1.png)
 

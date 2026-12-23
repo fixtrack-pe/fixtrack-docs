@@ -895,6 +895,7 @@
       cursor: pointer;
     }
   </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
 </head>
 <body>
   <div class="app-shell">
@@ -1024,40 +1025,7 @@
           </div>
         </section>
 
-        <!-- Card 2: Plazos y avisos -->
-        <section class="card" aria-label="Plazos y avisos">
-          <h2 class="card-title">Plazos y avisos</h2>
-
-          <div class="field-grid">
-            <div class="field">
-              <label class="field-label" for="defValidity">Vigencia por defecto del presupuesto</label>
-              <div class="input-wrap">
-                <input id="defValidity" type="text" value="7 días">
-                <span class="material-symbols-outlined" style="font-size: 18px; color: var(--fx-on-surface-variant);">arrow_drop_down</span>
-              </div>
-            </div>
-
-            <div class="field">
-              <label class="field-label" for="pickupDeadline">Plazo de recojo</label>
-              <div class="input-wrap">
-                <input id="pickupDeadline" type="text" value="30 días">
-                <span class="material-symbols-outlined" style="font-size: 18px; color: var(--fx-on-surface-variant);">arrow_drop_down</span>
-              </div>
-              <span class="helper-text">Después de 2 avisos sin recojo, la orden pasa a Abandonado</span>
-            </div>
-          </div>
-
-          <div class="toggles-list">
-            <div class="toggle-row">
-              <span class="toggle-label">Avisos por WhatsApp</span>
-              <div class="switch" role="switch" aria-checked="true" aria-label="Avisos por WhatsApp"></div>
-            </div>
-            <div class="toggle-row">
-              <span class="toggle-label">Avisos por correo</span>
-              <div class="switch" role="switch" aria-checked="true" aria-label="Avisos por correo"></div>
-            </div>
-          </div>
-        </section>
+        
 
         <div class="actions-footer">
           <button type="button" class="btn-filled">Guardar cambios</button>

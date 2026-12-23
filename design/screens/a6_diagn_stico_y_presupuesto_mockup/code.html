@@ -1305,6 +1305,8 @@
       font-weight: 600;
     }
   </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
+<style>.seg-sm{display:grid!important;grid-template-columns:auto auto auto!important;width:220px}.seg-sm button{padding:0 6px!important;font-size:12px!important;white-space:nowrap}.items-table td,.items-table th{padding-left:6px!important;padding-right:6px!important}</style>
 </head>
 <body>
   <div class="app-shell">
@@ -1404,10 +1406,10 @@
               <table class="items-table">
                 <thead>
                   <tr>
-                    <th style="width: 162px;">Tipo</th>
+                    <th style="width: 134px;">Tipo</th>
                     <th>Descripción</th>
-                    <th style="width: 168px;">Tipo de repuesto</th>
-                    <th style="width: 110px; text-align: right;">Precio (S/)</th>
+                    <th style="width: 236px;">Tipo de repuesto</th>
+                    <th style="width: 92px; text-align: right;">Precio (S/)</th>
                     <th style="width: 40px;" aria-label="Eliminar"></th>
                   </tr>
                 </thead>
@@ -1425,7 +1427,7 @@
                     <td>
                       <div class="seg-sm" role="group" aria-label="Tipo de repuesto">
                         <button type="button" class="is-active">Original</button>
-                        <button type="button">Alternativo</button>
+                        <button type="button">Alternativo</button><button type="button">Usado</button>
                       </div>
                     </td>
                     <td>
@@ -1445,7 +1447,7 @@
                       </select>
                     </td>
                     <td>
-                      <input type="text" class="cell-input" value="Cambio de módulo y limpieza" aria-label="Descripción">
+                      <input type="text" class="cell-input" value="Cambio y limpieza" aria-label="Descripción">
                     </td>
                     <td style="color: var(--fx-on-surface-variant); text-align: center;">—</td>
                     <td>
@@ -1460,7 +1462,7 @@
                 </tbody>
               </table>
 
-              <button type="button" class="add-line-btn">+ Agregar línea</button>
+              <button type="button" class="add-line-btn">+ Agregar línea</button><p class="helper-text" style="margin:0">Los repuestos alternativos o usados se destacan y el cliente debe aceptarlos.</p>
 
               <div class="totals-bar">
                 <span class="totals-label">Total</span>
@@ -1540,7 +1542,8 @@
                 </div>
               </div>
 
-              <div class="pv-btn-fill">Aprobar presupuesto</div>
+              <div style="font-size:11px;color:var(--fx-on-surface-variant)">Si apruebas, pagas S/ 180.00 en total. El diagnóstico (S/ 30.00) no se cobra aparte.</div>
+<div class="pv-btn-fill">Aprobar presupuesto</div>
               <div class="pv-btn-out">Rechazar</div>
             </div>
           </aside>

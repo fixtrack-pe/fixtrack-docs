@@ -712,6 +712,8 @@
       color: var(--wf-text-primary);
     }
   </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.footer-links a,.footer-link{min-height:44px;display:inline-flex;align-items:center}</style>
+<style>.fx-tr{display:flex;gap:10px}.nav-link{white-space:nowrap}</style>
 </head>
 <body>
   <!-- 1. Sticky Header -->
@@ -731,7 +733,7 @@
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#beneficios" class="nav-link">Beneficios</a>
         <a href="#como-funciona" class="nav-link">Cómo funciona</a>
-        <a href="#preguntas" class="nav-link">Preguntas</a>
+        <a href="#preguntas" class="nav-link">Preguntas</a><a href="#trk" class="nav-link">Sigue tu reparación</a>
       </nav>
 
       <div class="header-actions">
@@ -760,7 +762,7 @@
           <div class="hero-ctas">
             <button type="button" class="btn btn-filled">Registrar mi taller gratis</button>
             <a href="#como-funciona" class="btn btn-text">Ver cómo funciona</a>
-          </div>
+          </div><form class="fx-trk" aria-label="Sigue tu reparación" style="margin-top:28px;padding:20px;border:1px solid #777;border-radius:16px;background:#fff;color:#1A1A1A;max-width:520px"><label for="trk" style="display:block;font-size:16px;line-height:24px;font-weight:600;margin-bottom:4px">Sigue tu reparación</label><p id="trkh" style="margin:0 0 12px;font-size:14px;line-height:20px;color:inherit">Escribe el código de tu comprobante o del mensaje del taller.</p><div class="fx-tr"><input id="trk" type="text" value="7K2M-9QXA-C4RB1" aria-describedby="trkh" style="flex:1;min-width:0;height:48px;padding:0 14px;border:1.5px solid #777;border-radius:10px;background:transparent;color:inherit;font:500 15px 'JetBrains Mono',monospace"><button type="button" class="btn" style="min-height:48px;padding:0 20px;border-radius:999px;background:transparent;color:#1A1A1A;border:1.5px solid #555;font:600 14px/20px Inter,sans-serif;white-space:nowrap;cursor:pointer">Ver estado</button></div></form>
         </div>
 
         <div class="video-placeholder" aria-label="Video de demostración en bucle">

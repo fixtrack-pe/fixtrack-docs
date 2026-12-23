@@ -122,6 +122,7 @@
     .btn-outlined { background-color: var(--wf-bg); color: var(--wf-text-primary); border: 1.5px solid var(--wf-border-strong); }
     .btn-filled { background-color: var(--wf-solid); color: var(--wf-on-solid); border: 1.5px solid var(--wf-solid); }
   </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
 </head>
 <body>
   <div class="viewport-frame">
@@ -151,7 +152,6 @@
             </div>
             <div style="display: flex; gap: 10px;">
               <span class="btn btn-filled">Cambiar estado</span>
-              <span class="btn btn-outlined">Reenviar enlace</span>
             </div>
           </section>
           <div class="columns">
@@ -163,7 +163,7 @@
             <div class="col-stack">
               <div class="card"><div class="card-title">Cliente</div><p style="font-size: 14px;">Lucía Torres · 987 654 321</p></div>
               <div class="card"><div class="card-title">Técnico asignado</div><p style="font-size: 14px;">Jorge Huamán</p></div>
-              <div class="card"><div class="card-title">Historial</div><p style="font-size: 13px; color: var(--wf-text-secondary);">En reparación · 19 dic</p></div>
+              <div class="card"><div class="card-title">Historial</div><p style="font-size: 13px; color: var(--wf-text-secondary);">En reparación · 20 dic</p></div>
             </div>
           </div>
         </main>
@@ -198,13 +198,13 @@
               </label>
               <label class="radio-card">
                 <input type="radio" name="next-status" />
-                <span>Esperando aprobación · presupuesto adicional</span>
+                <span>Por devolver · la reparación no se pudo completar</span>
               </label>
             </div>
           </div>
 
           <div class="field">
-            <label class="field-label" for="status-note">Nota <span style="font-weight: 400; color: var(--wf-text-secondary);">(opcional)</span></label>
+            <label class="field-label" for="status-note">Nota <span style="font-weight: 400; color: var(--wf-text-secondary);">(obligatoria si eliges «Por devolver»)</span></label>
             <textarea id="status-note" class="textarea-field" placeholder="Ej. Se probó la carga rápida y quedó funcionando al 100%."></textarea>
           </div>
 

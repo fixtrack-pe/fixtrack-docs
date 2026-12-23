@@ -76,6 +76,7 @@
     .btn-outlined { background-color: var(--fx-surface-lowest); color: var(--fx-primary); border: 1.5px solid var(--fx-outline); }
     .btn-filled { background-color: var(--fx-primary); color: var(--fx-on-primary); border: none; }
   </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
 </head>
 <body>
   <div class="viewport-frame">
@@ -100,11 +101,10 @@
             <div style="display: flex; align-items: center; gap: 12px;">
               <h1 class="page-title">Samsung Galaxy A54</h1>
               <span class="code-badge">7K2M-9QXA-C4RB1</span>
-              <span class="chip-neutral">En reparación</span>
+              <span class="chip-neutral" style="background-color:#2DD4BF;color:#00201C">En reparación</span>
             </div>
             <div style="display: flex; gap: 10px;">
               <span class="btn btn-filled">Cambiar estado</span>
-              <span class="btn btn-outlined">Reenviar enlace</span>
             </div>
           </section>
           <div class="columns">
@@ -116,7 +116,7 @@
             <div class="col-stack">
               <div class="card"><div class="card-title">Cliente</div><p style="font-size: 14px;">Lucía Torres · 987 654 321</p></div>
               <div class="card"><div class="card-title">Técnico asignado</div><p style="font-size: 14px;">Jorge Huamán</p></div>
-              <div class="card"><div class="card-title">Historial</div><p style="font-size: 13px; color: var(--fx-on-surface-variant);">En reparación · 19 dic</p></div>
+              <div class="card"><div class="card-title">Historial</div><p style="font-size: 13px; color: var(--fx-on-surface-variant);">En reparación · 20 dic</p></div>
             </div>
           </div>
         </main>
@@ -135,7 +135,7 @@
         <div class="dialog-body">
           <div class="current-row">
             <span class="field-label">Estado actual</span>
-            <span class="chip-neutral">
+            <span class="chip-neutral" style="background-color:#2DD4BF;color:#00201C">
               <span class="material-symbols-outlined" style="font-size: 16px;">build</span>
               En reparación
             </span>
@@ -150,13 +150,13 @@
               </label>
               <label class="radio-card">
                 <input type="radio" name="next-status" />
-                <span>Esperando aprobación · presupuesto adicional</span>
+                <span>Por devolver · la reparación no se pudo completar</span>
               </label>
             </div>
           </div>
 
           <div class="field">
-            <label class="field-label" for="status-note">Nota <span style="font-weight: 400; color: var(--fx-on-surface-variant);">(opcional)</span></label>
+            <label class="field-label" for="status-note">Nota <span style="font-weight: 400; color: var(--fx-on-surface-variant);">(obligatoria si eliges «Por devolver»)</span></label>
             <textarea id="status-note" class="textarea-field" placeholder="Ej. Se probó la carga rápida y quedó funcionando al 100%."></textarea>
           </div>
 

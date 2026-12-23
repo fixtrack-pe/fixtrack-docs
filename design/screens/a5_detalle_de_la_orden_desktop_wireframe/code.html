@@ -1519,6 +1519,8 @@
       color: var(--wf-text-secondary);
     }
   </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
+<style>.order-header{flex-wrap:nowrap!important}.order-header-left{flex-wrap:nowrap!important;min-width:0}.order-header-actions .btn{padding:0 14px!important;white-space:nowrap}.order-header .page-title{font-size:26px!important;white-space:nowrap}.order-header-left{gap:8px!important}</style>
 </head>
 <body>
   <div class="app-shell">
@@ -1609,10 +1611,8 @@
           </div>
 
           <div class="order-header-actions">
-            <button type="button" class="btn btn-filled">
-              Cambiar estado
-              <span class="material-symbols-outlined">arrow_drop_down</span>
-            </button>
+            <button type="button" class="btn btn-filled"><span class="material-symbols-outlined" style="font-size: 18px;">how_to_reg</span>
+Registrar aprobación</button>
             <button type="button" class="btn btn-outlined">
               <span class="material-symbols-outlined">send</span>
               Reenviar enlace
@@ -1658,7 +1658,8 @@
                 </span>
               </div>
 
-              <div class="photo-grid">
+              <p class="intake-note" style="margin:0 0 12px"><strong>Falla reportada:</strong> No carga al conectar el cable y el puerto se siente flojo.</p>
+<div class="photo-grid">
                 <div class="photo-placeholder">
                   <span class="material-symbols-outlined">image</span>
                   <span>Foto 1</span>
@@ -1686,7 +1687,8 @@
               <p class="diagnosis-body">
                 El puerto de carga está dañado y no permite cargar el equipo. Se requiere reemplazo del módulo de carga y limpieza interna.
               </p>
-            </section>
+            <p class="quote-validity" style="margin:8px 0 0">Costo de diagnóstico: S/ 30.00, informado al ingreso. No se cobra aparte si aprueba.</p>
+</section>
 
             <!-- Card: Presupuesto v1 -->
             <section class="card" aria-label="Presupuesto v1">
@@ -1715,16 +1717,7 @@
                 </div>
               </div>
 
-              <div class="quote-actions">
-                <button type="button" class="btn-text">
-                  <span class="material-symbols-outlined" style="font-size: 18px;">how_to_reg</span>
-                  Registrar aprobación presencial
-                </button>
-                <button type="button" class="btn-text">
-                  <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
-                  Crear presupuesto adicional
-                </button>
-              </div>
+              
             </section>
           </div>
 
@@ -1823,15 +1816,6 @@
             </section>
           </div>
         </div>
-
-        <!-- Bottom Area -->
-        <section class="bottom-bar" aria-label="Entrega del equipo">
-          <button type="button" class="btn btn-disabled" disabled>
-            <span class="material-symbols-outlined">handshake</span>
-            Registrar entrega
-          </button>
-          <span class="helper-text">Disponible cuando la orden esté Lista para recoger</span>
-        </section>
       </main>
     </div>
   </div>

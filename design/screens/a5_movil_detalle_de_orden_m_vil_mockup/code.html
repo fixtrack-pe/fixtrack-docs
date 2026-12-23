@@ -321,6 +321,8 @@
       border: 1.5px solid var(--fx-outline);
     }
   </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.filter-chip{min-height:44px}</style>
+<style>.bottom-bar .btn{padding-left:8px!important;padding-right:8px!important;white-space:nowrap;font-size:14px}</style>
 </head>
 <body>
   <div class="screen">
@@ -379,7 +381,8 @@
             Con funda
           </span>
         </div>
-        <div class="photo-grid">
+        <p class="note-box" style="margin-bottom:10px"><strong>Falla reportada:</strong> No carga al conectar el cable y el puerto se siente flojo.</p>
+<div class="photo-grid">
           <div class="photo-box"><span class="material-symbols-outlined">image</span><span>Foto 1</span></div>
           <div class="photo-box"><span class="material-symbols-outlined">image</span><span>Foto 2</span></div>
           <div class="photo-box"><span class="material-symbols-outlined">image</span><span>Foto 3</span></div>
@@ -396,7 +399,7 @@
         <p class="body-text">
           El puerto de carga está dañado y no permite cargar el equipo. Se requiere reemplazo del módulo de carga y limpieza interna.
         </p>
-      </section>
+      <p class="tl-meta" style="margin-top:8px">Costo de diagnóstico: S/ 30.00. No se cobra aparte si aprueba.</p></section>
 
       <section class="card" aria-label="Presupuesto v1">
         <div class="card-header">
@@ -455,8 +458,7 @@
         <span class="material-symbols-outlined" style="font-size: 18px;">send</span>
         Reenviar enlace
       </button>
-      <button type="button" class="btn btn-filled">
-        Cambiar estado
+      <button type="button" class="btn btn-filled">Registrar aprobación
       </button>
     </div>
   </div>

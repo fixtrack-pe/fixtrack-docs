@@ -1407,6 +1407,14 @@
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
 <style>.order-header{flex-wrap:nowrap!important}.order-header-left{flex-wrap:nowrap!important;min-width:0}.order-header-actions .btn{padding:0 14px!important;white-space:nowrap}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -1452,11 +1460,11 @@
         </div>
 
         <div class="top-bar-right">
-          <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+          <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
             <span class="is-active">ES</span>
             <span>|</span>
             <span>EN</span>
-          </button>
+          </button></div>
 
           <div class="user-chip">
             <div class="avatar-circle" aria-hidden="true">JH</div>
@@ -1484,7 +1492,7 @@
                 <span class="material-symbols-outlined" style="font-size: 18px;">content_copy</span>
               </button>
             </div>
-            <span class="chip" style="background-color:#DDE4E1;color:#171D1B"><span class="material-symbols-outlined" style="font-size: 16px;">biotech</span>En diagnóstico</span>
+            <span class="chip" style="background-color:var(--fx-dim,#DDE4E1);color:var(--fx-on-surface,#171D1B)"><span class="material-symbols-outlined" style="font-size: 16px;">biotech</span>En diagnóstico</span>
           </div>
 
           <div class="order-header-actions"><button type="button" class="btn btn-outlined">El cliente desiste</button><button type="button" class="btn btn-filled"><span class="material-symbols-outlined" style="font-size: 18px;">request_quote</span>Crear presupuesto</button><button type="button" class="overflow-btn" aria-label="Más opciones" aria-expanded="false" onclick="const m=document.getElementById(&#39;overflowMenu&#39;);const open=m.classList.toggle(&#39;is-open&#39;);this.setAttribute(&#39;aria-expanded&#39;,String(open));">

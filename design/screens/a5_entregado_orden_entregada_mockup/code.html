@@ -1407,6 +1407,14 @@
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
 <style>.order-header{flex-wrap:nowrap!important}.order-header-left{flex-wrap:nowrap!important;min-width:0}.order-header-actions .btn{padding:0 14px!important;white-space:nowrap}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -1452,11 +1460,11 @@
         </div>
 
         <div class="top-bar-right">
-          <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+          <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
             <span class="is-active">ES</span>
             <span>|</span>
             <span>EN</span>
-          </button>
+          </button></div>
 
           <div class="user-chip">
             <div class="avatar-circle" aria-hidden="true">JH</div>
@@ -1484,7 +1492,7 @@
                 <span class="material-symbols-outlined" style="font-size: 18px;">content_copy</span>
               </button>
             </div>
-            <span class="chip" style="background-color:#64FCBF;color:#002114"><span class="material-symbols-outlined" style="font-size: 16px;">handshake</span>Entregado</span>
+            <span class="chip" style="background-color:var(--fx-success-container,#64FCBF);color:var(--fx-on-success-container,#002114)"><span class="material-symbols-outlined" style="font-size: 16px;">handshake</span>Entregado</span>
           </div>
 
           <div class="order-header-actions"><button type="button" class="btn btn-filled">Registrar reingreso</button><button type="button" class="overflow-btn" aria-label="Más opciones" aria-expanded="false" onclick="const m=document.getElementById(&#39;overflowMenu&#39;);const open=m.classList.toggle(&#39;is-open&#39;);this.setAttribute(&#39;aria-expanded&#39;,String(open));">
@@ -1504,7 +1512,7 @@
           </div>
         </section>
 
-        <div style="margin-bottom:20px"><div class="fx-ban" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid #BBCAC5;border-radius:12px;background:#EFF5F2;font-size:14px;line-height:20px"><span class="material-symbols-outlined" style="font-size: 20px;flex:none">verified_user</span><span><strong>Garantía vigente hasta el 21 mar 2027.</strong> Si el equipo vuelve con la misma falla, registra el reingreso: no se cobra diagnóstico.</span></div></div>
+        <div style="margin-bottom:20px"><div class="fx-ban" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--fx-outline-variant,#BBCAC5);border-radius:12px;background:var(--fx-surface-low,#EFF5F2);font-size:14px;line-height:20px"><span class="material-symbols-outlined" style="font-size: 20px;flex:none">verified_user</span><span><strong>Garantía vigente hasta el 21 mar 2027.</strong> Si el equipo vuelve con la misma falla, registra el reingreso: no se cobra diagnóstico.</span></div></div>
         <div class="columns">
           <!-- Left Column (Wider) -->
           <div class="col-stack">
@@ -1564,7 +1572,7 @@
             <section class="card" aria-label="Presupuesto v1">
               <div class="card-header">
                 <h2 class="card-title">Presupuesto v1</h2>
-                <span class="chip" style="background-color:#64FCBF;color:#002114"><span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>Aprobado</span>
+                <span class="chip" style="background-color:var(--fx-success-container,#64FCBF);color:var(--fx-on-success-container,#002114)"><span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>Aprobado</span>
               </div>
               <p class="quote-validity">Aprobado por Lucía Torres desde su enlace · 19 dic, 11:42 a. m.</p>
 

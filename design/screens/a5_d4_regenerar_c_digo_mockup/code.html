@@ -27,7 +27,7 @@
       --fx-on-error-container: #410002;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #DCE5E1; color: var(--fx-on-surface); font-variant-numeric: tabular-nums; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--fx-dim,#DCE5E1); color: var(--fx-on-surface); font-variant-numeric: tabular-nums; line-height: 1.45; -webkit-font-smoothing: antialiased; }
     .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; font-size: 20px; line-height: 1; user-select: none; }
     .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20; }
 
@@ -65,9 +65,17 @@
     .dialog-footer { padding: 16px 24px 20px; border-top: 1px solid var(--fx-outline-variant); display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
     .btn { min-height: 48px; padding: 0 24px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
     .btn-outlined { background-color: var(--fx-surface-lowest); color: var(--fx-primary); border: 1.5px solid var(--fx-outline); }
-    .btn-error { background-color: var(--fx-error); color: #FFFFFF; border: none; }
+    .btn-error { background-color: var(--fx-error); color: var(--fx-on-solid,#FFFFFF); border: none; }
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="viewport-frame">
@@ -84,7 +92,7 @@
       <div class="main-wrapper">
         <header class="top-bar">
           <div class="search-box"><span class="material-symbols-outlined">search</span><span>Buscar por código, cliente o teléfono</span></div>
-          <div class="top-bar-right"><span><strong style="color: var(--fx-primary);">ES</strong> | EN</span><div class="user-chip"><div class="avatar-circle">JH</div><span><strong>Jorge Huamán</strong></span></div></div>
+          <div class="top-bar-right"><div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><span><strong style="color: var(--fx-primary);">ES</strong> | EN</span></div><div class="user-chip"><div class="avatar-circle">JH</div><span><strong>Jorge Huamán</strong></span></div></div>
         </header>
         <main class="main-content">
           <div style="font-size: 13px; color: var(--fx-on-surface-variant);">Órdenes / 7K2M-9QXA-C4RB1</div>
@@ -94,7 +102,7 @@
               <span class="code-badge">7K2M-9QXA-C4RB1</span>
             </div>
             <div style="display: flex; gap: 10px;">
-              <span class="btn" style="background: var(--fx-primary); color: #fff;">Registrar aprobación</span>
+              <span class="btn" style="background: var(--fx-primary); color: var(--fx-on-solid,#FFFFFF);">Registrar aprobación</span>
               <span class="btn btn-outlined">Reenviar enlace</span>
             </div>
           </section>

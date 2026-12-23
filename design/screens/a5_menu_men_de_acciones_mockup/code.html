@@ -1407,7 +1407,15 @@
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
 <style>.order-header{flex-wrap:nowrap!important}.order-header-left{flex-wrap:nowrap!important;min-width:0}.order-header-actions .btn{padding:0 14px!important;white-space:nowrap}</style>
-<style>.order-header-actions{position:relative}.fx-menu{position:absolute;right:0;top:56px;width:280px;background:#fff;border:1px solid var(--fx-outline-variant);border-radius:12px;padding:8px 0;box-shadow:0 8px 24px rgba(0,0,0,.16);z-index:20}.fx-mi{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 16px;font:inherit}.fx-mi b{display:block;font-size:14px}.fx-mi span{font-size:12px;color:var(--fx-on-surface-variant)}</style>
+<style>.order-header-actions{position:relative}.fx-menu{position:absolute;right:0;top:56px;width:280px;background:var(--fx-surface-lowest,#FFFFFF);border:1px solid var(--fx-outline-variant);border-radius:12px;padding:8px 0;box-shadow:0 8px 24px rgba(0,0,0,.16);z-index:20}.fx-mi{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 16px;font:inherit}.fx-mi b{display:block;font-size:14px}.fx-mi span{font-size:12px;color:var(--fx-on-surface-variant)}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -1453,11 +1461,11 @@
         </div>
 
         <div class="top-bar-right">
-          <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+          <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
             <span class="is-active">ES</span>
             <span>|</span>
             <span>EN</span>
-          </button>
+          </button></div>
 
           <div class="user-chip">
             <div class="avatar-circle" aria-hidden="true">JH</div>

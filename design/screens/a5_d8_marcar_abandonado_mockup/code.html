@@ -24,7 +24,7 @@
       --fx-outline-variant: #C4D0CC;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #DCE5E1; color: var(--fx-on-surface); font-variant-numeric: tabular-nums; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--fx-dim,#DCE5E1); color: var(--fx-on-surface); font-variant-numeric: tabular-nums; line-height: 1.45; -webkit-font-smoothing: antialiased; }
     .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; font-size: 20px; line-height: 1; user-select: none; }
     .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20; }
 
@@ -76,7 +76,15 @@
     .btn-filled { background-color: var(--fx-primary); color: var(--fx-on-primary); border: none; }
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
-<style>.btn-danger{background:#BA1A1A!important;color:#fff!important;border:none!important}textarea.input{padding:12px!important;min-height:88px;resize:none}</style>
+<style>.btn-danger{background:var(--fx-error,#BA1A1A)!important;color:var(--fx-on-solid,#FFFFFF)!important;border:none!important}textarea.input{padding:12px!important;min-height:88px;resize:none}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="viewport-frame">
@@ -93,7 +101,7 @@
       <div class="main-wrapper">
         <header class="top-bar">
           <div class="search-box"><span class="material-symbols-outlined">search</span><span>Buscar por código, cliente o teléfono</span></div>
-          <div class="top-bar-right"><span><strong style="color: var(--fx-primary);">ES</strong> | EN</span><div class="user-chip"><div class="avatar-circle">JH</div><span><strong>Jorge Huamán</strong></span></div></div>
+          <div class="top-bar-right"><div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><span><strong style="color: var(--fx-primary);">ES</strong> | EN</span></div><div class="user-chip"><div class="avatar-circle">JH</div><span><strong>Jorge Huamán</strong></span></div></div>
         </header>
         <main class="main-content">
           <div style="font-size: 13px; color: var(--fx-on-surface-variant);">Órdenes / 7K2M-9QXA-C4RB1</div>
@@ -127,7 +135,7 @@
           </button>
         </header>
 
-        <div class="dialog-body"><div class="summary-box"><div class="summary-row"><span class="summary-label">Primer aviso</span><span class="summary-value">21 dic 2026</span></div><div class="summary-row"><span class="summary-label">Segundo aviso</span><span class="summary-value">5 ene 2027</span></div><div class="summary-row"><span class="summary-label">Días desde el primer aviso</span><span class="summary-value">30</span></div></div><div class="fx-ban" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid #7A5900;border-radius:12px;background:#FFF3D9;font-size:14px;line-height:20px"><span class="material-symbols-outlined" style="font-size: 20px;flex:none">warning</span><span>La orden pasará a «Abandonado». El equipo sigue siendo del cliente: FixTrack no autoriza a venderlo ni a desecharlo.</span></div><label class="checkbox-row"><input type="checkbox" checked><span>Confirmo que el cliente no respondió a los avisos</span></label></div><footer class="dialog-footer"><button type="button" class="btn btn-outlined">Cancelar</button><button type="button" class="btn btn-danger">Marcar como abandonado</button></footer>
+        <div class="dialog-body"><div class="summary-box"><div class="summary-row"><span class="summary-label">Primer aviso</span><span class="summary-value">21 dic 2026</span></div><div class="summary-row"><span class="summary-label">Segundo aviso</span><span class="summary-value">5 ene 2027</span></div><div class="summary-row"><span class="summary-label">Días desde el primer aviso</span><span class="summary-value">30</span></div></div><div class="fx-ban" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--fx-warn-line,#7A5900);border-radius:12px;background:var(--fx-warn-soft,#FFF3D9);font-size:14px;line-height:20px"><span class="material-symbols-outlined" style="font-size: 20px;flex:none">warning</span><span>La orden pasará a «Abandonado». El equipo sigue siendo del cliente: FixTrack no autoriza a venderlo ni a desecharlo.</span></div><label class="checkbox-row"><input type="checkbox" checked><span>Confirmo que el cliente no respondió a los avisos</span></label></div><footer class="dialog-footer"><button type="button" class="btn btn-outlined">Cancelar</button><button type="button" class="btn btn-danger">Marcar como abandonado</button></footer>
       </div>
     </div>
   </div>

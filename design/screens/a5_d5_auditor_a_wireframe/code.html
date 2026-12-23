@@ -77,6 +77,14 @@
     .btn-outlined { background-color: var(--wf-bg); color: var(--wf-text-primary); border: 1.5px solid var(--wf-border-strong); }
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="viewport-frame">
@@ -93,7 +101,7 @@
       <div class="main-wrapper">
         <header class="top-bar">
           <div class="search-box"><span class="material-symbols-outlined">search</span><span>Buscar por código, cliente o teléfono</span></div>
-          <div class="top-bar-right"><span><strong>ES</strong> | EN</span><div class="user-chip"><div class="avatar-placeholder">JH</div><span><strong>Jorge Huamán</strong></span></div></div>
+          <div class="top-bar-right"><div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><span><strong>ES</strong> | EN</span></div><div class="user-chip"><div class="avatar-placeholder">JH</div><span><strong>Jorge Huamán</strong></span></div></div>
         </header>
         <main class="main-content">
           <div style="font-size: 13px; color: var(--wf-text-secondary);">Órdenes / 7K2M-9QXA-C4RB1</div>

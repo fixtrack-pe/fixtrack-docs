@@ -334,27 +334,63 @@
     .phone-shot img { width: 100%; display: block; }
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}</style>
-</head>
+<style>
+    /* Panel de marca: vidrio acanalado claro (imagen) + logo y frase como texto real */
+    .brand-panel { position: relative; overflow: hidden; background-color: var(--fx-surface-lowest,#FFFFFF); justify-content: flex-start; padding: 72px; gap: 28px; }
+    .panel-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+    .brand-wordmark, .brand-tagline { position: relative; }
+    .brand-tagline { font-size: 40px; line-height: 48px; letter-spacing: -.8px; max-width: 540px; color: var(--fx-on-surface); }
+
+    .auth-card { max-width: 480px; padding: 40px; gap: 22px; border-radius: 28px; }
+    .card-title { font-size: 32px; line-height: 40px; letter-spacing: -.6px; }
+    .card-desc { font-size: 16px; line-height: 24px; margin-top: -14px; }
+    .field { gap: 8px; }
+    .field-label { font-size: 14px; line-height: 20px; }
+    .input-wrap { min-height: 52px; border-radius: 12px; }
+    .input-wrap input { font-size: 16px; }
+    .btn-filled, .btn-outlined { min-height: 52px; border-radius: 26px; font-size: 16px; }
+    .text-link { font-size: 14px; }
+    .client-box { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; }
+    .client-box svg { flex: none; }
+    .client-box .bottom-prompt { text-align: left; line-height: 20px; }
+    .stack-col { max-width: 480px; }
+    .card-desc { color: var(--fx-on-surface-variant); }
+    .form-panel { background-color: var(--fx-page, #FFFFFF); }
+    .auth-card { background-color: var(--fx-card, #FFFFFF); border: 1px solid var(--fx-card-line, #DCE6E2); box-shadow: 0 44px 80px -34px rgba(0,60,52,.38), 0 12px 30px -12px rgba(0,40,34,.16); }
+    .input-wrap { padding-left: 16px; }
+    .btn-filled { box-shadow: 0 8px 20px -8px rgba(0,107,95,.55); }
+    .error-msg { background: none; padding: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--fx-error); }
+    .client-box { background-color: var(--fx-tint, #E6F4F0); }
+    .client-box svg { color: var(--fx-primary); }
+  </style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
+<link rel="stylesheet" href="../assets/theme-dark.css"><script>{let t=window.name;try{t=parent.fxTheme||t}catch(e){}if(t==="fx-dark")document.documentElement.dataset.theme="dark"}</script></head>
 <body>
   <div class="split-shell">
     <section class="brand-panel" aria-label="Marca FixTrack">
+      <img class="panel-art" src="../assets/auth-panel.webp" alt="">
       <div class="brand-wordmark" aria-label="FixTrack">
-        <img src="../assets/fixtrack-logo-horizontal-dark.svg" alt="FixTrack" style="height:40px;width:auto;display:block">
+        <img src="../assets/fixtrack-logo-horizontal-light.svg" alt="FixTrack" style="height:40px;width:auto;display:block">
       </div>
 
       <p class="brand-tagline">
         Tus clientes siempre saben cómo va su reparación.
       </p>
-
-      <div class="phone-shot" aria-hidden="true"><img src="../assets/preview-seguimiento.png" alt=""></div>
     </section>
 
     <main class="form-panel">
-      <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+      <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
         <span class="is-active">ES</span>
         <span class="sep">|</span>
         <span>EN</span>
-      </button>
+      </button></div>
 
       <form class="auth-card" aria-label="Crear cuenta del taller">
         <h1 class="card-title">Registra tu taller</h1>
@@ -429,7 +465,16 @@ for(const [t,to] of M){
   g.addEventListener('click',ev=>{if(g.disabled)return;ev.preventDefault();ev.stopPropagation();if(to[0]==='@')say(to.length>1?'En la app real: '+to.slice(1):'En la app real, este botón hace la acción sin cambiar de pantalla.');else location.href=to+'.html'})}
 }
 
-document.addEventListener('click',e=>{toast.hidden=true;if(!e.target.closest('.proto-hot,.fx-altc')){e.preventDefault();document.body.classList.add('proto-hint');setTimeout(()=>document.body.classList.remove('proto-hint'),900)}});
+if(document.querySelector('link[href$="theme-dark.css"]')){const R=document.documentElement;
+ const set=d=>{window.name=d?'fx-dark':'fx-light';try{parent.fxTheme=window.name}catch(e){}R.dataset.theme=d?'dark':'light';
+  document.querySelectorAll('img[data-dark]').forEach(i=>{i.dataset.light=i.dataset.light||i.getAttribute('src');i.setAttribute('src',d?i.dataset.dark:i.dataset.light)});
+  document.querySelectorAll('img:not([data-dark])').forEach(i=>{const s=i.getAttribute('src')||'';const n=d?s.replace('auth-panel.webp','auth-panel-dark.webp').replace('horizontal-light','horizontal-dark'):s.replace('auth-panel-dark.webp','auth-panel.webp').replace('horizontal-dark','horizontal-light');if(n!==s)i.setAttribute('src',n)});
+  document.querySelectorAll('.theme-toggle').forEach(b=>{b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.firstElementChild.textContent=d?'light_mode':'dark_mode'})};
+ set(R.dataset.theme==='dark');
+ if(!DLG)document.querySelectorAll('.theme-toggle').forEach(b=>{b.classList.add('proto-hot');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();set(R.dataset.theme!=='dark')})});
+ const md=[...document.querySelectorAll('input[name=modo]')];md.forEach((r,i)=>{const c=r.closest('label');c.classList.add('proto-hot');c.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTimeout(()=>{r.checked=true;md.forEach(x=>x.closest('label').classList.toggle('is-selected',x===r));set(i===2||(i===0&&matchMedia('(prefers-color-scheme: dark)').matches))},0)})});
+}
+document.addEventListener('click',e=>{toast.hidden=true;const an=e.target.closest('a[href^="#"]');const go=an&&an.getAttribute('href').length>1&&document.querySelector(an.getAttribute('href'));if(go){e.preventDefault();go.scrollIntoView({behavior:'smooth'});return}if(!e.target.closest('.proto-hot,.fx-altc')){e.preventDefault();document.body.classList.add('proto-hint');setTimeout(()=>document.body.classList.remove('proto-hint'),900)}});
 document.addEventListener('submit',e=>e.preventDefault(),true);
 }</script>
 </body></html>

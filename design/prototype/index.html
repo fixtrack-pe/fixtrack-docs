@@ -67,17 +67,16 @@ const F=[["Cliente: aviso, aprobación y entrega", ["n1a", "c2a", "c3", "c3b", "
 const code=k=>S[k][2];
 document.getElementById('flows').innerHTML=F.map(([t,ks])=>`<h2>${t}</h2><div class="flow">`+ks.map(k=>`<button data-k="${k}"><b>${code(k)}</b>${S[k][0]}</button>`).join('')+'</div>').join('');
 const fr=document.getElementById('frame'),cur=document.getElementById('cur');
-let kind='',ifr=null;
+let kind='',ifr=null,theme='';
 function fit(){ if(kind!=='d'||!ifr) return; const vp=fr.querySelector('.vp'); const w=vp.clientWidth; const s=w/1440; ifr.style.transform=`scale(${s})`; vp.style.height=(900*s)+'px'; }
 const ro=new ResizeObserver(fit);
 function show(k){
   const t=S[k][1];
   if(t!==kind){
     kind=t;
-    fr.innerHTML=t==='m'?`<div class="phone"><iframe title="Pantalla del prototipo"></iframe></div>`:`<div class="desk"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><iframe title="Pantalla del prototipo"></iframe></div></div>`;
+    fr.innerHTML=t==='m'?`<div class="phone"><iframe name="${theme}" title="Pantalla del prototipo"></iframe></div>`:`<div class="desk"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><iframe name="${theme}" title="Pantalla del prototipo"></iframe></div></div>`;
     ifr=fr.querySelector('iframe');
     if(t==='d'){ro.observe(fr.querySelector('.vp'));}
-    ifr.addEventListener('load',()=>{const m=(ifr.contentWindow.location.pathname.match(/\/(\w+)\.html$/)||[])[1]; if(m&&S[m]){ if(S[m][1]!==kind){show(m);return;} mark(m);} });
   }
   ifr.src='pages/'+k+'.html'; mark(k); fit();
 }
@@ -87,6 +86,13 @@ function mark(k){
   try{history.replaceState(null,'','#'+k)}catch(e){}
 }
 document.querySelector('aside').addEventListener('click',e=>{const b=e.target.closest('button[data-k]'); if(b) show(b.dataset.k);});
+// Las pantallas avisan cuál es y en qué modo está, para que funcione también al abrir el archivo sin servidor.
+addEventListener('message',e=>{
+  if(!ifr||e.source!==ifr.contentWindow||!e.data) return;
+  const {page:m,theme:t}=e.data;
+  if(t==='fx-dark'||t==='fx-light') theme=t;
+  if(m&&Object.hasOwn(S,m)){ if(S[m][1]!==kind) show(m); else mark(m); }
+});
 const h=location.hash.slice(1);
 show(S[h]?h:'n1a');
 }

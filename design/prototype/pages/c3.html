@@ -859,7 +859,7 @@ Si apruebas, pagas S/ 180.00 en total. El diagnóstico (S/ 30.00) no se cobra ap
 
 <style>.proto-hot{cursor:pointer!important;outline:2px dashed rgba(45,212,191,0);outline-offset:2px;transition:outline-color .2s}body.proto-hint .proto-hot{outline-color:rgba(45,212,191,.95)}#ptoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(340px,88vw);background:#0E1513;color:#DDE4E1;padding:14px 18px;border-radius:12px;font:500 14px/20px Inter,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:9999}#ptoast[hidden]{display:none}</style>
 <div id="ptoast" role="status" hidden></div>
-<script>{const M=[["Aprobar presupuesto", "c3c"], ["Rechazar", "c3b"], ["arrow_back", "n1a"]];const DLG=false;
+<script>{const tell=m=>parent.postMessage(m,'*');tell({page:location.pathname.split('/').pop().replace('.html','')});const M=[["Aprobar presupuesto", "c3c"], ["Rechazar", "c3b"], ["arrow_back", "n1a"]];const DLG=false;
 const toast=document.getElementById('ptoast');let tm;const say=t=>{toast.textContent=t;toast.hidden=false;clearTimeout(tm);tm=setTimeout(()=>toast.hidden=true,3500)};
 const own=e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();
 const SEL='a,button,[role=button],label,.btn,tr,[class*=nav-item],[class*=order-card],[class*=repair-card],[class*=item-card]';
@@ -872,7 +872,7 @@ for(const [t,to] of M){
 }
 
 if(document.querySelector('link[href$="theme-dark.css"]')){const R=document.documentElement;
- const set=d=>{window.name=d?'fx-dark':'fx-light';try{parent.fxTheme=window.name}catch(e){}R.dataset.theme=d?'dark':'light';
+ const set=d=>{window.name=d?'fx-dark':'fx-light';try{parent.fxTheme=window.name}catch(e){}tell({theme:window.name});R.dataset.theme=d?'dark':'light';
   document.querySelectorAll('img[data-dark]').forEach(i=>{i.dataset.light=i.dataset.light||i.getAttribute('src');i.setAttribute('src',d?i.dataset.dark:i.dataset.light)});
   document.querySelectorAll('img:not([data-dark])').forEach(i=>{const s=i.getAttribute('src')||'';const n=d?s.replace('auth-panel.webp','auth-panel-dark.webp').replace('horizontal-light','horizontal-dark'):s.replace('auth-panel-dark.webp','auth-panel.webp').replace('horizontal-dark','horizontal-light');if(n!==s)i.setAttribute('src',n)});
   document.querySelectorAll('.theme-toggle').forEach(b=>{b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.firstElementChild.textContent=d?'light_mode':'dark_mode'})};

@@ -956,7 +956,15 @@
     }
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
-<style>.segmented{grid-template-columns:1fr 1fr!important}.fx-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--fx-on-surface)}.fx-check input{width:20px;height:20px;flex:none;accent-color:var(--fx-primary,#222)}.fx-note{display:flex;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--fx-outline-variant);background:#fff;font-size:13px;line-height:19px;color:var(--fx-on-surface-variant)}.fx-note>.material-symbols-outlined{flex:none;color:var(--fx-primary,#222)}</style>
+<style>.segmented{grid-template-columns:1fr 1fr!important}.fx-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--fx-on-surface)}.fx-check input{width:20px;height:20px;flex:none;accent-color:var(--fx-primary,#222)}.fx-note{display:flex;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--fx-outline-variant);background:var(--fx-surface-lowest,#FFFFFF);font-size:13px;line-height:19px;color:var(--fx-on-surface-variant)}.fx-note>.material-symbols-outlined{flex:none;color:var(--fx-primary,#222)}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -1001,11 +1009,11 @@
         </div>
 
         <div class="top-bar-right">
-          <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+          <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
             <span class="is-active">ES</span>
             <span>|</span>
             <span>EN</span>
-          </button>
+          </button></div>
 
           <div class="user-chip">
             <div class="avatar-circle" aria-hidden="true">JH</div>

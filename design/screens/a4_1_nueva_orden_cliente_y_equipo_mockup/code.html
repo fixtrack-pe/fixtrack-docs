@@ -955,6 +955,8 @@
       border: none;
     }
   </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
+<style>.segmented{grid-template-columns:1fr 1fr!important}.fx-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--fx-on-surface)}.fx-check input{width:20px;height:20px;flex:none;accent-color:var(--fx-primary,#222)}.fx-note{display:flex;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--fx-outline-variant);background:#fff;font-size:13px;line-height:19px;color:var(--fx-on-surface-variant)}.fx-note>.material-symbols-outlined{flex:none;color:var(--fx-primary,#222)}</style>
 </head>
 <body>
   <div class="app-shell">
@@ -1081,10 +1083,7 @@
                     <span class="material-symbols-outlined" style="font-size: 18px;">laptop</span>
                     Laptop
                   </button>
-                  <button type="button" class="seg-btn">
-                    <span class="material-symbols-outlined" style="font-size: 18px;">tablet</span>
-                    Tablet
-                  </button>
+                  
                 </div>
               </div>
 
@@ -1113,15 +1112,16 @@
                 <label class="field-label" for="falla">Falla reportada</label>
                 <textarea id="falla" class="textarea-field" placeholder="Describe el problema que reporta el cliente">No carga al conectar el cable y el puerto se siente flojo.</textarea>
               </div>
-
-              <div class="field is-full">
-                <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--fx-outline-variant); background-color: #FFFFFF; font-size: 13px; line-height: 19px; color: var(--fx-on-surface-variant);">
-                  <span class="material-symbols-outlined" style="font-size: 18px; color: var(--fx-primary); flex-shrink: 0; margin-top: 1px;" aria-hidden="true">info</span>
-                  <span>Los datos del cliente se usan solo para esta reparación (Ley 29733). Nunca pidas la clave ni el patrón de desbloqueo del equipo.</span>
-                </div>
-              </div>
-            </div>
-          </section>
+<div class="field"><label class="field-label" for="costo">Costo de diagnóstico (S/)</label>
+<div class="input-wrap"><input id="costo" type="text" value="30.00"></div>
+<span class="helper-text">Infórmalo al cliente. Puede ser 0.</span></div>
+<div class="field" style="justify-content:center"><label class="fx-check"><input type="checkbox" checked><span>No cobrarlo aparte si aprueba la reparación</span></label></div>
+</div></section>
+<section class="form-section" aria-label="Privacidad y avisos"><h2 class="section-title">Privacidad y avisos</h2>
+<div class="fx-note"><span class="material-symbols-outlined" style="font-size: 18px;">info</span><span><strong>Léele este aviso al cliente:</strong> Taller Electro Lima es responsable de tus datos y los usa solo para esta reparación. Se anonimizan 24 meses después de la entrega o del fin de la garantía. Puedes pedir verlos, corregirlos o borrarlos en el taller (Ley 29733).</span></div>
+<label class="fx-check"><input type="checkbox" checked><span>Le informé al cliente cómo se usan sus datos</span></label>
+<label class="fx-check"><input type="checkbox" checked><span>El cliente acepta recibir avisos de su reparación por WhatsApp <span class="opt">(opcional)</span></span></label>
+<div class="fx-note"><span class="material-symbols-outlined" style="font-size: 18px;">lock</span><span>Nunca pidas la clave ni el patrón de desbloqueo del equipo.</span></div></section>
 
           <!-- Footer of Card -->
           <div class="card-footer">

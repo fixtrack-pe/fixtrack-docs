@@ -358,6 +358,14 @@
     }
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -410,11 +418,11 @@
         </div>
 
         <div class="top-bar-right">
-          <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+          <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
             <span class="is-active">ES</span>
             <span>|</span>
             <span>EN</span>
-          </button>
+          </button></div>
 
           <div class="user-chip">
             <div class="avatar-placeholder" aria-hidden="true">JH</div>
@@ -429,7 +437,7 @@
         <div class="tabs" role="tablist" aria-label="Secciones de configuración">
           <button type="button" class="tab-btn" role="tab" aria-selected="false">Perfil del taller</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false">Plazos y avisos</button>
-          <button type="button" class="tab-btn is-selected" role="tab" aria-selected="true">Idioma</button>
+          <button type="button" class="tab-btn is-selected" role="tab" aria-selected="true">Idioma y apariencia</button>
         </div>
 
         <section class="card" aria-label="Idioma de la interfaz">
@@ -454,6 +462,34 @@
           </div>
 
           <p class="helper-text">Tu elección se guarda y se usa cada vez que entres.</p>
+        </section>
+
+        <section class="card" aria-label="Apariencia">
+          <h2 class="card-title">Apariencia</h2>
+          <div class="radio-cards" role="radiogroup" aria-label="Seleccionar modo" style="grid-template-columns:repeat(3,1fr)">
+            <label class="radio-card is-selected">
+              <input type="radio" name="modo" checked>
+              <div>
+                <div class="radio-title" style="display:flex;align-items:center;gap:8px"><span class="material-symbols-outlined">devices</span>Igual que mi equipo</div>
+                <div class="radio-sub">Usa el modo de tu celular o computadora</div>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="modo">
+              <div>
+                <div class="radio-title" style="display:flex;align-items:center;gap:8px"><span class="material-symbols-outlined">light_mode</span>Claro</div>
+                <div class="radio-sub">Fondo blanco, para lugares con mucha luz</div>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="modo">
+              <div>
+                <div class="radio-title" style="display:flex;align-items:center;gap:8px"><span class="material-symbols-outlined">dark_mode</span>Oscuro</div>
+                <div class="radio-sub">Fondo gris oscuro, para lugares con poca luz</div>
+              </div>
+            </label>
+          </div>
+          <p class="helper-text">También puedes cambiarlo con el ícono de luna o sol, junto al idioma.</p>
         </section>
 
         <div class="actions-footer">

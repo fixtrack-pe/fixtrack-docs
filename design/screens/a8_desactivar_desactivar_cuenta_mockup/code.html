@@ -951,7 +951,15 @@
     .btn { min-height: 48px; padding: 0 24px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
     .btn-outlined { background-color: var(--fx-surface-lowest); color: var(--fx-primary); border: 1.5px solid var(--fx-outline); }
     .btn-filled { background-color: var(--fx-primary); color: var(--fx-on-primary); border: none; }</style>
-<style>.btn-danger{background:#BA1A1A!important;color:#fff!important;border:none!important}textarea.input{padding:12px!important;min-height:88px;resize:none}</style>
+<style>.btn-danger{background:var(--fx-error,#BA1A1A)!important;color:var(--fx-on-solid,#FFFFFF)!important;border:none!important}textarea.input{padding:12px!important;min-height:88px;resize:none}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -995,11 +1003,11 @@
         </div>
 
         <div class="top-bar-right">
-          <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+          <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
             <span class="is-active">ES</span>
             <span>|</span>
             <span>EN</span>
-          </button>
+          </button></div>
 
           <div class="user-chip">
             <div class="avatar-circle" aria-hidden="true">JH</div>
@@ -1088,7 +1096,7 @@
           </button>
         </header>
 
-        <div class="dialog-body"><div class="summary-box"><div class="summary-row"><span class="summary-label">Rol</span><span class="summary-value">Técnico</span></div><div class="summary-row"><span class="summary-label">Órdenes asignadas</span><span class="summary-value">2</span></div></div><div class="fx-ban" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid #7A5900;border-radius:12px;background:#FFF3D9;font-size:14px;line-height:20px"><span class="material-symbols-outlined" style="font-size: 20px;flex:none">warning</span><span>No podrá entrar a FixTrack y se cerrarán sus sesiones abiertas. Sus registros en las órdenes se conservan y puedes reactivarlo después.</span></div><div class="fx-ban" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid #BBCAC5;border-radius:12px;background:#EFF5F2;font-size:14px;line-height:20px"><span class="material-symbols-outlined" style="font-size: 20px;flex:none">info</span><span>Sus 2 órdenes quedarán «Sin asignar».</span></div></div><footer class="dialog-footer"><button type="button" class="btn btn-outlined">Cancelar</button><button type="button" class="btn btn-danger">Desactivar cuenta</button></footer>
+        <div class="dialog-body"><div class="summary-box"><div class="summary-row"><span class="summary-label">Rol</span><span class="summary-value">Técnico</span></div><div class="summary-row"><span class="summary-label">Órdenes asignadas</span><span class="summary-value">2</span></div></div><div class="fx-ban" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--fx-warn-line,#7A5900);border-radius:12px;background:var(--fx-warn-soft,#FFF3D9);font-size:14px;line-height:20px"><span class="material-symbols-outlined" style="font-size: 20px;flex:none">warning</span><span>No podrá entrar a FixTrack y se cerrarán sus sesiones abiertas. Sus registros en las órdenes se conservan y puedes reactivarlo después.</span></div><div class="fx-ban" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--fx-outline-variant,#BBCAC5);border-radius:12px;background:var(--fx-surface-low,#EFF5F2);font-size:14px;line-height:20px"><span class="material-symbols-outlined" style="font-size: 20px;flex:none">info</span><span>Sus 2 órdenes quedarán «Sin asignar».</span></div></div><footer class="dialog-footer"><button type="button" class="btn btn-outlined">Cancelar</button><button type="button" class="btn btn-danger">Desactivar cuenta</button></footer>
       </div>
     </div>
   </div>

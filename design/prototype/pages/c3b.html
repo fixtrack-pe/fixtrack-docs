@@ -1,0 +1,824 @@
+<!DOCTYPE html><html lang="es-PE"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C3b – Confirmar rechazo (Mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <style data-stitch-css-vh="b6438fad8a7f5fd8===
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+      --fx-warning-container: #FFDF9F;
+      --fx-on-warning-container: #261A00;
+      --fx-error: #BA1A1A;
+      --fx-on-error: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--fx-surface);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Background C3 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      margin-left: -12px;
+      border: none;
+      background: transparent;
+      color: var(--fx-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shop-monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shop-name {
+      font-size: 16px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .lang-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .lang-toggle .is-active {
+      font-weight: 700;
+      color: var(--fx-primary);
+      text-decoration: underline;
+    }
+
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .quote-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 26px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .order-code {
+      font-family: &#39;JetBrains Mono&#39;, monospace;
+      font-size: 14px;
+      font-weight: 600;
+      background-color: var(--fx-surface-lowest);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+
+    .chip-warning {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background-color: var(--fx-warning-container);
+      color: var(--fx-on-warning-container);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .validity-text {
+      font-size: 13px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .diagnosis-text {
+      font-size: 14px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .detail-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .chip-sm {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--fx-outline-variant);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .total-label {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .total-amount {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 24px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-filled {
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+    }
+
+    .btn-outlined {
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      color: var(--fx-on-surface);
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+
+    /* Dialog Overlay */
+    .dialog-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(23, 29, 27, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .dialog-card {
+      width: 100%;
+      background-color: var(--fx-surface-lowest);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 16px;
+      padding: 24px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(23, 29, 27, 0.2);
+    }
+
+    .dialog-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dialog-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--fx-warning-container);
+      color: var(--fx-on-warning-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dialog-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 24px;
+      color: var(--fx-on-surface);
+    }
+
+    .dialog-body {
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .dialog-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .dialog-btn-text {
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 24px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fx-primary);
+      cursor: pointer;
+    }
+
+    .dialog-btn-destructive {
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 24px;
+      border: none;
+      background-color: var(--fx-error);
+      color: var(--fx-on-error);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+  ">
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+      --fx-warning-container: #FFDF9F;
+      --fx-on-warning-container: #261A00;
+      --fx-error: #BA1A1A;
+      --fx-on-error: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 884px;
+      background-color: var(--fx-surface);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Background C3 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      margin-left: -12px;
+      border: none;
+      background: transparent;
+      color: var(--fx-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shop-monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shop-name {
+      font-size: 16px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .lang-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .lang-toggle .is-active {
+      font-weight: 700;
+      color: var(--fx-primary);
+      text-decoration: underline;
+    }
+
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .quote-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 26px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .order-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      background-color: var(--fx-surface-lowest);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+
+    .chip-warning {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background-color: var(--fx-warning-container);
+      color: var(--fx-on-warning-container);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .validity-text {
+      font-size: 13px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .diagnosis-text {
+      font-size: 14px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .detail-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .chip-sm {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--fx-outline-variant);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .total-label {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .total-amount {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 24px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-filled {
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+    }
+
+    .btn-outlined {
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      color: var(--fx-on-surface);
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+
+    /* Dialog Overlay */
+    .dialog-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(23, 29, 27, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .dialog-card {
+      width: 100%;
+      background-color: var(--fx-surface-lowest);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 16px;
+      padding: 24px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(23, 29, 27, 0.2);
+    }
+
+    .dialog-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dialog-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--fx-warning-container);
+      color: var(--fx-on-warning-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dialog-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 24px;
+      color: var(--fx-on-surface);
+    }
+
+    .dialog-body {
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .dialog-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .dialog-btn-text {
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 24px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fx-primary);
+      cursor: pointer;
+    }
+
+    .dialog-btn-destructive {
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 24px;
+      border: none;
+      background-color: var(--fx-error);
+      color: var(--fx-on-error);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+  </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}</style>
+</head>
+<body>
+  <div class="screen">
+    <header class="top-bar" aria-hidden="true">
+      <div class="icon-btn">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </div>
+      <div class="shop-monogram">TE</div>
+      <span class="shop-name">Taller Electro Lima</span>
+      <div class="lang-toggle">
+        <span class="is-active">ES</span>
+        <span>|</span>
+        <span>EN</span>
+      </div>
+    </header>
+
+    <main class="content" aria-hidden="true">
+      <section class="quote-header">
+        <h1 class="page-title">Presupuesto para tu Samsung Galaxy A54</h1>
+        <div class="header-meta">
+          <span class="order-code">7K2M-9QXA-C4RB1</span>
+          <span class="chip-warning">
+            <span class="material-symbols-outlined" style="font-size: 16px;">schedule</span>
+            Pendiente
+          </span>
+        </div>
+        <p class="validity-text">Válido hasta el 26 dic 2026</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Diagnóstico</h2>
+        <p class="diagnosis-text">
+          El puerto de carga está dañado y no permite cargar el equipo.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Detalle</h2>
+        <div class="detail-rows">
+          <div class="detail-row">
+            <span>Repuesto: Puerto de carga <span class="chip-sm">Original</span></span>
+            <span>S/ 120.00</span>
+          </div>
+          <div class="detail-row">
+            <span>Mano de obra</span>
+            <span>S/ 60.00</span>
+          </div>
+          <div class="divider"></div>
+          <div class="total-row">
+            <span class="total-label">Total</span>
+            <span class="total-amount">S/ 180.00</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="actions">
+        <div class="btn btn-filled">Aprobar presupuesto</div>
+        <div class="btn btn-outlined">Rechazar</div>
+      </section>
+    </main>
+
+    <footer class="footer" aria-hidden="true">
+      Con la tecnología de FixTrack
+    </footer>
+
+    <!-- C3b Confirmation Dialog -->
+    <div class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <div class="dialog-card">
+        <div class="dialog-icon-row">
+          <div class="dialog-icon-box" aria-hidden="true">
+            <span class="material-symbols-outlined">warning</span>
+          </div>
+          <h2 class="dialog-title" id="dialogTitle">¿Rechazar el presupuesto?</h2>
+        </div>
+        <p class="dialog-body">
+          Tu equipo se devolverá sin reparar y solo pagarás el diagnóstico: S/ 30.00. Puedes recogerlo en el taller.
+        </p>
+        <div class="dialog-actions">
+          <button type="button" class="dialog-btn-text">Volver</button>
+          <button type="button" class="dialog-btn-destructive">
+            <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+            Sí, rechazar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+<style>.proto-hot{cursor:pointer!important;outline:2px dashed rgba(45,212,191,0);outline-offset:2px;transition:outline-color .2s}body.proto-hint .proto-hot{outline-color:rgba(45,212,191,.95)}#ptoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(340px,88vw);background:#0E1513;color:#DDE4E1;padding:14px 18px;border-radius:12px;font:500 14px/20px Inter,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:9999}#ptoast[hidden]{display:none}</style>
+<div id="ptoast" role="status" hidden></div>
+<script>{const M=[["Volver", "c3"], ["Sí, rechazar", "c2d"]];const DLG=false;
+const toast=document.getElementById('ptoast');let tm;const say=t=>{toast.textContent=t;toast.hidden=false;clearTimeout(tm);tm=setTimeout(()=>toast.hidden=true,3500)};
+const own=e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();
+const SEL='a,button,[role=button],label,.btn,tr,[class*=nav-item],[class*=order-card],[class*=repair-card],[class*=item-card]';
+for(const [t,to] of M){
+ if(t==='~'){setTimeout(()=>location.href=to+'.html',1800);continue}
+ let c=[...document.querySelectorAll('body *')].filter(e=>own(e)===t&&!e.closest('script,style')&&(!e.closest('h1,h2')||e.closest('article,li')));
+ if(DLG&&c.length>1)c=[c[c.length-1]];
+ for(const e of c){const g=e.closest(SEL)||e.closest('article')||e.closest('[class*=card]')||e;if(g.dataset.h)continue;g.classList.add('proto-hot');g.dataset.h=t;
+  g.addEventListener('click',ev=>{if(g.disabled)return;ev.preventDefault();ev.stopPropagation();if(to[0]==='@')say(to.length>1?'En la app real: '+to.slice(1):'En la app real, este botón hace la acción sin cambiar de pantalla.');else location.href=to+'.html'})}
+}
+
+document.addEventListener('click',e=>{toast.hidden=true;if(!e.target.closest('.proto-hot,.fx-altc')){e.preventDefault();document.body.classList.add('proto-hint');setTimeout(()=>document.body.classList.remove('proto-hint'),900)}});
+document.addEventListener('submit',e=>e.preventDefault(),true);
+}</script>
+</body></html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html><html lang="es-PE"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C4b – Mis reparaciones (Mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <style data-stitch-css-vh="5335f5338ad9706b===
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+      --fx-success-container: #64FCBF;
+      --fx-on-success-container: #002114;
+      --fx-warning-container: #FFDF9F;
+      --fx-on-warning-container: #261A00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--fx-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* 1. Top App Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .top-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 24px;
+      color: var(--fx-on-surface);
+    }
+
+    .avatar-btn {
+      min-width: 48px;
+      min-height: 48px;
+      margin-right: -6px;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Order Cards */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-card {
+      width: 100%;
+      text-align: left;
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 14px 12px 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .order-card:hover {
+      border-color: var(--fx-primary);
+    }
+
+    .order-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .order-device {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 22px;
+      color: var(--fx-on-surface);
+    }
+
+    .order-shop {
+      font-size: 13px;
+      color: var(--fx-on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .order-shop .material-symbols-outlined {
+      font-size: 16px;
+      color: var(--fx-primary);
+    }
+
+    .order-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-chip--primary {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+    }
+
+    .status-chip--warning {
+      background-color: var(--fx-warning-container);
+      color: var(--fx-on-warning-container);
+    }
+
+    .status-chip--success {
+      background-color: var(--fx-success-container);
+      color: var(--fx-on-success-container);
+    }
+
+    .status-chip .material-symbols-outlined {
+      font-size: 15px;
+    }
+
+    .order-updated {
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .chevron {
+      color: var(--fx-primary);
+      flex-shrink: 0;
+    }
+
+    /* Link Order Section */
+    .link-section {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-filled {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 24px;
+      border: 1.5px solid var(--fx-primary);
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 0 18px;
+    }
+
+    .inline-link-card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inline-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fx-on-surface);
+    }
+
+    .inline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-mono {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--fx-outline);
+      background-color: var(--fx-surface-lowest);
+      font-family: &#39;JetBrains Mono&#39;, monospace;
+      font-size: 13px;
+      color: var(--fx-on-surface);
+      outline: none;
+    }
+
+    .input-mono::placeholder {
+      color: var(--fx-outline);
+    }
+
+    .btn-inline {
+      width: auto;
+      flex-shrink: 0;
+      padding: 0 16px;
+      border-radius: 24px;
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+  ">
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+      --fx-success-container: #64FCBF;
+      --fx-on-success-container: #002114;
+      --fx-warning-container: #FFDF9F;
+      --fx-on-warning-container: #261A00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 884px;
+      background-color: var(--fx-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* 1. Top App Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .top-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 24px;
+      color: var(--fx-on-surface);
+    }
+
+    .avatar-btn {
+      min-width: 48px;
+      min-height: 48px;
+      margin-right: -6px;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Order Cards */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-card {
+      width: 100%;
+      text-align: left;
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 14px 12px 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .order-card:hover {
+      border-color: var(--fx-primary);
+    }
+
+    .order-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .order-device {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 22px;
+      color: var(--fx-on-surface);
+    }
+
+    .order-shop {
+      font-size: 13px;
+      color: var(--fx-on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .order-shop .material-symbols-outlined {
+      font-size: 16px;
+      color: var(--fx-primary);
+    }
+
+    .order-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-chip--primary {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+    }
+
+    .status-chip--warning {
+      background-color: var(--fx-warning-container);
+      color: var(--fx-on-warning-container);
+    }
+
+    .status-chip--success {
+      background-color: var(--fx-success-container);
+      color: var(--fx-on-success-container);
+    }
+
+    .status-chip .material-symbols-outlined {
+      font-size: 15px;
+    }
+
+    .order-updated {
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .chevron {
+      color: var(--fx-primary);
+      flex-shrink: 0;
+    }
+
+    /* Link Order Section */
+    .link-section {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-filled {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 24px;
+      border: 1.5px solid var(--fx-primary);
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 0 18px;
+    }
+
+    .inline-link-card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inline-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fx-on-surface);
+    }
+
+    .inline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-mono {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--fx-outline);
+      background-color: var(--fx-surface-lowest);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--fx-on-surface);
+      outline: none;
+    }
+
+    .input-mono::placeholder {
+      color: var(--fx-outline);
+    }
+
+    .btn-inline {
+      width: auto;
+      flex-shrink: 0;
+      padding: 0 16px;
+      border-radius: 24px;
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+  </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}</style>
+</head>
+<body>
+  <div class="screen">
+    <!-- 1. Top Bar -->
+    <header class="top-bar">
+      <h1 class="top-title">Mis reparaciones</h1>
+      <button type="button" class="avatar-btn" aria-label="Perfil de usuario">
+        <span class="avatar-circle">LT</span>
+      </button>
+    </header>
+
+    <main class="content">
+      <!-- 2. List of 3 order cards from different shops -->
+      <section class="orders-list" aria-label="Órdenes vinculadas">
+        <button type="button" class="order-card">
+          <div class="order-main">
+            <div class="order-device">Samsung Galaxy A54</div>
+            <div class="order-shop">
+              <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+              <span>Taller Electro Lima</span>
+            </div>
+            <div class="order-meta">
+              <span class="status-chip status-chip--primary">
+                <span class="material-symbols-outlined" aria-hidden="true">build</span>
+                <span>En reparación</span>
+              </span>
+              <span class="order-updated">Hoy, 9:20 a. m.</span>
+            </div><div class="order-shop" style="margin-top:8px"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span><span>Garantía de 90 días desde la entrega</span></div>
+          </div>
+          <span class="material-symbols-outlined chevron" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="order-card">
+          <div class="order-main">
+            <div class="order-device">MacBook Air M1</div>
+            <div class="order-shop">
+              <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+              <span>TecnoSoporte Miraflores</span>
+            </div>
+            <div class="order-meta">
+              <span class="status-chip status-chip--warning">
+                <span class="material-symbols-outlined" aria-hidden="true">request_quote</span>
+                <span>Esperando aprobación</span>
+              </span>
+              <span class="order-updated">Ayer, 4:40 p. m.</span>
+            </div><div class="order-shop" style="margin-top:8px"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span><span>Garantía de 60 días desde la entrega</span></div>
+          </div>
+          <span class="material-symbols-outlined chevron" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="order-card">
+          <div class="order-main">
+            <div class="order-device">Lenovo IdeaPad 3</div>
+            <div class="order-shop">
+              <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+              <span>Centro Móvil San Isidro</span>
+            </div>
+            <div class="order-meta">
+              <span class="status-chip status-chip--success">
+                <span class="material-symbols-outlined" aria-hidden="true">handshake</span>
+                <span>Entregado</span>
+              </span>
+              <span class="order-updated">18 dic 2026</span>
+            </div><div class="order-shop" style="margin-top:8px"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span><span>Garantía hasta el 18 mar 2027</span></div>
+          </div>
+          <span class="material-symbols-outlined chevron" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+      <!-- 3. Vincular una orden + inline field -->
+      <section class="link-section" aria-label="Vincular una orden">
+        <button type="button" class="btn-filled">
+          <span class="material-symbols-outlined" aria-hidden="true">add_link</span>
+          <span>Vincular una orden</span>
+        </button>
+
+        <div class="inline-link-card">
+          <label for="link-code" class="inline-label">Código de seguimiento</label>
+          <div class="inline-row">
+            <input id="link-code" type="text" class="input-mono" placeholder="Ej. 7K2M-9QXA-C4RB1">
+            <button type="button" class="btn-filled btn-inline">Vincular</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Con la tecnología de FixTrack
+    </footer>
+  </div>
+
+
+
+<style>.proto-hot{cursor:pointer!important;outline:2px dashed rgba(45,212,191,0);outline-offset:2px;transition:outline-color .2s}body.proto-hint .proto-hot{outline-color:rgba(45,212,191,.95)}#ptoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(340px,88vw);background:#0E1513;color:#DDE4E1;padding:14px 18px;border-radius:12px;font:500 14px/20px Inter,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:9999}#ptoast[hidden]{display:none}</style>
+<div id="ptoast" role="status" hidden></div>
+<script>{const M=[["Samsung Galaxy A54", "c2"], ["Vincular", "c4l"]];const DLG=false;
+const toast=document.getElementById('ptoast');let tm;const say=t=>{toast.textContent=t;toast.hidden=false;clearTimeout(tm);tm=setTimeout(()=>toast.hidden=true,3500)};
+const own=e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();
+const SEL='a,button,[role=button],label,.btn,tr,[class*=nav-item],[class*=order-card],[class*=repair-card],[class*=item-card]';
+for(const [t,to] of M){
+ if(t==='~'){setTimeout(()=>location.href=to+'.html',1800);continue}
+ let c=[...document.querySelectorAll('body *')].filter(e=>own(e)===t&&!e.closest('script,style')&&(!e.closest('h1,h2')||e.closest('article,li')));
+ if(DLG&&c.length>1)c=[c[c.length-1]];
+ for(const e of c){const g=e.closest(SEL)||e.closest('article')||e.closest('[class*=card]')||e;if(g.dataset.h)continue;g.classList.add('proto-hot');g.dataset.h=t;
+  g.addEventListener('click',ev=>{if(g.disabled)return;ev.preventDefault();ev.stopPropagation();if(to[0]==='@')say(to.length>1?'En la app real: '+to.slice(1):'En la app real, este botón hace la acción sin cambiar de pantalla.');else location.href=to+'.html'})}
+}
+
+document.addEventListener('click',e=>{toast.hidden=true;if(!e.target.closest('.proto-hot,.fx-altc')){e.preventDefault();document.body.classList.add('proto-hint');setTimeout(()=>document.body.classList.remove('proto-hint'),900)}});
+document.addEventListener('submit',e=>e.preventDefault(),true);
+}</script>
+</body></html>

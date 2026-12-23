@@ -4,7 +4,7 @@ Este capítulo muestra cómo se ve y cómo se usa FixTrack. Primero define los p
 
 ## 4.1 Principios de diseño y estándares aplicados
 
-El diseño de FixTrack sigue los estándares y principios de la Tabla 4.1. Las secciones 4.1.1 a 4.1.7 explican cómo se aplica cada uno, y la sección 4.8 registra la evaluación de las pantallas contra ellos.
+El diseño de FixTrack sigue los estándares y principios de la Tabla 4.1. Las secciones 4.1.1 a 4.1.8 explican cómo se aplica cada uno, y la sección 4.8 registra la evaluación de las pantallas contra ellos.
 
 | Estándar o principio | Autor o fuente | Para qué se usa en FixTrack |
 |---|---|---|
@@ -14,6 +14,7 @@ El diseño de FixTrack sigue los estándares y principios de la Tabla 4.1. Las s
 | WCAG 2.2, nivel AA | W3C (S60) | Accesibilidad; es el requisito NF01 |
 | Material Design 3 | Google (S61) | Sistema de diseño: color, grilla, componentes y tamaños táctiles |
 | Buenas prácticas de formularios | web.dev de Google y guías de accesibilidad (S62) | Registro de órdenes, presupuestos y datos del cliente |
+| Patrones de lectura | Nielsen Norman Group (S63) | Ubicar lo más importante donde la vista llega primero |
 | Reglas del proyecto | Capítulos 2 y 3 de este informe | Trazabilidad, lenguaje ubicuo y contexto de los usuarios |
 
 *Tabla 4.1. Estándares y principios de diseño aplicados.*
@@ -93,7 +94,7 @@ Los formularios siguen estas prácticas (S62):
 
 Además de los estándares externos, el diseño cumple siete reglas que salen de los capítulos 2 y 3:
 
-1. **Trazabilidad.** Cada pantalla indica qué user stories cubre, y ninguna story funcional queda sin pantalla. La Tabla 4.7 muestra en qué secciones se cubre cada una.
+1. **Trazabilidad.** Cada pantalla indica qué user stories cubre, y ninguna story funcional queda sin pantalla. La Tabla 4.8 muestra en qué secciones se cubre cada una.
 2. **Lenguaje ubicuo.** Los textos de la interfaz usan los términos de la sección 3.2.
 3. **El cliente primero en celular.** El cliente llega desde un WhatsApp o un QR (Figuras 3 y 5), así que su vista se diseña primero para celular.
 4. **Cinco estados por pantalla.** Cada pantalla se diseña en su estado normal, vacío, de carga, de error y de éxito, no solo en el ideal.
@@ -101,42 +102,55 @@ Además de los estándares externos, el diseño cumple siete reglas que salen de
 6. **Datos ficticios.** Los mockups no usan nombres, teléfonos ni equipos de personas reales.
 7. **Multi-tenant.** La vista del cliente muestra el nombre y el logo del taller; la marca FixTrack queda en segundo plano.
 
+### 4.1.8 Patrones de lectura
+
+Las personas recorren una página antes de leerla. Por eso, lo más importante de cada pantalla va donde la vista llega primero. La portada de la landing sigue un recorrido en Z, una convención para páginas con poco texto: la vista cruza de izquierda a derecha, baja en diagonal y vuelve a cruzar. Las pantallas de trabajo del taller tienen en cuenta el patrón F, observado en estudios de seguimiento ocular (S63): la vista barre la parte de arriba y después baja por la izquierda. El patrón F no es una meta, sino la forma en que se lee con prisa, y puede hacer que se pasen por alto datos. Por eso, el dato que identifica cada orden va arriba o a la izquierda, y los títulos de sección permiten encontrar un tema sin leer todo.
+
+| Pantalla | Recorrido | Aplicación en FixTrack |
+|---|---|---|
+| L1, portada en escritorio | Z | Logo y «Registrar mi taller» en la línea superior; título y botón principal a la izquierda; celular con los avisos a la derecha. |
+| L1, resto de la página | Por capas (de título en título) | Cada sección empieza con un título que dice de qué trata. |
+| A3, lista de órdenes | F | Título y filtros arriba; el código y el equipo ocupan las primeras columnas. |
+| A5, detalle de la orden | F | Equipo, código y estado en la primera línea; los títulos de cada bloque van a la izquierda de su tarjeta. |
+
+*Tabla 4.4. Patrones de lectura considerados en las pantallas principales.*
+
 ## 4.2 Guía de estilo
 
-La guía de estilo se guarda como `design/DESIGN.md` en el repositorio fixtrack-docs. Es el mismo archivo que se cargó en Stitch como sistema de diseño, así que los mockups y el código usan los mismos valores.
+La guía de estilo se guarda como `design/DESIGN.md` en el repositorio fixtrack-docs. Nació como el sistema de diseño que se cargó en Stitch y se actualiza con cada cambio, así que los mockups y el código usan los mismos valores.
 
 ### 4.2.1 Paleta de color
 
-La paleta «Taller confiable» se generó con la herramienta de color de Material 3 a partir de dos colores semilla: turquesa `#2DD4BF` (primario) y ámbar `#F59E0B` (terciario). Se usa la regla 60-30-10: 60 % de superficies neutras, 30 % de neutros secundarios y 10 % de color de marca. La aplicación usa el modo claro por defecto y la landing el modo oscuro.
+La paleta «Taller confiable» se generó con la herramienta de color de Material 3 a partir de dos colores semilla: turquesa `#2DD4BF` (primario) y ámbar `#F59E0B` (terciario). Se usa la regla 60-30-10: 60 % de superficies neutras, 30 % de neutros secundarios y 10 % de color de marca. La landing y la aplicación comparten la misma paleta y tienen los dos modos (US40): siguen el que tenga el equipo del usuario, y él puede cambiarlo. El modo oscuro es gris con muy poco verde, porque el color debe reservarse para los estados y la acción principal (H8).
 
 | Rol | Modo claro | Modo oscuro | Uso |
 |---|---|---|---|
-| primary / on-primary | `#006B5F` / `#FFFFFF` | `#57F1DB` / `#003731` | Botón principal, enlaces, foco |
-| primary-container | `#2DD4BF` | `#2DD4BF` | Paso actual, ítem activo del menú, resaltes |
-| secondary | `#4A635E` | `#B1CCC6` | Acciones y textos secundarios |
+| primary / on-primary | `#006B5F` / `#FFFFFF` | `#7FD8CA` / `#0B2F2A` | Botón principal, enlaces, foco |
+| primary-container | `#2DD4BF` | `#294640` | Paso actual, ítem activo del menú, resaltes |
+| secondary | `#4A635E` | `#B9C1BE` | Acciones y textos secundarios |
 | tertiary-container | `#FFAD3A` | `#FFAD3A` | Acentos de marca (ámbar) |
-| error / on-error | `#BA1A1A` / `#FFFFFF` | `#FFB4AB` / `#690005` | Errores y acciones destructivas |
-| surface / on-surface | `#F4FBF8` / `#171D1B` | `#0E1513` / `#DDE4E1` | Fondo y texto principal |
-| surface-container-low | `#EFF5F2` | `#171D1B` | Tarjetas |
-| outline | `#6C7A76` | `#869490` | Bordes de campos y botones *outlined* |
-| success-container | `#64FCBF` / `#002114` | `#005138` / `#64FCBF` | Aprobado, Listo para recoger |
-| warning-container | `#FFDF9F` / `#261A00` | `#5B4300` / `#FFDF9F` | Pendiente, Esperando aprobación |
+| error / on-error | `#BA1A1A` / `#FFFFFF` | `#F2B8B0` / `#5A1512` | Errores y acciones destructivas |
+| surface / on-surface | `#F4FBF8` / `#171D1B` | `#121514` / `#E3E7E5` | Fondo y texto principal |
+| surface-container-low | `#EFF5F2` | `#1C201F` | Tarjetas |
+| outline | `#6C7A76` | `#8A9390` | Bordes de campos y botones *outlined* |
+| success-container | `#64FCBF` / `#002114` | `#2B3A33` / `#9FE3BF` | Aprobado, Listo para recoger |
+| warning-container | `#FFDF9F` / `#261A00` | `#3B3424` / `#EBD3A0` | Pendiente, Esperando aprobación |
 
-*Tabla 4.4. Roles de color de la paleta Material 3 de FixTrack.*
+*Tabla 4.5. Roles de color de la paleta Material 3 de FixTrack.*
 
-**Contraste (WCAG 1.4.3).** El texto principal sobre la superficie llega a 16.3:1 en modo claro y 14.3:1 en modo oscuro, y el texto del botón principal a 6.4:1 y 9.4:1. El turquesa `#2DD4BF` no alcanza el contraste mínimo como fondo de un botón con texto blanco, por eso en modo claro el botón principal usa `#006B5F` y el turquesa queda solo para contenedores y resaltes.
+**Contraste (WCAG 1.4.3).** El texto principal sobre la superficie llega a 16.3:1 en modo claro y a 14.7:1 en modo oscuro; el texto del botón principal, a 6.4:1 y 8.6:1. El turquesa `#2DD4BF` no alcanza el contraste mínimo como fondo de un botón con texto blanco, por eso en modo claro el botón principal usa `#006B5F` y el turquesa queda solo para contenedores y resaltes.
 
 ### 4.2.2 Tipografía
 
 | Estilo | Tamaño / interlineado | Uso |
 |---|---|---|
-| Display | 36 / 44 | Título del hero de la landing |
+| Display | 56 / 62 y 38 / 44 | Título de la portada de la landing, en escritorio y en celular |
 | Headline | 28 / 36 y 24 / 32 | Títulos de página |
 | Title | 22 / 28 y 16 / 24 seminegrita | Títulos de tarjetas |
 | Body | 16 / 24 y 14 / 20 | Texto general |
 | Label | 14 / 20 y 12 / 16 medio | Botones, chips, etiquetas de campos |
 
-*Tabla 4.5. Escala tipográfica.*
+*Tabla 4.6. Escala tipográfica.*
 
 Toda la interfaz usa **Inter**, una fuente libre de Google Fonts pensada para pantallas, con números tabulares para alinear precios y fechas. Los códigos de seguimiento (por ejemplo `7K2M-9QXA-C4RB1`) usan **JetBrains Mono**, una fuente monoespaciada que evita confundir caracteres parecidos. Además, los códigos no usan las letras I, L, O ni U.
 
@@ -144,16 +158,18 @@ Toda la interfaz usa **Inter**, una fuente libre de Google Fonts pensada para pa
 
 - **Grilla de 8 dp** con ajustes de 4 dp; márgenes de 16 px en celular y 24 px en escritorio; ancho máximo del contenido de 1200 px.
 - **Radios:** 12 px en tarjetas, 8 px en campos y chips, botones en forma de píldora.
-- **Elevación:** superficies planas con contenedores tonales; solo los diálogos y menús llevan sombra.
+- **Elevación:** superficies planas con contenedores tonales; solo los diálogos, los menús y las tarjetas de la landing y de las pantallas de entrada llevan sombra.
+- **Landing y pantallas de entrada (L1, A1 y A2):** comparten el mismo estilo para que el paso de una a otra no se note (H4): vidrio acanalado, tarjetas de bordes amplios y sombra suave, y campos y botones más altos. En A1 y A2, la mitad izquierda es el panel de marca, con un fondo claro de vidrio acanalado (un vidrio con surcos verticales que parte la luz en franjas) que se funde con el blanco del lado derecho, donde está el formulario en una tarjeta de 28 px de radio. Sus campos miden 52 px de alto con 12 px de radio, y sus títulos llegan a 32 / 40 y 40 / 48. En la landing, el vidrio va detrás del celular de la portada, en la caja del video y en el cierre. No se usa dentro de la aplicación, donde competiría con los datos de las órdenes (H8).
+- **Selector de modo:** un ícono de luna (pasa a oscuro) o de sol (pasa a claro) junto al selector de idioma. El código QR conserva su fondo blanco en modo oscuro, porque algunas cámaras no leen un QR invertido.
 - **Botones:** *filled* para la acción principal (uno por pantalla), *outlined* para la secundaria y *text* para la terciaria. Las acciones destructivas usan el color de error y se separan de la principal.
 - **Chips de estado:** cada estado de la orden y del presupuesto tiene ícono, texto y color (sección 4.1.4).
 - **Línea de tiempo** vertical para el historial de la orden, **snackbars** para las confirmaciones y **diálogos** para las acciones con consecuencias.
 - **Íconos:** de línea (Material Symbols, estilo *outlined*), sin recuadro de fondo, en el color primario o en el del texto.
 - **Navegación:** en la aplicación del taller, un *navigation rail* (barra lateral de íconos con texto) en escritorio y una barra inferior en celular; en la vista del cliente, una barra superior con el nombre y el logo del taller.
 
-**Logo.** Se usa el logo aprobado de FixTrack (concepto «F de rutas»): la versión para fondo oscuro en la landing y en el panel de inicio de sesión, y la versión para fondo claro en la vista del cliente. En la vista del cliente aparece el logo del taller, y FixTrack solo en el pie de página.
+**Logo.** Se usa el logo aprobado de FixTrack (concepto «F de rutas»): la versión para fondo oscuro en el modo oscuro, y la versión para fondo claro en el modo claro. En la vista del cliente aparece el logo del taller, y FixTrack solo en el pie de página.
 
-**Movimiento.** Los mockups muestran el estado de reposo de cada pantalla; las animaciones se construyen en la implementación con estas reglas: duran entre 150 y 300 ms, sirven para orientar (un paso que se completa, un aviso que entra, un panel que se abre) y no para decorar, y se desactivan si el usuario activó «reducir movimiento» en su sistema operativo (la preferencia `prefers-reduced-motion` del navegador). Así una animación futura, como la del panel de inicio de sesión, ya tiene un criterio que seguir.
+**Movimiento.** Los mockups muestran el estado de reposo de cada pantalla; las animaciones se construyen en la implementación con estas reglas: duran entre 150 y 300 ms, sirven para orientar (un paso que se completa, un aviso que entra, un panel que se abre) y no para decorar, y se desactivan si el usuario activó «reducir movimiento» en su sistema operativo (la preferencia `prefers-reduced-motion` del navegador). La portada de la landing es la única secuencia más larga: el celular pasa por tres estados de una orden (esperando aprobación, en reparación y listo para recoger) y aparecen los avisos. Se reproduce una sola vez y termina antes de los 5 segundos, así que no necesita un botón de pausa (WCAG 2.2.2). Con «reducir movimiento» se muestra directo el estado final.
 
 ### 4.2.4 Tono de voz
 
@@ -223,9 +239,9 @@ La regla de los cinco estados (sección 4.1.7) se aplicó a las pantallas princi
 
 ### 4.4.1 L1 Landing page
 
-**User stories:** US01, US02, US03, US04.
+**User stories:** US01, US02, US03, US04, US40.
 
-La landing usa el modo oscuro de la paleta. El *hero* (la primera sección visible) presenta la propuesta de valor con el video en bucle y una sola acción principal, «Registrar mi taller gratis» (H8). Las pestañas «Para talleres» y «Para clientes» muestran los beneficios de cada segmento sin mezclarlos (US02, ley de Hick). La sección «Cómo funciona» resume el proceso en tres pasos, y el selector ES | EN está siempre en el encabezado (US04). Para mostrar «un panel claro para tu equipo y una vista simple para tu cliente», la laptop y el celular contienen capturas reales de los mockups A3 y C2 en lugar de rectángulos de relleno (H2). El recuadro «Sigue tu reparación» está en el *hero* y en el menú: quien ya tiene un código lo escribe ahí y llega a su seguimiento (escenario 2 de US03).
+El *hero* (la primera sección visible) presenta la propuesta de valor con una sola acción principal, «Registrar mi taller gratis» (H8), y un celular que muestra en pocos segundos cómo avanza una orden hasta «Listo para recoger». Debajo, la caja «Mira FixTrack en acción» contiene el video de demostración, que empieza solo cuando el visitante lo toca, para no distraer ni gastar sus datos (H3). Las pestañas «Para talleres» y «Para clientes» muestran los beneficios de cada segmento sin mezclarlos (US02, ley de Hick). La sección «Cómo funciona» resume el proceso en tres pasos, y el encabezado tiene el selector ES | EN (US04) y el de modo claro u oscuro (US40). Para mostrar «un panel claro para tu equipo y una vista simple para tu cliente», la laptop y el celular contienen capturas reales de los mockups A3 y C2 en lugar de rectángulos de relleno (H2). El recuadro «Sigue tu reparación» está en el *hero* y en el menú: quien ya tiene un código lo escribe ahí y llega a su seguimiento (escenario 2 de US03).
 
 ![L1 Landing page: wireframe](../assets/images/fig-17-l1-landing-wireframe.png)
 
@@ -238,7 +254,7 @@ La landing usa el modo oscuro de la paleta. El *hero* (la primera sección visib
 
 ### 4.4.2 L1 Landing page en celular
 
-**User stories:** US01, US02, US03, US04.
+**User stories:** US01, US02, US03, US04, US40.
 
 En celular la landing apila las secciones en una sola columna, el menú pasa a un botón de hamburguesa y la acción principal «Registrar mi taller gratis» queda arriba, al alcance del pulgar (ley de Fitts). Muchos visitantes llegan desde el teléfono, así que esta versión pesa tanto como la de escritorio. El recuadro «Sigue tu reparación» va justo debajo de la acción principal.
 
@@ -248,13 +264,13 @@ En celular la landing apila las secciones en una sola columna, el menú pasa a u
 
 ## 4.5 Aplicación web: taller
 
-La aplicación del taller se diseñó para escritorio, la clase de ventana expandida de Material 3. Todas las pantallas comparten el *navigation rail* con cuatro destinos, la búsqueda en la barra superior y el selector de idioma (US23).
+La aplicación del taller se diseñó para escritorio, la clase de ventana expandida de Material 3. Todas las pantallas comparten el *navigation rail* con cuatro destinos, la búsqueda en la barra superior, el selector de idioma (US23) y el de modo claro u oscuro (US40).
 
 ### 4.5.1 A1 Registro del taller
 
 **User stories:** US20.
 
-El panel izquierdo de A1 y A2 lleva el logo de FixTrack y una captura del seguimiento del cliente (C2), que muestra lo que el taller va a ofrecer. El registro del taller se divide en dos pasos («Taller» y «Tu cuenta») para no mostrar todos los campos a la vez (ley de Hick). La dirección de la página pública (`fixtrack.pe/taller-electro-lima`) confirma en el momento si está disponible (H1).
+El panel izquierdo de A1 y A2 lleva el logo de FixTrack y un celular con el seguimiento del cliente (C2), que muestra lo que el taller va a ofrecer. A su lado, dos avisos muestran cómo avanza la orden: «Presupuesto aprobado» y «Listo para recoger». El panel es solo de apoyo: no tiene botones ni datos que el usuario necesite para registrarse. El registro del taller se divide en dos pasos («Taller» y «Tu cuenta») para no mostrar todos los campos a la vez (ley de Hick). La dirección de la página pública (`fixtrack.pe/taller-electro-lima`) confirma en el momento si está disponible (H1).
 
 ![A1 Registro del taller: wireframe](../assets/images/fig-20-a1-registro-taller-wireframe.png)
 
@@ -284,7 +300,7 @@ El segundo paso crea la cuenta del dueño. La contraseña muestra su requisito a
 
 **User stories:** US03, US21.
 
-El error de inicio de sesión aparece junto al campo, en lenguaje simple y con la forma de corregirlo (H9). No dice cuál de los dos datos falló, para no revelar qué correos están registrados, como pide el escenario 2 de US21. Debajo del formulario, un enlace lleva a los clientes a «Mis reparaciones», porque esta pantalla es solo para el personal del taller (escenario 3 de US03).
+El error de inicio de sesión aparece junto al campo, en lenguaje simple y con la forma de corregirlo (H9). No dice cuál de los dos datos falló, para no revelar qué correos están registrados, como pide el escenario 2 de US21. Debajo del botón, un recuadro lleva a los clientes a «Mis reparaciones», porque esta pantalla es solo para el personal del taller (escenario 3 de US03).
 
 ![A2 Inicio de sesión: wireframe](../assets/images/fig-24-a2-inicio-sesion-wireframe.png)
 
@@ -800,7 +816,7 @@ Cuando el presupuesto vence, la pantalla explica por qué con un aviso y ofrece 
 
 **User stories:** US31.
 
-La configuración se divide en tres pestañas: perfil, plazos y avisos, e idioma (ley de Hick). La primera reúne lo que el cliente ve en la página pública del taller: nombre, logo, dirección, horario y contacto. La dirección web se puede copiar pero no editar, porque los comprobantes impresos ya la usan (H5).
+La configuración se divide en tres pestañas: perfil, plazos y avisos, e idioma y apariencia (ley de Hick). La primera reúne lo que el cliente ve en la página pública del taller: nombre, logo, dirección, horario y contacto. La dirección web se puede copiar pero no editar, porque los comprobantes impresos ya la usan (H5).
 
 ![A7 Configuración: perfil del taller: wireframe](../assets/images/fig-90-a7-configuracion-wireframe.png)
 
@@ -811,19 +827,19 @@ La configuración se divide en tres pestañas: perfil, plazos y avisos, e idioma
 *Figura 91. A7 Configuración: perfil del taller: mockup.*
 
 
-### 4.5.40 A7 Configuración: idioma
+### 4.5.40 A7 Configuración: idioma y apariencia
 
-**User stories:** US23.
+**User stories:** US23, US40.
 
-La pestaña de idioma ofrece español e inglés y explica que la elección se guarda para las siguientes visitas (escenario 2 de US23).
+El idioma puede ser español o inglés, y la elección se guarda para las siguientes visitas (escenario 2 de US23). En «Apariencia» se elige el modo claro, el oscuro o «Igual que mi equipo», que viene marcado y sigue lo que tenga el celular o la computadora (escenario 1 de US40). Cada opción lleva ícono y una línea que dice cuándo conviene (H6, H10).
 
-![A7 Configuración: idioma: wireframe](../assets/images/fig-92-a7-idioma-wireframe.png)
+![A7 Configuración: idioma y apariencia: wireframe](../assets/images/fig-92-a7-idioma-wireframe.png)
 
-*Figura 92. A7 Configuración: idioma: wireframe.*
+*Figura 92. A7 Configuración: idioma y apariencia: wireframe.*
 
-![A7 Configuración: idioma: mockup](../assets/images/fig-93-a7-idioma-mockup.png)
+![A7 Configuración: idioma y apariencia: mockup](../assets/images/fig-93-a7-idioma-mockup.png)
 
-*Figura 93. A7 Configuración: idioma: mockup.*
+*Figura 93. A7 Configuración: idioma y apariencia: mockup.*
 
 
 ### 4.5.41 A7 Configuración: plazos y avisos
@@ -1130,9 +1146,41 @@ El correo repite el estado con el mismo chip y el mismo nombre que la aplicació
 
 *Figura 123. N1 Aviso por correo: wireframe y mockup.*
 
+### 4.6.23 Modo oscuro
+
+**User stories:** US40.
+
+El modo oscuro cubre la landing, la aplicación del taller y la vista del cliente. No es otro diseño: las pantallas tienen la misma estructura, así que comparten los wireframes de las secciones 4.4 a 4.6, y solo cambia el valor de cada rol de color (Tabla 4.5). Por eso se muestran aquí las pantallas más usadas y la landing, y el resto se puede ver en el prototipo con el ícono de luna.
+
+La paleta es gris con muy poco verde. El turquesa queda para la acción principal, los enlaces y los pasos completados, y los estados conservan su ícono, texto y color (sección 4.1.4). Se cambia con el ícono de luna o sol del encabezado, sin salir de la pantalla (H7, escenario 2 de US40), o desde Configuración. En el celular, el personal lo cambia en Configuración, y la vista «Mis reparaciones» del cliente sigue el modo ya elegido. Las capturas de la aplicación que aparecen en la landing cambian con el modo. Solo quedan fuera los avisos N1, que dependen de WhatsApp y del correo de cada persona.
+
+![A2 Inicio de sesión en modo oscuro](../assets/images/fig-124-a2-modo-oscuro-mockup.png)
+
+*Figura 124. A2 Inicio de sesión en modo oscuro.*
+
+![A3 Lista de órdenes en modo oscuro](../assets/images/fig-125-a3-modo-oscuro-mockup.png)
+
+*Figura 125. A3 Lista de órdenes en modo oscuro.*
+
+![A5 Detalle de la orden en modo oscuro](../assets/images/fig-126-a5-modo-oscuro-mockup.png)
+
+*Figura 126. A5 Detalle de la orden en modo oscuro.*
+
+![C2 Seguimiento de la orden en modo claro y oscuro](../assets/images/fig-127-c2-modo-oscuro.png)
+
+*Figura 127. C2 Seguimiento de la orden en modo claro y oscuro.*
+
+![L1 Landing page en modo oscuro](../assets/images/fig-128-l1-modo-oscuro-mockup.png)
+
+*Figura 128. L1 Landing page en modo oscuro.*
+
+![L1 Landing page en celular en modo claro y oscuro](../assets/images/fig-129-l1-movil-modo-oscuro.png)
+
+*Figura 129. L1 Landing page en celular en modo claro y oscuro.*
+
 ## 4.7 Flujos de usuario y prototipo
 
-Los *user flows* (flujos de usuario) muestran el recorrido de pantallas que sigue cada persona para cumplir su tarea principal. La Figura 124 es el flujo del taller desde que registra una orden hasta que entrega el equipo, y la Figura 125 el del cliente para seguir su reparación y aprobar el presupuesto.
+Los *user flows* (flujos de usuario) muestran el recorrido de pantallas que sigue cada persona para cumplir su tarea principal. La Figura 130 es el flujo del taller desde que registra una orden hasta que entrega el equipo, y la Figura 131 el del cliente para seguir su reparación y aprobar el presupuesto.
 
 ```mermaid
 flowchart TB
@@ -1158,7 +1206,7 @@ flowchart TB
     R3 ~~~ R4
 ```
 
-*Figura 124. Flujo del taller: de registrar la orden a entregar el equipo.*
+*Figura 130. Flujo del taller: de registrar la orden a entregar el equipo.*
 
 ```mermaid
 flowchart TB
@@ -1178,21 +1226,21 @@ flowchart TB
     C2 -.->|"opcional"| C4["C4 Mis reparaciones"]
 ```
 
-*Figura 125. Flujo del cliente: seguir la reparación y aprobar el presupuesto.*
+*Figura 131. Flujo del cliente: seguir la reparación y aprobar el presupuesto.*
 
 El presupuesto solo se puede aprobar o rechazar desde el enlace del aviso. Con el código o el QR se ve el estado, y si el presupuesto sigue pendiente se puede pedir que el enlace se reenvíe al contacto registrado (ES03, US27).
 
 El cliente llega a su pantalla en un solo toque desde el aviso, sin crear cuenta ni escribir el código (hipótesis H5 del capítulo 2). El taller registra una orden completa en tres pasos.
 
-**Prototipo navegable.** Un *user flow* es el diagrama de los pasos; el **prototipo navegable** (o *clickable prototype*) es la simulación que se puede tocar y que se comporta como la aplicación. El de FixTrack se construyó con el HTML de los mockups e incluye las 68 pantallas, agrupadas en nueve recorridos: tres del cliente y seis del taller. Los botones llevan a la pantalla siguiente o muestran un aviso cuando la acción no tiene pantalla propia, y al tocar fuera de un elemento interactivo se resaltan las zonas que se pueden tocar. Las pantallas del cliente y las del taller en celular se ven en un marco de celular, y las demás en uno de escritorio. Se abre desde cualquier navegador, sin instalar nada ni crear una cuenta, y es el material para las pruebas de usabilidad que validan las hipótesis H1 a H8 (sección 2.2).
+**Prototipo navegable.** Un *user flow* es el diagrama de los pasos; el **prototipo navegable** (o *clickable prototype*) es la simulación que se puede tocar y que se comporta como la aplicación. El de FixTrack se construyó con el HTML de los mockups e incluye las 68 pantallas, con su modo claro y oscuro, agrupadas en nueve recorridos: tres del cliente y seis del taller. Los botones llevan a la pantalla siguiente o muestran un aviso cuando la acción no tiene pantalla propia, y al tocar fuera de un elemento interactivo se resaltan las zonas que se pueden tocar. Las pantallas del cliente y las del taller en celular se ven en un marco de celular, y las demás en uno de escritorio. Se abre desde cualquier navegador, sin instalar nada ni crear una cuenta, y es el material para las pruebas de usabilidad que validan las hipótesis H1 a H8 (sección 2.2).
 
 Enlace del prototipo: https://claude.ai/artifact/JWfpM3N5s7rmFDCw4J33ru
 
-Los 68 mockups también están en Figma como capas editables, para seguir diseñando sobre ellos en los próximos sprints. Están ordenados en tres secciones (Landing, App del taller y Vistas del cliente) y conectados en catorce flujos navegables: ocho del cliente (aviso por WhatsApp, aviso por correo, consulta por código, repuesto alternativo, presupuesto vencido, equipo entregado, cuenta y taller no encontrado), cuatro del taller en escritorio (de la landing a la orden, atender una orden, presupuesto vencido y equipo que nadie recogió) y dos en celular (landing y órdenes del taller). El presupuesto con repuesto alternativo tiene además su estado con la casilla marcada. Los botones que en la app real abren otra aplicación (mapas, llamada, WhatsApp) o que no tienen pantalla propia (imprimir, descargar, invitar) muestran un aviso que lo explica. Las pantallas de carga pasan solas a la siguiente después de un segundo y medio. Enlace: https://www.figma.com/design/H65AQvu2edymNFGMKAOtxV
+Los 68 mockups y seis pantallas en modo oscuro también están en Figma como capas editables, para seguir diseñando sobre ellos en los próximos sprints. Están ordenados en tres secciones (Landing, App del taller y Vistas del cliente) y conectados en catorce flujos navegables: ocho del cliente (aviso por WhatsApp, aviso por correo, consulta por código, repuesto alternativo, presupuesto vencido, equipo entregado, cuenta y taller no encontrado), cuatro del taller en escritorio (de la landing a la orden, atender una orden, presupuesto vencido y equipo que nadie recogió) y dos en celular (landing y órdenes del taller). El presupuesto con repuesto alternativo tiene además su estado con la casilla marcada. Los botones que en la app real abren otra aplicación (mapas, llamada, WhatsApp) o que no tienen pantalla propia (imprimir, descargar, invitar) muestran un aviso que lo explica. Las pantallas de carga pasan solas a la siguiente después de un segundo y medio. Enlace: https://www.figma.com/design/H65AQvu2edymNFGMKAOtxV
 
 ## 4.8 Evaluación heurística
 
-Cada pantalla se revisó contra los principios de la sección 4.1, primero en el wireframe y después en el mockup. Cada problema se calificó con la escala de severidad de Nielsen: 0 (no es un problema), 1 (cosmético), 2 (menor), 3 (mayor) y 4 (catastrófico). Los de severidad 3 y 4 se corrigieron antes de cerrar el capítulo; en esta revisión también se corrigieron los de severidad 1 y 2. Los problemas 1 a 11 salieron de la revisión contra la sección 4.1, los 12 a 14 de la revisión del autor sobre los mockups, los 15 a 17 de la revisión de las pantallas de estados y celular contra el capítulo 3, los 18 a 26 de una primera revisión externa del informe, el prototipo y Figma, y los 27 a 31 de una segunda.
+Cada pantalla se revisó contra los principios de la sección 4.1, primero en el wireframe y después en el mockup. Cada problema se calificó con la escala de severidad de Nielsen: 0 (no es un problema), 1 (cosmético), 2 (menor), 3 (mayor) y 4 (catastrófico). Los de severidad 3 y 4 se corrigieron antes de cerrar el capítulo; en esta revisión también se corrigieron los de severidad 1 y 2. Los problemas 1 a 11 salieron de la revisión contra la sección 4.1, los 12 a 14 de la revisión del autor sobre los mockups, los 15 a 17 de la revisión de las pantallas de estados y celular contra el capítulo 3, los 18 a 26 de una primera revisión externa del informe, el prototipo y Figma, los 27 a 31 de una segunda, y los 32 a 34 de una última revisión del autor.
 
 | # | Pantalla | Problema encontrado | Principio | Sev. | Corrección |
 |---|---|---|---|---|---|
@@ -1223,14 +1271,17 @@ Cada pantalla se revisó contra los principios de la sección 4.1, primero en el
 | 25 | A7 | La pestaña de perfil repetía los plazos, y sus textos no coincidían con los de la pestaña de plazos | H4 | 2 | Los plazos se muestran solo en su pestaña |
 | 26 | A3, A8 y L1 | La lista decía 12 órdenes y mostraba 8, se podía invitar a un «Dueño», y los filtros y enlaces del pie medían menos de 44 px en celular | H4, H5, WCAG 2.5.8 | 2 | Totales reales, solo los roles que se pueden invitar y objetivos de al menos 44 px |
 | 27 | A5 | No existía el detalle en «Recibido» ni «En diagnóstico», así que el primer presupuesto no se podía crear siguiendo la app | H1, US09, US13 | 4 | Vistas para ambos estados; A6 se abre desde «En diagnóstico» |
-| 28 | A5, A8, C1, C3, C4, L1 | Escenarios sin pantalla: devolución, abandono, reingreso por garantía, desactivar cuentas, presupuesto vencido, verificar el correo, vincular una orden y «Sigue tu reparación» | Trazabilidad (regla 1) | 3 | 19 pantallas nuevas y la Tabla 4.7 para comprobar la cobertura |
+| 28 | A5, A8, C1, C3, C4, L1 | Escenarios sin pantalla: devolución, abandono, reingreso por garantía, desactivar cuentas, presupuesto vencido, verificar el correo, vincular una orden y «Sigue tu reparación» | Trazabilidad (regla 1) | 3 | 19 pantallas nuevas y la Tabla 4.8 para comprobar la cobertura |
 | 29 | A6, C3 | «Se descuenta si apruebas» no aclaraba si se pagaba S/ 180 o S/ 150 | H2, H5 | 3 | «Si apruebas, pagas S/ 180.00 en total. El diagnóstico no se cobra aparte» |
 | 30 | C2 por devolver | «Ver detalle» no abría el presupuesto rechazado | H1 | 2 | Vista de solo lectura con la fecha del rechazo |
 | 31 | A5 en celular, A5 cambiar estado, C2 | Faltaba el costo de diagnóstico, una fecha no coincidía y se afirmaba que el enlace llegaba por dos canales | H4 | 1 | Dato agregado, fecha corregida y «WhatsApp o correo» |
+| 32 | A1, A2 (todas sus variantes) | El panel era un color plano y oscuro que pesaba más que el formulario, y el acceso para clientes se confundía con el de registro | H8, H6 | 1 | Panel claro de vidrio acanalado que se une con el lado del formulario, y recuadro propio para clientes |
+| 33 | Toda la aplicación | No había un modo para lugares con poca luz | H7 | 1 | Modo oscuro con selector junto al idioma y en Configuración (US40) |
+| 34 | L1 | La landing tenía otro estilo y otra paleta oscura que la aplicación, y la portada mostraba un recuadro vacío de video | H4, H2 | 2 | Mismo estilo y paleta, demostración animada en la portada y video aparte que se reproduce al tocarlo |
 
-*Tabla 4.6. Problemas encontrados en la evaluación heurística y su corrección.*
+*Tabla 4.7. Problemas encontrados en la evaluación heurística y su corrección.*
 
-**Contraste de los mockups.** Además de la revisión visual, se midió por código el contraste de cada texto de los 68 mockups contra su fondo, con la fórmula de WCAG. Todos los textos cumplen 4.5:1 (o 3:1 si son grandes). Las únicas excepciones son el separador decorativo del selector «ES | EN», las flechas de paginación deshabilitadas y las horas y el enlace de los mensajes en la imitación de WhatsApp (N1), que reproduce la interfaz de esa aplicación; WCAG no exige contraste a elementos decorativos ni deshabilitados.
+**Contraste de los mockups.** Además de la revisión visual, se midió por código el contraste de cada texto de los 68 mockups contra su fondo, en modo claro y en modo oscuro, con la fórmula de WCAG. Todos los textos cumplen 4.5:1 (o 3:1 si son grandes). Las únicas excepciones son el separador decorativo del selector «ES | EN», las flechas de paginación deshabilitadas y las horas y el enlace de los mensajes en la imitación de WhatsApp (N1), que reproduce la interfaz de esa aplicación; WCAG no exige contraste a elementos decorativos ni deshabilitados.
 
 **Limitación.** NN/g recomienda que la evaluación heurística la hagan varios evaluadores por separado, porque uno solo pasa por alto problemas (S57). Esta revisión la hicieron el autor y la IA que lo asiste, así que se complementa con las pruebas de usabilidad del prototipo (sección 4.7).
 
@@ -1277,5 +1328,6 @@ Cada pantalla se revisó contra los principios de la sección 4.1, primero en el
 | US37 | Consultar la auditoría de una orden | 4.5.20, 4.5.34 |
 | US38 | Restablecer la contraseña | 4.5.4, 4.5.5 |
 | US39 | Registrar un reingreso por garantía | 4.5.25, 4.5.26, 4.5.27 |
+| US40 | Cambiar entre modo claro y oscuro | 4.4.1, 4.4.2, 4.5.40, 4.6.23 |
 
-*Tabla 4.7. Pantallas que cubren cada user story funcional.*
+*Tabla 4.8. Pantallas que cubren cada user story funcional.*

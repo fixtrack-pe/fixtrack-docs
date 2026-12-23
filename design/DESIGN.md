@@ -9,7 +9,7 @@ FixTrack is a multi-tenant web platform for small phone and laptop repair shops 
 - Color rule 60-30-10: 60 % neutral surfaces, 30 % secondary neutrals, 10 % brand color.
 - Every order or quote status uses a chip with icon + text + color, never color alone.
 
-## Color — light mode (shop app default)
+## Color — light mode
 | Role | Hex |
 |---|---|
 | primary / on-primary | #006B5F / #FFFFFF |
@@ -29,27 +29,25 @@ FixTrack is a multi-tenant web platform for small phone and laptop repair shops 
 
 The turquoise #2DD4BF is never a button fill in light mode (low contrast); buttons use #006B5F.
 
-## Color — dark mode (landing page default)
+## Color — dark mode (landing page, shop app and customer views)
+Graphite greys with very little green: color is kept for the main action, links, completed steps and status chips. Values live in `screens/assets/theme-dark.css`.
+
 | Role | Hex |
 |---|---|
-| primary / on-primary | #57F1DB / #003731 |
-| primary-container / on-primary-container | #2DD4BF / #00574D |
-| secondary / on-secondary | #B1CCC6 / #1C3530 |
-| secondary-container / on-secondary-container | #354E49 / #A3BEB8 |
-| tertiary / on-tertiary | #FFD29F / #472A00 |
-| tertiary-container / on-tertiary-container | #FFAD3A / #6D4400 |
-| error / on-error | #FFB4AB / #690005 |
-| error-container / on-error-container | #93000A / #FFDAD6 |
-| surface / on-surface | #0E1513 / #DDE4E1 |
-| on-surface-variant | #BBCAC5 |
-| surface-container-low / container / high | #171D1B / #1A211F / #252B2A |
-| outline / outline-variant | #869490 / #3C4946 |
-| success-container / on-success-container | #005138 / #64FCBF |
-| warning-container / on-warning-container | #5B4300 / #FFDF9F |
+| primary / on-primary | #7FD8CA / #0B2F2A |
+| primary-container / on-primary-container | #294640 / #B4E8DE |
+| error / on-error | #F2B8B0 / #5A1512 |
+| error-container / on-error-container | #4A2523 / #F6D3CE |
+| surface / on-surface | #121514 / #E3E7E5 |
+| on-surface-variant | #B9C1BE |
+| surface-container-low (cards) / fields / high | #1C201F / #222827 / #2A302E |
+| outline / outline-variant | #8A9390 / #343A38 |
+| success-container / on-success-container | #2B3A33 / #9FE3BF |
+| warning-container / on-warning-container | #3B3424 / #EBD3A0 |
 
 ## Typography
 - Font: Inter (Google Fonts) for everything; tabular numbers for codes, prices and dates.
-- Scale (Material 3): display 36/44, headline 28/36 and 24/32, title 22/28 and 16/24 semibold, body 16/24 and 14/20, label 14/20 and 12/16 medium.
+- Scale (Material 3): display 56/62 (desktop) and 38/44 (mobile), headline 28/36 and 24/32, title 22/28 and 16/24 semibold, body 16/24 and 14/20, label 14/20 and 12/16 medium.
 - Order codes (e.g. 7K2M-9QXA-C4RB1) in a monospaced style: JetBrains Mono, 16 px, letter-spacing 0.5 px.
 
 ## Layout and spacing
@@ -69,6 +67,9 @@ The turquoise #2DD4BF is never a button fill in light mode (low contrast); butto
 - Snackbar for confirmations with an optional "Deshacer" action. Dialogs for confirmations with consequences.
 - Navigation: shop app uses a navigation rail on desktop and a bottom navigation bar on mobile (max 5 items). Customer views use a simple top app bar with the shop's name and logo.
 - Every screen shows its empty, loading (skeleton) and error states when relevant.
+- Sign-in and registration screens (exception to the sizes above): light brand panel with a fluted glass background on the left half that blends into the white right half; form in a 28 px radius card with a soft shadow; 52 px tall fields with 12 px radius; titles 32/40 and tagline 40/48. The glass is never used inside the app.
+- Landing page: same style as the sign-in screens. Hero with fluted glass behind a phone that plays a one-time demo of an order (under 5 s, final state shown with reduced motion); click-to-play video box; closing band with fluted glass; cards with 20 px radius and soft shadow; hero title 56/62 on desktop and 38/44 on mobile.
+- Mode switch: moon icon (go dark) or sun icon (go light) next to the language selector; settings offer "Igual que mi equipo", "Claro" and "Oscuro". QR codes keep a white background in dark mode.
 
 ## Brand and tenancy
 - Each shop (tenant) shows its own name and logo in customer views; "FixTrack" appears small in the footer ("Con la tecnología de FixTrack").

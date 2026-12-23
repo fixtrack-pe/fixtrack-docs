@@ -94,7 +94,7 @@ Los formularios siguen estas prácticas (S62):
 
 Además de los estándares externos, el diseño cumple siete reglas que salen de los capítulos 2 y 3:
 
-1. **Trazabilidad.** Cada pantalla indica qué user stories cubre, y ninguna story funcional queda sin pantalla. La Tabla 4.8 muestra en qué secciones se cubre cada una.
+1. **Trazabilidad.** Cada pantalla indica qué user stories cubre, y ninguna story funcional queda sin pantalla. La Tabla 4.9 muestra en qué secciones se cubre cada una.
 2. **Lenguaje ubicuo.** Los textos de la interfaz usan los términos de la sección 3.2.
 3. **El cliente primero en celular.** El cliente llega desde un WhatsApp o un QR (Figuras 3 y 5), así que su vista se diseña primero para celular.
 4. **Cinco estados por pantalla.** Cada pantalla se diseña en su estado normal, vacío, de carga, de error y de éxito, no solo en el ideal.
@@ -1236,7 +1236,20 @@ El cliente llega a su pantalla en un solo toque desde el aviso, sin crear cuenta
 
 Enlace del prototipo: https://claude.ai/artifact/JWfpM3N5s7rmFDCw4J33ru
 
-Los 68 mockups y seis pantallas en modo oscuro también están en Figma como capas editables, para seguir diseñando sobre ellos en los próximos sprints. Están ordenados en tres secciones (Landing, App del taller y Vistas del cliente) y conectados en catorce flujos navegables: ocho del cliente (aviso por WhatsApp, aviso por correo, consulta por código, repuesto alternativo, presupuesto vencido, equipo entregado, cuenta y taller no encontrado), cuatro del taller en escritorio (de la landing a la orden, atender una orden, presupuesto vencido y equipo que nadie recogió) y dos en celular (landing y órdenes del taller). El presupuesto con repuesto alternativo tiene además su estado con la casilla marcada. Los botones que en la app real abren otra aplicación (mapas, llamada, WhatsApp) o que no tienen pantalla propia (imprimir, descargar, invitar) muestran un aviso que lo explica. Las pantallas de carga pasan solas a la siguiente después de un segundo y medio. Enlace: https://www.figma.com/design/H65AQvu2edymNFGMKAOtxV
+Los 68 mockups y seis pantallas en modo oscuro también están en Figma como capas editables, para seguir diseñando sobre ellos en los próximos sprints. Están ordenados en tres secciones (Landing, App del taller y Vistas del cliente) y conectados en catorce flujos navegables: ocho del cliente (aviso por WhatsApp, aviso por correo, consulta por código, repuesto alternativo, presupuesto vencido, equipo entregado, cuenta y taller no encontrado), cuatro del taller en escritorio (de la landing a la orden, atender una orden, presupuesto vencido y equipo que nadie recogió) y dos en celular (landing y órdenes del taller). El presupuesto con repuesto alternativo tiene además su estado con la casilla marcada. Los botones que en la app real abren otra aplicación (mapas, llamada, WhatsApp) o que no tienen pantalla propia (imprimir, descargar, invitar) muestran un aviso que lo explica. Las pantallas de carga pasan solas a la siguiente después de un segundo y medio.
+
+- **Archivo de diseño:** https://www.figma.com/design/H65AQvu2edymNFGMKAOtxV
+- **Prototipo en Figma:** [abrir los catorce flujos navegables](https://www.figma.com/proto/H65AQvu2edymNFGMKAOtxV/FixTrack?page-id=0%3A1&node-id=57-8157&starting-point-node-id=57%3A8157&scaling=min-zoom&content-scaling=fixed&show-proto-sidebar=1). La barra lateral permite elegir el flujo.
+
+**Videos del diseño.** Tres videos cortos muestran los recorridos sin tener que abrir el prototipo. Están en `design/prototype/videos/`:
+
+| Video | Qué muestra | Duración |
+|---|---|---|
+| `fixtrack-flujo-cliente.mp4` | El cliente recibe el aviso, aprueba el presupuesto y sigue su reparación hasta recoger el equipo | 31 s |
+| `fixtrack-flujo-taller.mp4` | El taller registra una orden, inicia el diagnóstico y envía el presupuesto | 41 s |
+| `fixtrack-modo-claro-oscuro.mp4` | La landing y la aplicación en modo claro y oscuro | 36 s |
+
+*Tabla 4.7. Videos del diseño.*
 
 ## 4.8 Evaluación heurística
 
@@ -1271,7 +1284,7 @@ Cada pantalla se revisó contra los principios de la sección 4.1, primero en el
 | 25 | A7 | La pestaña de perfil repetía los plazos, y sus textos no coincidían con los de la pestaña de plazos | H4 | 2 | Los plazos se muestran solo en su pestaña |
 | 26 | A3, A8 y L1 | La lista decía 12 órdenes y mostraba 8, se podía invitar a un «Dueño», y los filtros y enlaces del pie medían menos de 44 px en celular | H4, H5, WCAG 2.5.8 | 2 | Totales reales, solo los roles que se pueden invitar y objetivos de al menos 44 px |
 | 27 | A5 | No existía el detalle en «Recibido» ni «En diagnóstico», así que el primer presupuesto no se podía crear siguiendo la app | H1, US09, US13 | 4 | Vistas para ambos estados; A6 se abre desde «En diagnóstico» |
-| 28 | A5, A8, C1, C3, C4, L1 | Escenarios sin pantalla: devolución, abandono, reingreso por garantía, desactivar cuentas, presupuesto vencido, verificar el correo, vincular una orden y «Sigue tu reparación» | Trazabilidad (regla 1) | 3 | 19 pantallas nuevas y la Tabla 4.8 para comprobar la cobertura |
+| 28 | A5, A8, C1, C3, C4, L1 | Escenarios sin pantalla: devolución, abandono, reingreso por garantía, desactivar cuentas, presupuesto vencido, verificar el correo, vincular una orden y «Sigue tu reparación» | Trazabilidad (regla 1) | 3 | 19 pantallas nuevas y la Tabla 4.9 para comprobar la cobertura |
 | 29 | A6, C3 | «Se descuenta si apruebas» no aclaraba si se pagaba S/ 180 o S/ 150 | H2, H5 | 3 | «Si apruebas, pagas S/ 180.00 en total. El diagnóstico no se cobra aparte» |
 | 30 | C2 por devolver | «Ver detalle» no abría el presupuesto rechazado | H1 | 2 | Vista de solo lectura con la fecha del rechazo |
 | 31 | A5 en celular, A5 cambiar estado, C2 | Faltaba el costo de diagnóstico, una fecha no coincidía y se afirmaba que el enlace llegaba por dos canales | H4 | 1 | Dato agregado, fecha corregida y «WhatsApp o correo» |
@@ -1279,7 +1292,7 @@ Cada pantalla se revisó contra los principios de la sección 4.1, primero en el
 | 33 | Toda la aplicación | No había un modo para lugares con poca luz | H7 | 1 | Modo oscuro con selector junto al idioma y en Configuración (US40) |
 | 34 | L1 | La landing tenía otro estilo y otra paleta oscura que la aplicación, y la portada mostraba un recuadro vacío de video | H4, H2 | 2 | Mismo estilo y paleta, demostración animada en la portada y video aparte que se reproduce al tocarlo |
 
-*Tabla 4.7. Problemas encontrados en la evaluación heurística y su corrección.*
+*Tabla 4.8. Problemas encontrados en la evaluación heurística y su corrección.*
 
 **Contraste de los mockups.** Además de la revisión visual, se midió por código el contraste de cada texto de los 68 mockups contra su fondo, en modo claro y en modo oscuro, con la fórmula de WCAG. Todos los textos cumplen 4.5:1 (o 3:1 si son grandes). Las únicas excepciones son el separador decorativo del selector «ES | EN», las flechas de paginación deshabilitadas y las horas y el enlace de los mensajes en la imitación de WhatsApp (N1), que reproduce la interfaz de esa aplicación; WCAG no exige contraste a elementos decorativos ni deshabilitados.
 
@@ -1330,4 +1343,4 @@ Cada pantalla se revisó contra los principios de la sección 4.1, primero en el
 | US39 | Registrar un reingreso por garantía | 4.5.25, 4.5.26, 4.5.27 |
 | US40 | Cambiar entre modo claro y oscuro | 4.4.1, 4.4.2, 4.5.40, 4.6.23 |
 
-*Tabla 4.8. Pantallas que cubren cada user story funcional.*
+*Tabla 4.9. Pantallas que cubren cada user story funcional.*

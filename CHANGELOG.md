@@ -35,3 +35,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Dark mode for the landing page, shop app and customer views: mode icon next to the language selector, appearance options in settings (figures 92 and 93), dark palette in table 4.5, dark mockups of the landing page and the four main screens (figures 124–129) and a working light/dark switch in the prototype.
 - Landing page redesigned with the style of the sign-in screens: fluted glass hero, one-time animated demo of an order, click-to-play video box and a single dark palette shared with the app (figures 17–19, 128 and 129); US01 and US40 updated.
 - Links to the public Figma file and its prototype in section 4.7, and three design videos recorded again with the new design: customer flow, shop flow, and light and dark mode (table 4.7).
+- Figma is now the only online link to the prototype; the web version stays in `design/prototype/`.
+- The web prototype now keeps the menu, the frame and the light or dark mode in sync when `index.html` is opened directly from the file system.

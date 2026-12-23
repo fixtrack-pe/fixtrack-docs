@@ -288,31 +288,68 @@
     .phone-shot img { width: 100%; display: block; }
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}</style>
+<style>
+    /* Panel de marca: vidrio acanalado claro (imagen) + logo y frase como texto real */
+    .brand-panel { position: relative; overflow: hidden; background-color: var(--fx-surface-lowest,#FFFFFF); justify-content: flex-start; padding: 72px; gap: 28px; }
+    .panel-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+    .brand-wordmark, .brand-tagline { position: relative; }
+    .brand-tagline { font-size: 40px; line-height: 48px; letter-spacing: -.8px; max-width: 540px; color: var(--fx-on-surface); }
+
+    .auth-card { max-width: 480px; padding: 40px; gap: 22px; border-radius: 28px; }
+    .card-title { font-size: 32px; line-height: 40px; letter-spacing: -.6px; }
+    .card-desc { font-size: 16px; line-height: 24px; margin-top: -14px; }
+    .field { gap: 8px; }
+    .field-label { font-size: 14px; line-height: 20px; }
+    .input-wrap { min-height: 52px; border-radius: 12px; }
+    .input-wrap input { font-size: 16px; }
+    .btn-filled, .btn-outlined { min-height: 52px; border-radius: 26px; font-size: 16px; }
+    .text-link { font-size: 14px; }
+    .client-box { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; }
+    .client-box svg { flex: none; }
+    .client-box .bottom-prompt { text-align: left; line-height: 20px; }
+    .stack-col { max-width: 480px; }
+    .card-desc { color: var(--fx-on-surface-variant); }
+    .form-panel { background-color: var(--fx-page, #FFFFFF); }
+    .auth-card { background-color: var(--fx-card, #FFFFFF); border: 1px solid var(--fx-card-line, #DCE6E2); box-shadow: 0 44px 80px -34px rgba(0,60,52,.38), 0 12px 30px -12px rgba(0,40,34,.16); }
+    .input-wrap { padding-left: 16px; }
+    .btn-filled { box-shadow: 0 8px 20px -8px rgba(0,107,95,.55); }
+    .error-msg { background: none; padding: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--fx-error); }
+    .client-box { background-color: var(--fx-tint, #E6F4F0); }
+    .client-box svg { color: var(--fx-primary); }
+  </style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="split-shell">
     <!-- Left 50% Brand Panel -->
     <section class="brand-panel" aria-label="Marca FixTrack">
+      <img class="panel-art" src="../assets/auth-panel.webp" alt="">
       <div class="brand-wordmark" aria-label="FixTrack">
-        <img src="../assets/fixtrack-logo-horizontal-dark.svg" alt="FixTrack" style="height:40px;width:auto;display:block">
+        <img src="../assets/fixtrack-logo-horizontal-light.svg" alt="FixTrack" style="height:40px;width:auto;display:block">
       </div>
 
       <p class="brand-tagline">
         Tus clientes siempre saben cómo va su reparación.
       </p>
-
-      <div class="phone-shot" aria-hidden="true"><img src="../assets/preview-seguimiento.png" alt=""></div>
     </section>
 
     <!-- Right 50% Sign In Card -->
     <main class="form-panel">
-      <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+      <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
         <span class="is-active">ES</span>
         <span class="sep">|</span>
         <span>EN</span>
-      </button>
+      </button></div>
       <form class="auth-card" aria-label="Formulario de inicio de sesión">
         <h1 class="card-title">Inicia sesión en tu taller</h1>
+        <p class="card-desc">Entra para ver y actualizar las órdenes de tu taller.</p>
 
         <div class="field">
           <label class="field-label" for="correo">Correo</label>
@@ -341,11 +378,11 @@
 
         <button type="submit" class="btn-filled">Iniciar sesión</button>
 
-        <div class="divider"></div>
+        <div class="client-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><p class="bottom-prompt">¿Eres cliente de un taller?<br><a href="#">Entra a Mis reparaciones</a></p></div>
 
         <p class="bottom-prompt">
           ¿Tienes un taller? <a href="#">Regístralo gratis</a>
-        </p><p class="bottom-prompt" style="margin-top:8px">¿Eres cliente? <a href="#">Entra a Mis reparaciones</a></p>
+        </p>
       </form>
     </main>
   </div>

@@ -178,7 +178,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
 | 1 | el cliente no está registrado en el taller | el recepcionista ingresa nombre, teléfono, correo opcional y el tipo, marca, modelo y número de serie o IMEI del equipo | el sistema guarda al cliente y su equipo dentro del taller del recepcionista |
-| 2 | se registran datos de contacto | se guarda el registro | el sistema muestra el aviso de tratamiento de datos (finalidad, responsable, plazo y derechos) y registra la fecha en que fue informado; el consentimiento promocional se guarda por separado y es opcional |
+| 2 | se registran datos de contacto | se guarda el registro | el sistema muestra el aviso de tratamiento de datos (finalidad, responsable, plazo y derechos) y registra la fecha en que fue informado; la aceptación de avisos por WhatsApp y el consentimiento promocional se guardan por separado y son opcionales |
 | 3 | ya existe un cliente del taller con el mismo correo o, si no tiene correo, con el mismo teléfono | el recepcionista registra un nuevo equipo | el sistema asocia el equipo al cliente existente sin duplicarlo |
 
 #### US06 · Crear orden de reparación
@@ -189,7 +189,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | el cliente y el equipo están registrados | el recepcionista crea la orden con la falla reportada, los accesorios y el costo de diagnóstico (que puede ser cero) | el sistema registra la orden en «Recibido», genera un código de seguimiento único y su QR |
+| 1 | el cliente y el equipo están registrados | el recepcionista crea la orden con la falla reportada, los accesorios, el costo de diagnóstico (que puede ser cero) y si deja de cobrarse aparte cuando el cliente aprueba el presupuesto | el sistema registra la orden en «Recibido», genera un código de seguimiento único y su QR |
 | 2 | el equipo ya tiene una orden activa | el recepcionista intenta crear otra orden para ese equipo | el sistema rechaza la operación e informa que ya existe una orden en curso |
 | 3 | la orden fue creada | el cliente tiene correo o WhatsApp registrado | el sistema le envía el código y el enlace de seguimiento por esos canales |
 

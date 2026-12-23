@@ -63,7 +63,7 @@ Cinco de las ocho reglas de Shneiderman (S58) coinciden con heurísticas de Niel
 FixTrack cumple las pautas WCAG 2.2 del W3C en el nivel AA, como exige el requisito NF01 (S60). En el diseño esto se traduce en:
 
 - **Contraste.** Al menos 4.5:1 en texto normal y 3:1 en texto grande, íconos y bordes de campos. Cada par de colores de la paleta se verifica en la sección 4.2.
-- **Tamaño de objetivo (criterio 2.5.8).** Todo elemento que se toca o se hace clic mide al menos 24 × 24 píxeles. FixTrack usa 48 × 48, el tamaño de Material Design (sección 4.1.5).
+- **Tamaño de objetivo (criterio 2.5.8).** Todo elemento que se toca o se hace clic mide al menos 24 × 24 píxeles. FixTrack usa 48 × 48, el tamaño de Material Design (sección 4.1.5), en los botones principales, y al menos 44 × 44 en filtros, enlaces del pie y botones de ícono.
 - **Foco no tapado (criterio 2.4.11).** El elemento que recibe el foco del teclado nunca queda oculto detrás de barras fijas, como el encabezado o una barra inferior.
 - **Movimientos de arrastre (criterio 2.5.7).** Lo que se hace arrastrando también se puede hacer con un clic. Si el tablero de órdenes permite arrastrar tarjetas entre estados, cada tarjeta tiene también la opción «Mover a…».
 - **El color no es el único indicador.** Cada estado de la orden y del presupuesto lleva ícono y texto, además de color.
@@ -75,7 +75,7 @@ FixTrack usa Material Design 3 (S61) con la paleta del proyecto (sección 4.2):
 
 - **Roles de color.** Los colores se asignan por función (*primary*, *secondary*, *surface*, *error*, etc.) y no por pantalla, para mantener la consistencia (H4).
 - **Grilla de 8 dp.** Los márgenes, espaciados y tamaños son múltiplos de 8 dp; los ajustes finos, de 4 dp. Un dp (*density-independent pixel*) es una unidad que mide lo mismo físicamente en cualquier pantalla.
-- **Objetivos táctiles de 48 × 48 dp,** con al menos 8 dp de separación entre ellos.
+- **Objetivos táctiles de 48 × 48 dp** en las acciones principales, con al menos 8 dp de separación entre ellos.
 - **Clases de tamaño de ventana.** Material 3 agrupa las pantallas en tres clases: compacta (celular), mediana (tablet) y expandida (escritorio). La vista del cliente se diseña primero para la compacta y la del taller para la expandida, con su versión para celular.
 - **Componentes estándar:** botones *filled*, *outlined* y *text* según su jerarquía, tarjetas, *chips* para los estados, *snackbars* para las confirmaciones y diálogos para las acciones que piden confirmación.
 
@@ -93,7 +93,7 @@ Los formularios siguen estas prácticas (S62):
 
 Además de los estándares externos, el diseño cumple siete reglas que salen de los capítulos 2 y 3:
 
-1. **Trazabilidad.** Cada pantalla indica qué user stories cubre, y ninguna story funcional queda sin pantalla. Falta una: US39 (reingreso por garantía, Sprint 8) se agregó al backlog durante la revisión del diseño y su pantalla está pendiente.
+1. **Trazabilidad.** Cada pantalla indica qué user stories cubre, y ninguna story funcional queda sin pantalla. La Tabla 4.7 muestra en qué secciones se cubre cada una.
 2. **Lenguaje ubicuo.** Los textos de la interfaz usan los términos de la sección 3.2.
 3. **El cliente primero en celular.** El cliente llega desde un WhatsApp o un QR (Figuras 3 y 5), así que su vista se diseña primero para celular.
 4. **Cinco estados por pantalla.** Cada pantalla se diseña en su estado normal, vacío, de carga, de error y de éxito, no solo en el ideal.
@@ -138,7 +138,7 @@ La paleta «Taller confiable» se generó con la herramienta de color de Materia
 
 *Tabla 4.5. Escala tipográfica.*
 
-Toda la interfaz usa **Inter**, una fuente libre de Google Fonts pensada para pantallas, con números tabulares para alinear precios y fechas. Los códigos de seguimiento (por ejemplo `7K2M-9QXA-C4RB1`) usan **JetBrains Mono**, una fuente monoespaciada que evita confundir caracteres parecidos.
+Toda la interfaz usa **Inter**, una fuente libre de Google Fonts pensada para pantallas, con números tabulares para alinear precios y fechas. Los códigos de seguimiento (por ejemplo `7K2M-9QXA-C4RB1`) usan **JetBrains Mono**, una fuente monoespaciada que evita confundir caracteres parecidos. Además, los códigos no usan las letras I, L, O ni U.
 
 ### 4.2.3 Espaciado, forma y componentes
 
@@ -219,13 +219,13 @@ flowchart TB
 
 Cada pantalla se diseñó primero como *wireframe* (boceto en escala de grises que solo define la estructura) y después como *mockup* (versión final con la paleta, la tipografía y los componentes de la sección 4.2). El archivo de Figma enlazado en la sección 4.7 es la versión de referencia del diseño. Las primeras pantallas se generaron en Stitch, la herramienta de diseño con IA de Google, a partir del archivo `design/DESIGN.md`; se corrigieron en HTML (logo real, capturas del producto y los hallazgos de la sección 4.8) y se pasaron a Figma. Ese HTML está en `design/screens/` del repositorio, junto a la exportación original (`design/stitch-export.zip`).
 
-La regla de los cinco estados (sección 4.1.7) se aplicó a las pantallas principales: carga (A3 y C2), vacío (A3), error (A2 y C1) y éxito (A4 paso 3 y C3 aprobado). Las demás pantallas reutilizan los mismos patrones (filas de esqueleto, mensaje vacío con una acción, error junto al campo y confirmación con el siguiente paso), así que no se dibujaron una por una. También se diseñaron los diálogos y el menú de A5 y una vista del seguimiento para cada estado de la orden, de modo que el ciclo de vida de la Figura 9 se puede recorrer completo en el prototipo. Las pantallas que más se usan en celular (la landing, la lista y el detalle de órdenes) tienen además su versión para la clase de ventana compacta. En total son 44 pantallas.
+La regla de los cinco estados (sección 4.1.7) se aplicó a las pantallas principales: carga (A3 y C2), vacío (A3), error (A2 y C1) y éxito (A4 paso 3 y C3 aprobado). Las demás pantallas reutilizan los mismos patrones (filas de esqueleto, mensaje vacío con una acción, error junto al campo y confirmación con el siguiente paso), así que no se dibujaron una por una. También se diseñaron los diálogos y el menú de A5, el detalle de la orden y el seguimiento del cliente en sus distintos estados, de modo que el ciclo de vida de la Figura 9 se puede recorrer completo en el prototipo. Las pantallas que más se usan en celular (la landing, la lista de órdenes, el registro de una orden y su detalle) tienen además su versión para la clase de ventana compacta. En total son 68 pantallas.
 
 ### 4.4.1 L1 Landing page
 
 **User stories:** US01, US02, US03, US04.
 
-La landing usa el modo oscuro de la paleta. El *hero* (la primera sección visible) presenta la propuesta de valor con el video en bucle y una sola acción principal, «Registrar mi taller gratis» (H8). Las pestañas «Para talleres» y «Para clientes» muestran los beneficios de cada segmento sin mezclarlos (US02, ley de Hick). La sección «Cómo funciona» resume el proceso en tres pasos, y el selector ES | EN está siempre en el encabezado (US04). Para mostrar «un panel claro para tu equipo y una vista simple para tu cliente», la laptop y el celular contienen capturas reales de los mockups A3 y C2 en lugar de rectángulos de relleno (H2).
+La landing usa el modo oscuro de la paleta. El *hero* (la primera sección visible) presenta la propuesta de valor con el video en bucle y una sola acción principal, «Registrar mi taller gratis» (H8). Las pestañas «Para talleres» y «Para clientes» muestran los beneficios de cada segmento sin mezclarlos (US02, ley de Hick). La sección «Cómo funciona» resume el proceso en tres pasos, y el selector ES | EN está siempre en el encabezado (US04). Para mostrar «un panel claro para tu equipo y una vista simple para tu cliente», la laptop y el celular contienen capturas reales de los mockups A3 y C2 en lugar de rectángulos de relleno (H2). El recuadro «Sigue tu reparación» está en el *hero* y en el menú: quien ya tiene un código lo escribe ahí y llega a su seguimiento (escenario 2 de US03).
 
 ![L1 Landing page: wireframe](../assets/images/fig-17-l1-landing-wireframe.png)
 
@@ -240,7 +240,7 @@ La landing usa el modo oscuro de la paleta. El *hero* (la primera sección visib
 
 **User stories:** US01, US02, US03, US04.
 
-En celular la landing apila las secciones en una sola columna, el menú pasa a un botón de hamburguesa y la acción principal «Registrar mi taller gratis» queda arriba, al alcance del pulgar (ley de Fitts). Muchos visitantes llegan desde el teléfono, así que esta versión pesa tanto como la de escritorio.
+En celular la landing apila las secciones en una sola columna, el menú pasa a un botón de hamburguesa y la acción principal «Registrar mi taller gratis» queda arriba, al alcance del pulgar (ley de Fitts). Muchos visitantes llegan desde el teléfono, así que esta versión pesa tanto como la de escritorio. El recuadro «Sigue tu reparación» va justo debajo de la acción principal.
 
 ![L1 Landing page en celular: wireframe y mockup](../assets/images/fig-19-l1-landing-movil.png)
 
@@ -282,9 +282,9 @@ El segundo paso crea la cuenta del dueño. La contraseña muestra su requisito a
 
 ### 4.5.3 A2 Inicio de sesión
 
-**User stories:** US21.
+**User stories:** US03, US21.
 
-El error de inicio de sesión aparece junto al campo, en lenguaje simple y con la forma de corregirlo (H9). No dice cuál de los dos datos falló, para no revelar qué correos están registrados, como pide el escenario 2 de US21.
+El error de inicio de sesión aparece junto al campo, en lenguaje simple y con la forma de corregirlo (H9). No dice cuál de los dos datos falló, para no revelar qué correos están registrados, como pide el escenario 2 de US21. Debajo del formulario, un enlace lleva a los clientes a «Mis reparaciones», porque esta pantalla es solo para el personal del taller (escenario 3 de US03).
 
 ![A2 Inicio de sesión: wireframe](../assets/images/fig-24-a2-inicio-sesion-wireframe.png)
 
@@ -329,7 +329,7 @@ Al abrir el enlace, el usuario crea la contraseña nueva con el mismo requisito 
 
 **User stories:** US07, US10.
 
-La lista de órdenes es la pantalla de inicio del taller. Los chips de filtro muestran cuántas órdenes hay en cada estado, por ejemplo «Esperando aprobación (3)» (H1), y las órdenes sin técnico ofrecen «Asignar» en la misma fila (H7).
+La lista de órdenes es la pantalla de inicio del taller. Los chips de filtro muestran cuántas órdenes hay en cada estado, por ejemplo «Esperando aprobación (2)» (H1), y las órdenes sin técnico ofrecen «Asignar» en la misma fila (H7).
 
 ![A3 Lista de órdenes: wireframe](../assets/images/fig-30-a3-ordenes-wireframe.png)
 
@@ -374,7 +374,7 @@ El estado vacío explica qué hacer y ofrece la acción para hacerlo, «Nueva or
 
 **User stories:** US07, US10.
 
-En celular la tabla se convierte en una lista de tarjetas con el código, el equipo, el cliente y el estado; los filtros pasan a chips que se desplazan de lado y la navegación lateral pasa a una barra inferior con los mismos cuatro destinos (sección 4.2.3).
+En celular la tabla se convierte en una lista de tarjetas con el código, el equipo, el cliente y el estado; los filtros pasan a chips que se desplazan de lado y la navegación lateral pasa a una barra inferior con los mismos cuatro destinos (sección 4.2.3). «Nueva orden» abre el asistente en su versión para celular.
 
 ![A3 Lista de órdenes en celular: wireframe y mockup](../assets/images/fig-36-a3-ordenes-movil.png)
 
@@ -383,9 +383,9 @@ En celular la tabla se convierte en una lista de tarjetas con el código, el equ
 
 ### 4.5.10 A4 Nueva orden, paso 1: cliente y equipo
 
-**User stories:** US05, US06.
+**User stories:** US05, US06, NF04.
 
-El asistente de nueva orden tiene tres pasos con indicador de progreso (sección 4.1.6). Al escribir el teléfono, el sistema busca si el cliente ya existe y completa sus datos (H6). El formulario no tiene ningún campo para la clave o el patrón de desbloqueo del equipo, como exige NF04, y termina con un aviso de privacidad según la Ley 29733.
+El asistente de nueva orden tiene tres pasos con indicador de progreso (sección 4.1.6). Al escribir el teléfono, el sistema busca si el cliente ya existe y completa sus datos (H6). El costo de diagnóstico se registra desde el inicio, con la opción de no cobrarlo aparte si el cliente aprueba la reparación, para que no haya sorpresas al final (H5). La sección «Privacidad y avisos» muestra el texto que se le lee al cliente (responsable, finalidad, plazo de conservación y derechos según la Ley 29733) y separa dos casillas: haber informado al cliente y su aceptación de recibir avisos por WhatsApp, que es opcional. El formulario no tiene ningún campo para la clave o el patrón de desbloqueo del equipo, como exige NF04.
 
 ![A4 Nueva orden, paso 1: cliente y equipo: wireframe](../assets/images/fig-37-a4-1-nueva-orden-1-wireframe.png)
 
@@ -400,7 +400,7 @@ El asistente de nueva orden tiene tres pasos con indicador de progreso (sección
 
 **User stories:** US24.
 
-El estado de ingreso se registra con botones «OK / Con daño» por cada parte del equipo, casillas de accesorios y fotos, para que el taller tenga prueba del estado en que recibió el equipo (H5).
+El estado de ingreso se registra con botones «OK / Con daño» por cada parte del equipo, casillas de accesorios y hasta seis fotos, para que el taller tenga prueba del estado en que recibió el equipo (H5).
 
 ![A4 Nueva orden, paso 2: estado de ingreso: wireframe](../assets/images/fig-39-a4-2-nueva-orden-2-wireframe.png)
 
@@ -415,7 +415,7 @@ El estado de ingreso se registra con botones «OK / Con daño» por cada parte d
 
 **User stories:** US06.
 
-La confirmación muestra el código de seguimiento, el QR y la confirmación de que el enlace se envió por WhatsApp. Cierra el flujo con tres salidas claras: imprimir, ver la orden o crear otra (regla de cierre de Shneiderman).
+La confirmación muestra el código de seguimiento, el QR y la confirmación de que el enlace se envió por WhatsApp. Cierra el flujo con tres salidas claras: imprimir, ver la orden o crear otra (regla de cierre de Shneiderman). «Ver orden» abre la orden recién creada, en «Recibido».
 
 ![A4 Nueva orden, paso 3: confirmación: wireframe](../assets/images/fig-41-a4-3-nueva-orden-3-wireframe.png)
 
@@ -426,105 +426,97 @@ La confirmación muestra el código de seguimiento, el QR y la confirmación de 
 *Figura 42. A4 Nueva orden, paso 3: confirmación: mockup.*
 
 
-### 4.5.13 A5 Detalle de la orden
+### 4.5.13 A4 Nueva orden en celular, paso 1: cliente y equipo
 
-**User stories:** US08, US09, US10, US11, US27, US28, US33, US37.
+**User stories:** US05, US06, NF04.
 
-El detalle de la orden reúne en tarjetas separadas el estado de ingreso, el diagnóstico, el presupuesto, el cliente, el técnico, el historial y el QR (proximidad y región común). «Registrar entrega» aparece deshabilitado con una explicación de cuándo se habilita, en vez de ocultarse (H1, H5). Regenerar el código y ver la auditoría quedan en el menú de más opciones porque se usan poco (H8).
+El recepcionista puede registrar el equipo desde el celular, de pie en el mostrador. Los campos van en una sola columna, el progreso se muestra como «Paso 1 de 3» con una barra (H1) y la flecha de arriba vuelve a la lista (H3). Tiene los mismos campos que la versión de escritorio, incluidos el costo de diagnóstico y las dos casillas de privacidad (H4).
 
-![A5 Detalle de la orden: wireframe](../assets/images/fig-43-a5-detalle-orden-wireframe.png)
+![A4 Nueva orden en celular, paso 1: cliente y equipo: wireframe y mockup](../assets/images/fig-43-a4-1-nueva-orden-movil.png)
 
-*Figura 43. A5 Detalle de la orden: wireframe.*
-
-![A5 Detalle de la orden: mockup](../assets/images/fig-44-a5-detalle-orden-mockup.png)
-
-*Figura 44. A5 Detalle de la orden: mockup.*
+*Figura 43. A4 Nueva orden en celular, paso 1: cliente y equipo: wireframe y mockup.*
 
 
-### 4.5.14 A5 Diálogo: cambiar estado
+### 4.5.14 A4 Nueva orden en celular, paso 2: estado de ingreso
+
+**User stories:** US24.
+
+Es el paso donde el celular aporta más: las fotos se toman con su cámara en el momento. Los botones «OK / Con daño» quedan a la derecha, al alcance del pulgar (ley de Fitts).
+
+![A4 Nueva orden en celular, paso 2: estado de ingreso: wireframe y mockup](../assets/images/fig-44-a4-2-nueva-orden-movil.png)
+
+*Figura 44. A4 Nueva orden en celular, paso 2: estado de ingreso: wireframe y mockup.*
+
+
+### 4.5.15 A4 Nueva orden en celular, paso 3: confirmación
+
+**User stories:** US06.
+
+Muestra el código en grande y el QR, que el cliente puede escanear directamente de la pantalla, y ofrece las mismas tres salidas que en escritorio (regla de cierre de Shneiderman).
+
+![A4 Nueva orden en celular, paso 3: confirmación: wireframe y mockup](../assets/images/fig-45-a4-3-nueva-orden-movil.png)
+
+*Figura 45. A4 Nueva orden en celular, paso 3: confirmación: wireframe y mockup.*
+
+
+### 4.5.16 A5 Orden recibida
+
+**User stories:** US08, US09, US10.
+
+Es el detalle que se abre al terminar el registro. La acción principal es «Iniciar diagnóstico» (escenario 1 de US09) y todavía no hay técnico, así que la tarjeta ofrece «Asignar». Las tarjetas de diagnóstico y presupuesto explican qué falta para completarlas en vez de quedar vacías (H1, H10).
+
+![A5 Orden recibida: wireframe](../assets/images/fig-46-a5-recibido-wireframe.png)
+
+*Figura 46. A5 Orden recibida: wireframe.*
+
+![A5 Orden recibida: mockup](../assets/images/fig-47-a5-recibido-mockup.png)
+
+*Figura 47. A5 Orden recibida: mockup.*
+
+
+### 4.5.17 A5 Orden en diagnóstico
+
+**User stories:** US08, US09, US12, US13.
+
+«Crear presupuesto» abre A6, donde el técnico escribe el diagnóstico y los ítems en un solo paso. Si el equipo no tiene reparación, se marca en esa misma pantalla y la orden pasa a «Por devolver» (escenario 3 de US09). Así el primer presupuesto se crea desde el estado que corresponde (H5, Figura 9).
+
+![A5 Orden en diagnóstico: wireframe](../assets/images/fig-48-a5-en-diagnostico-wireframe.png)
+
+*Figura 48. A5 Orden en diagnóstico: wireframe.*
+
+![A5 Orden en diagnóstico: mockup](../assets/images/fig-49-a5-en-diagnostico-mockup.png)
+
+*Figura 49. A5 Orden en diagnóstico: mockup.*
+
+
+### 4.5.18 A5 Diálogo: el cliente desiste
 
 **User stories:** US09.
 
-El diálogo muestra solo los estados a los que se puede pasar desde el actual, según el ciclo de vida de la Figura 9, así que no se puede elegir una transición no permitida (H5). Avisa que el cliente recibirá un mensaje por WhatsApp (H1).
+El cliente puede arrepentirse antes de recibir el presupuesto (escenario 5 de US09). El diálogo pide el motivo y dice qué se cobra: el diagnóstico, solo si ya empezó. También avisa a qué estado pasa la orden (H1, H5).
 
-![A5 Diálogo: cambiar estado: wireframe](../assets/images/fig-45-a5-cambiar-estado-wireframe.png)
+![A5 Diálogo: el cliente desiste: wireframe](../assets/images/fig-50-a5-cliente-desiste-wireframe.png)
 
-*Figura 45. A5 Diálogo: cambiar estado: wireframe.*
+*Figura 50. A5 Diálogo: el cliente desiste: wireframe.*
 
-![A5 Diálogo: cambiar estado: mockup](../assets/images/fig-46-a5-cambiar-estado-mockup.png)
+![A5 Diálogo: el cliente desiste: mockup](../assets/images/fig-51-a5-cliente-desiste-mockup.png)
 
-*Figura 46. A5 Diálogo: cambiar estado: mockup.*
-
-
-### 4.5.15 A5 Diálogo: registrar entrega
-
-**User stories:** US11.
-
-La entrega resume el equipo, el cliente y el total, propone los días de garantía del taller y calcula en el momento la fecha en que vence (H1). La casilla «El cliente revisó el equipo» deja constancia antes de cerrar la orden (H5).
-
-![A5 Diálogo: registrar entrega: wireframe](../assets/images/fig-47-a5-registrar-entrega-wireframe.png)
-
-*Figura 47. A5 Diálogo: registrar entrega: wireframe.*
-
-![A5 Diálogo: registrar entrega: mockup](../assets/images/fig-48-a5-registrar-entrega-mockup.png)
-
-*Figura 48. A5 Diálogo: registrar entrega: mockup.*
+*Figura 51. A5 Diálogo: el cliente desiste: mockup.*
 
 
-### 4.5.16 A5 Diálogo: aprobación presencial
+### 4.5.19 A5 Detalle de la orden, esperando aprobación
 
-**User stories:** US28.
+**User stories:** US08, US10, US27, US28.
 
-Para el cliente que responde en el mostrador, el diálogo registra si aprueba o rechaza con su firma en pantalla o con la foto del documento firmado. La nota recuerda que la firma cubre los repuestos alternativos, como exige el art. 23.1 del Código del Consumidor.
+El detalle de la orden reúne en tarjetas separadas el estado de ingreso con la falla que reportó el cliente, el diagnóstico y su costo, el presupuesto, el cliente, el técnico, el historial y el QR (proximidad y región común). El encabezado muestra solo las acciones que el estado permite (H5, Figura 9): mientras la orden espera la respuesta del cliente, se puede registrar una aprobación presencial o reenviar el enlace, pero no cambiar el estado a mano ni registrar la entrega.
 
-![A5 Diálogo: aprobación presencial: wireframe](../assets/images/fig-49-a5-aprobacion-presencial-wireframe.png)
+![A5 Detalle de la orden, esperando aprobación: wireframe](../assets/images/fig-52-a5-detalle-orden-wireframe.png)
 
-*Figura 49. A5 Diálogo: aprobación presencial: wireframe.*
+*Figura 52. A5 Detalle de la orden, esperando aprobación: wireframe.*
 
-![A5 Diálogo: aprobación presencial: mockup](../assets/images/fig-50-a5-aprobacion-presencial-mockup.png)
+![A5 Detalle de la orden, esperando aprobación: mockup](../assets/images/fig-53-a5-detalle-orden-mockup.png)
 
-*Figura 50. A5 Diálogo: aprobación presencial: mockup.*
-
-
-### 4.5.17 A5 Diálogo: regenerar el código
-
-**User stories:** US33.
-
-Regenerar el código es una acción que no se puede deshacer: el código anterior y su QR dejan de funcionar. Por eso pide confirmación, explica la consecuencia y usa el color de error en el botón (H5).
-
-![A5 Diálogo: regenerar el código: wireframe](../assets/images/fig-51-a5-regenerar-codigo-wireframe.png)
-
-*Figura 51. A5 Diálogo: regenerar el código: wireframe.*
-
-![A5 Diálogo: regenerar el código: mockup](../assets/images/fig-52-a5-regenerar-codigo-mockup.png)
-
-*Figura 52. A5 Diálogo: regenerar el código: mockup.*
-
-
-### 4.5.18 A5 Auditoría de la orden
-
-**User stories:** US37.
-
-La auditoría se abre en un panel lateral sin salir del detalle (H3) y muestra cada acción con fecha, autor, canal e IP, en orden cronológico. Solo la ve el dueño del taller (escenario 2 de US37).
-
-![A5 Auditoría de la orden: wireframe](../assets/images/fig-53-a5-auditoria-wireframe.png)
-
-*Figura 53. A5 Auditoría de la orden: wireframe.*
-
-![A5 Auditoría de la orden: mockup](../assets/images/fig-54-a5-auditoria-mockup.png)
-
-*Figura 54. A5 Auditoría de la orden: mockup.*
-
-
-### 4.5.19 A5 Orden lista para recoger
-
-**User stories:** US09, US11, US19.
-
-Es el mismo detalle de A5 cuando la reparación terminó. La etiqueta de estado y el historial dicen «Listo para recoger», el presupuesto muestra quién lo aprobó y cuándo, y el botón «Registrar entrega» deja de estar deshabilitado: abre el diálogo de la entrega con los días de garantía (H1, H5). Las acciones de presupuesto se ocultan porque ya no aplican (H8). Esta vista y las tres siguientes se diseñaron directamente en Figma, a partir de los componentes de las pantallas exportadas de Stitch; por eso tienen solo mockup.
-
-![A5 Orden lista para recoger: mockup](../assets/images/fig-55-a5-lista-para-recoger-mockup.png)
-
-*Figura 55. A5 Orden lista para recoger: mockup.*
+*Figura 53. A5 Detalle de la orden, esperando aprobación: mockup.*
 
 
 ### 4.5.20 A5 Menú de acciones
@@ -533,106 +525,365 @@ Es el mismo detalle de A5 cuando la reparación terminó. La etiqueta de estado 
 
 El botón ⋮ del encabezado agrupa las acciones que se usan poco: regenerar el código, ver la auditoría y copiar el enlace de seguimiento. Cada opción explica en una línea qué hace (H6, H10), y las dos primeras abren sus diálogos de confirmación y de auditoría.
 
-![A5 Menú de acciones: mockup](../assets/images/fig-56-a5-menu-acciones-mockup.png)
+![A5 Menú de acciones: wireframe](../assets/images/fig-54-a5-menu-acciones-wireframe.png)
 
-*Figura 56. A5 Menú de acciones: mockup.*
+*Figura 54. A5 Menú de acciones: wireframe.*
+
+![A5 Menú de acciones: mockup](../assets/images/fig-55-a5-menu-acciones-mockup.png)
+
+*Figura 55. A5 Menú de acciones: mockup.*
 
 
-### 4.5.21 A5 Detalle de la orden en celular
+### 4.5.21 A5 Orden en reparación
+
+**User stories:** US08, US09, US26.
+
+Cuando el cliente aprueba, la acción principal pasa a ser «Cambiar estado» y el presupuesto muestra quién lo aprobó, cuándo y por qué medio (H1). «Crear presupuesto adicional» aparece solo en este estado, porque es el único en el que US26 lo permite (H5).
+
+![A5 Orden en reparación: wireframe](../assets/images/fig-56-a5-en-reparacion-wireframe.png)
+
+*Figura 56. A5 Orden en reparación: wireframe.*
+
+![A5 Orden en reparación: mockup](../assets/images/fig-57-a5-en-reparacion-mockup.png)
+
+*Figura 57. A5 Orden en reparación: mockup.*
+
+
+### 4.5.22 A5 Orden lista para recoger
+
+**User stories:** US09, US11, US19.
+
+Es el mismo detalle cuando la reparación terminó. La acción principal del encabezado es «Registrar entrega», en el mismo lugar que las acciones de los otros estados (H4), y abre el diálogo de la entrega con los días de garantía. Las acciones de presupuesto se ocultan porque ya no aplican (H8).
+
+![A5 Orden lista para recoger: wireframe](../assets/images/fig-58-a5-lista-para-recoger-wireframe.png)
+
+*Figura 58. A5 Orden lista para recoger: wireframe.*
+
+![A5 Orden lista para recoger: mockup](../assets/images/fig-59-a5-lista-para-recoger-mockup.png)
+
+*Figura 59. A5 Orden lista para recoger: mockup.*
+
+
+### 4.5.23 A5 Diálogo: cambiar estado
+
+**User stories:** US09.
+
+El diálogo muestra solo los estados a los que se puede pasar desde «En reparación», según el ciclo de vida de la Figura 9: «Listo para recoger» o, si la reparación no se pudo completar, «Por devolver», que exige una nota con el motivo (H5, escenario 4 de US09). «Esperando aprobación» no se elige a mano: la orden pasa a ese estado al enviar un presupuesto. El diálogo avisa que el cliente recibirá un mensaje por WhatsApp (H1).
+
+![A5 Diálogo: cambiar estado: wireframe](../assets/images/fig-60-a5-cambiar-estado-wireframe.png)
+
+*Figura 60. A5 Diálogo: cambiar estado: wireframe.*
+
+![A5 Diálogo: cambiar estado: mockup](../assets/images/fig-61-a5-cambiar-estado-mockup.png)
+
+*Figura 61. A5 Diálogo: cambiar estado: mockup.*
+
+
+### 4.5.24 A5 Diálogo: registrar entrega
+
+**User stories:** US11.
+
+La entrega resume el equipo, el cliente y el total, propone los días de garantía del taller y calcula en el momento la fecha en que vence (H1). La casilla «El cliente revisó el equipo» deja constancia antes de cerrar la orden (H5). Al confirmar, la orden pasa a «Entregado».
+
+![A5 Diálogo: registrar entrega: wireframe](../assets/images/fig-62-a5-registrar-entrega-wireframe.png)
+
+*Figura 62. A5 Diálogo: registrar entrega: wireframe.*
+
+![A5 Diálogo: registrar entrega: mockup](../assets/images/fig-63-a5-registrar-entrega-mockup.png)
+
+*Figura 63. A5 Diálogo: registrar entrega: mockup.*
+
+
+### 4.5.25 A5 Orden entregada
+
+**User stories:** US08, US11, US39.
+
+La orden entregada muestra hasta cuándo dura la garantía y su acción principal es «Registrar reingreso», por si el equipo vuelve con la misma falla. La acción aparece solo mientras la garantía está vigente (H5, escenario 4 de US39).
+
+![A5 Orden entregada: wireframe](../assets/images/fig-64-a5-entregado-wireframe.png)
+
+*Figura 64. A5 Orden entregada: wireframe.*
+
+![A5 Orden entregada: mockup](../assets/images/fig-65-a5-entregado-mockup.png)
+
+*Figura 65. A5 Orden entregada: mockup.*
+
+
+### 4.5.26 A5 Diálogo: registrar reingreso por garantía
+
+**User stories:** US39.
+
+Muestra la orden original, la vigencia de la garantía y el costo de diagnóstico en cero, para que quede claro antes de confirmar. Se crea una orden nueva, con su propio código y vinculada a la original (escenario 1 de US39).
+
+![A5 Diálogo: registrar reingreso por garantía: wireframe](../assets/images/fig-66-a5-registrar-reingreso-wireframe.png)
+
+*Figura 66. A5 Diálogo: registrar reingreso por garantía: wireframe.*
+
+![A5 Diálogo: registrar reingreso por garantía: mockup](../assets/images/fig-67-a5-registrar-reingreso-mockup.png)
+
+*Figura 67. A5 Diálogo: registrar reingreso por garantía: mockup.*
+
+
+### 4.5.27 A5 Reingreso en diagnóstico
+
+**User stories:** US39.
+
+El aviso superior enlaza con la orden original (H6). El técnico decide si la garantía cubre la falla: si la cubre, la orden pasa a reparación sin presupuesto; si no, se necesita un presupuesto aprobado, como en cualquier orden (escenarios 2 y 3 de US39).
+
+![A5 Reingreso en diagnóstico: wireframe](../assets/images/fig-68-a5-reingreso-diagnostico-wireframe.png)
+
+*Figura 68. A5 Reingreso en diagnóstico: wireframe.*
+
+![A5 Reingreso en diagnóstico: mockup](../assets/images/fig-69-a5-reingreso-diagnostico-mockup.png)
+
+*Figura 69. A5 Reingreso en diagnóstico: mockup.*
+
+
+### 4.5.28 A5 Orden por devolver
+
+**User stories:** US08, US11, US15.
+
+El presupuesto aparece como rechazado, con quién respondió y cuándo, y la tarjeta de diagnóstico aclara que es lo único que se cobra. La acción principal es «Registrar devolución» (H1, H8).
+
+![A5 Orden por devolver: wireframe](../assets/images/fig-70-a5-por-devolver-wireframe.png)
+
+*Figura 70. A5 Orden por devolver: wireframe.*
+
+![A5 Orden por devolver: mockup](../assets/images/fig-71-a5-por-devolver-mockup.png)
+
+*Figura 71. A5 Orden por devolver: mockup.*
+
+
+### 4.5.29 A5 Diálogo: registrar devolución
+
+**User stories:** US11.
+
+Es el equivalente de la entrega cuando el equipo se devuelve sin reparar: indica el motivo y el total por cobrar, pide confirmar que el cliente recibió su equipo y sus accesorios, y aclara que no genera garantía (escenario 2 de US11).
+
+![A5 Diálogo: registrar devolución: wireframe](../assets/images/fig-72-a5-registrar-devolucion-wireframe.png)
+
+*Figura 72. A5 Diálogo: registrar devolución: wireframe.*
+
+![A5 Diálogo: registrar devolución: mockup](../assets/images/fig-73-a5-registrar-devolucion-mockup.png)
+
+*Figura 73. A5 Diálogo: registrar devolución: mockup.*
+
+
+### 4.5.30 A5 Orden que nadie recogió
+
+**User stories:** US25.
+
+Cuando pasan 30 días desde el primer aviso y ya se enviaron dos, un mensaje explica la situación y aparece «Marcar como abandonado», solo para el dueño. «Registrar entrega» sigue siendo la acción principal, porque lo mejor es que el cliente recoja su equipo (H5, H9).
+
+![A5 Orden que nadie recogió: wireframe](../assets/images/fig-74-a5-plazo-vencido-wireframe.png)
+
+*Figura 74. A5 Orden que nadie recogió: wireframe.*
+
+![A5 Orden que nadie recogió: mockup](../assets/images/fig-75-a5-plazo-vencido-mockup.png)
+
+*Figura 75. A5 Orden que nadie recogió: mockup.*
+
+
+### 4.5.31 A5 Diálogo: marcar como abandonado
+
+**User stories:** US25.
+
+El diálogo resume las fechas de los avisos y recuerda que el equipo sigue siendo del cliente: FixTrack no autoriza a venderlo ni a desecharlo (escenario 3 de US25). Por sus consecuencias, pide una confirmación expresa y usa el color de error (H5).
+
+![A5 Diálogo: marcar como abandonado: wireframe](../assets/images/fig-76-a5-abandonado-wireframe.png)
+
+*Figura 76. A5 Diálogo: marcar como abandonado: wireframe.*
+
+![A5 Diálogo: marcar como abandonado: mockup](../assets/images/fig-77-a5-abandonado-mockup.png)
+
+*Figura 77. A5 Diálogo: marcar como abandonado: mockup.*
+
+
+### 4.5.32 A5 Diálogo: aprobación presencial
+
+**User stories:** US28.
+
+Para el cliente que responde en el mostrador, el diálogo registra si aprueba o rechaza con su firma en pantalla o con la foto del documento firmado. La nota recuerda que la firma cubre los repuestos alternativos, como exige el art. 23.1 del Código del Consumidor.
+
+![A5 Diálogo: aprobación presencial: wireframe](../assets/images/fig-78-a5-aprobacion-presencial-wireframe.png)
+
+*Figura 78. A5 Diálogo: aprobación presencial: wireframe.*
+
+![A5 Diálogo: aprobación presencial: mockup](../assets/images/fig-79-a5-aprobacion-presencial-mockup.png)
+
+*Figura 79. A5 Diálogo: aprobación presencial: mockup.*
+
+
+### 4.5.33 A5 Diálogo: regenerar el código
+
+**User stories:** US33.
+
+Regenerar el código es una acción que no se puede deshacer: el código anterior y su QR dejan de funcionar. Por eso pide confirmación, explica la consecuencia y usa el color de error en el botón (H5).
+
+![A5 Diálogo: regenerar el código: wireframe](../assets/images/fig-80-a5-regenerar-codigo-wireframe.png)
+
+*Figura 80. A5 Diálogo: regenerar el código: wireframe.*
+
+![A5 Diálogo: regenerar el código: mockup](../assets/images/fig-81-a5-regenerar-codigo-mockup.png)
+
+*Figura 81. A5 Diálogo: regenerar el código: mockup.*
+
+
+### 4.5.34 A5 Auditoría de la orden
+
+**User stories:** US37.
+
+La auditoría se abre en un panel lateral sin salir del detalle (H3) y muestra cada acción con fecha, autor, canal e IP, en orden cronológico. Solo la ve el dueño del taller (escenario 2 de US37).
+
+![A5 Auditoría de la orden: wireframe](../assets/images/fig-82-a5-auditoria-wireframe.png)
+
+*Figura 82. A5 Auditoría de la orden: wireframe.*
+
+![A5 Auditoría de la orden: mockup](../assets/images/fig-83-a5-auditoria-mockup.png)
+
+*Figura 83. A5 Auditoría de la orden: mockup.*
+
+
+### 4.5.35 A5 Orden recibida en celular
+
+**User stories:** US08, US09.
+
+Es la orden que se abre al terminar el registro desde el celular, con «Iniciar diagnóstico» y «El cliente desiste» en la barra inferior. El presupuesto se escribe en escritorio, porque la tabla de ítems necesita una pantalla ancha.
+
+![A5 Orden recibida en celular: wireframe y mockup](../assets/images/fig-84-a5-recibido-movil.png)
+
+*Figura 84. A5 Orden recibida en celular: wireframe y mockup.*
+
+
+### 4.5.36 A5 Detalle de la orden en celular
 
 **User stories:** US08, US09, US11.
 
-En celular las tarjetas del detalle se apilan en una columna y las acciones principales quedan en una barra fija abajo, al alcance del pulgar (ley de Fitts), sin tapar el contenido enfocado (WCAG 2.4.11).
+En celular las tarjetas del detalle se apilan en una columna y las acciones principales quedan en una barra fija abajo, al alcance del pulgar (ley de Fitts), sin tapar el contenido enfocado (WCAG 2.4.11). Las acciones son las mismas que en escritorio para ese estado: «Registrar aprobación» y «Reenviar enlace» (H4). También muestra el costo de diagnóstico.
 
-![A5 Detalle de la orden en celular: wireframe y mockup](../assets/images/fig-57-a5-detalle-movil.png)
+![A5 Detalle de la orden en celular: wireframe y mockup](../assets/images/fig-85-a5-detalle-movil.png)
 
-*Figura 57. A5 Detalle de la orden en celular: wireframe y mockup.*
+*Figura 85. A5 Detalle de la orden en celular: wireframe y mockup.*
 
 
-### 4.5.22 A6 Diagnóstico y presupuesto
+### 4.5.37 A6 Diagnóstico y presupuesto
 
 **User stories:** US12, US13, US26.
 
-El editor de presupuesto muestra a la derecha una vista previa de lo que verá el cliente (H6). Cada repuesto se marca como original o alternativo, y la vigencia viene con 7 días por defecto y una explicación de qué pasa cuando vence (H5).
+El editor de presupuesto muestra a la derecha una vista previa de lo que verá el cliente (H6). Cada repuesto se marca como original, alternativo o usado, con la nota de que el cliente debe aceptar los dos últimos (US13). La vista previa incluye el costo de diagnóstico, y la vigencia viene con 7 días por defecto y una explicación de qué pasa cuando vence (H5).
 
-![A6 Diagnóstico y presupuesto: wireframe](../assets/images/fig-58-a6-diagnostico-presupuesto-wireframe.png)
+![A6 Diagnóstico y presupuesto: wireframe](../assets/images/fig-86-a6-diagnostico-presupuesto-wireframe.png)
 
-*Figura 58. A6 Diagnóstico y presupuesto: wireframe.*
+*Figura 86. A6 Diagnóstico y presupuesto: wireframe.*
 
-![A6 Diagnóstico y presupuesto: mockup](../assets/images/fig-59-a6-diagnostico-presupuesto-mockup.png)
+![A6 Diagnóstico y presupuesto: mockup](../assets/images/fig-87-a6-diagnostico-presupuesto-mockup.png)
 
-*Figura 59. A6 Diagnóstico y presupuesto: mockup.*
+*Figura 87. A6 Diagnóstico y presupuesto: mockup.*
 
 
-### 4.5.23 A6 Presupuesto vencido
+### 4.5.38 A6 Presupuesto vencido
 
 **User stories:** US29.
 
 Cuando el presupuesto vence, la pantalla explica por qué con un aviso y ofrece solo las dos salidas posibles: emitir una nueva versión o enviar la orden a «Por devolver» (H9, ciclo de vida de la sección 3.3).
 
-![A6 Presupuesto vencido: wireframe](../assets/images/fig-60-a6e-presupuesto-vencido-wireframe.png)
+![A6 Presupuesto vencido: wireframe](../assets/images/fig-88-a6e-presupuesto-vencido-wireframe.png)
 
-*Figura 60. A6 Presupuesto vencido: wireframe.*
+*Figura 88. A6 Presupuesto vencido: wireframe.*
 
-![A6 Presupuesto vencido: mockup](../assets/images/fig-61-a6e-presupuesto-vencido-mockup.png)
+![A6 Presupuesto vencido: mockup](../assets/images/fig-89-a6e-presupuesto-vencido-mockup.png)
 
-*Figura 61. A6 Presupuesto vencido: mockup.*
-
-
-### 4.5.24 A7 Configuración del taller
-
-**User stories:** US23, US25, US31.
-
-La configuración agrupa el perfil del taller y los plazos en pestañas. Cada plazo explica su efecto, por ejemplo que, pasados 30 días y dos avisos sin recojo, el dueño puede confirmar el abandono y la orden pasa a «Abandonado» (H10, US25).
-
-![A7 Configuración del taller: wireframe](../assets/images/fig-62-a7-configuracion-wireframe.png)
-
-*Figura 62. A7 Configuración del taller: wireframe.*
-
-![A7 Configuración del taller: mockup](../assets/images/fig-63-a7-configuracion-mockup.png)
-
-*Figura 63. A7 Configuración del taller: mockup.*
+*Figura 89. A6 Presupuesto vencido: mockup.*
 
 
-### 4.5.25 A7 Configuración: idioma
+### 4.5.39 A7 Configuración: perfil del taller
+
+**User stories:** US31.
+
+La configuración se divide en tres pestañas: perfil, plazos y avisos, e idioma (ley de Hick). La primera reúne lo que el cliente ve en la página pública del taller: nombre, logo, dirección, horario y contacto. La dirección web se puede copiar pero no editar, porque los comprobantes impresos ya la usan (H5).
+
+![A7 Configuración: perfil del taller: wireframe](../assets/images/fig-90-a7-configuracion-wireframe.png)
+
+*Figura 90. A7 Configuración: perfil del taller: wireframe.*
+
+![A7 Configuración: perfil del taller: mockup](../assets/images/fig-91-a7-configuracion-mockup.png)
+
+*Figura 91. A7 Configuración: perfil del taller: mockup.*
+
+
+### 4.5.40 A7 Configuración: idioma
 
 **User stories:** US23.
 
 La pestaña de idioma ofrece español e inglés y explica que la elección se guarda para las siguientes visitas (escenario 2 de US23).
 
-![A7 Configuración: idioma: wireframe](../assets/images/fig-64-a7-idioma-wireframe.png)
+![A7 Configuración: idioma: wireframe](../assets/images/fig-92-a7-idioma-wireframe.png)
 
-*Figura 64. A7 Configuración: idioma: wireframe.*
+*Figura 92. A7 Configuración: idioma: wireframe.*
 
-![A7 Configuración: idioma: mockup](../assets/images/fig-65-a7-idioma-mockup.png)
+![A7 Configuración: idioma: mockup](../assets/images/fig-93-a7-idioma-mockup.png)
 
-*Figura 65. A7 Configuración: idioma: mockup.*
-
-
-### 4.5.26 A7 Plazos y avisos
-
-**User stories:** US31, US25.
-
-La segunda pestaña de la configuración reúne los valores por defecto del taller: vigencia del presupuesto (7 días), plazo para recoger (15 días), recordatorio, abandono (30 días y 2 avisos) y garantía (90 días). Cada campo explica qué pasa cuando se cumple el plazo, con las mismas palabras de los estados de la orden (H2, H4).
-
-![A7 Plazos y avisos: mockup](../assets/images/fig-66-a7-plazos-avisos-mockup.png)
-
-*Figura 66. A7 Plazos y avisos: mockup.*
+*Figura 93. A7 Configuración: idioma: mockup.*
 
 
-### 4.5.27 A8 Personal
+### 4.5.41 A7 Configuración: plazos y avisos
+
+**User stories:** US25, US31.
+
+La segunda pestaña reúne los valores por defecto del taller: vigencia del presupuesto (7 días), plazo para recoger (15 días), recordatorio, abandono (30 días y 2 avisos) y garantía (90 días). Cada campo explica qué pasa cuando se cumple el plazo, por ejemplo que el dueño confirma el abandono y que FixTrack no dispone del equipo (H10), con las mismas palabras de los estados de la orden (H2, H4).
+
+![A7 Configuración: plazos y avisos: wireframe](../assets/images/fig-94-a7-plazos-avisos-wireframe.png)
+
+*Figura 94. A7 Configuración: plazos y avisos: wireframe.*
+
+![A7 Configuración: plazos y avisos: mockup](../assets/images/fig-95-a7-plazos-avisos-mockup.png)
+
+*Figura 95. A7 Configuración: plazos y avisos: mockup.*
+
+
+### 4.5.42 A8 Personal: lista y acciones
 
 **User stories:** US22.
 
-Al invitar a una persona, cada rol muestra una descripción breve de lo que puede hacer, para elegir sin tener que recordar los permisos (H6). La invitación se abre en un panel lateral sin salir de la lista (H3).
+La lista muestra el rol y el estado de cada persona, incluidas las invitaciones pendientes (H1). El menú de cada fila tiene solo dos acciones, «Cambiar rol» y «Desactivar cuenta» (ley de Hick).
 
-![A8 Personal: wireframe](../assets/images/fig-67-a8-personal-wireframe.png)
+![A8 Personal: lista y acciones: wireframe](../assets/images/fig-96-a8-lista-wireframe.png)
 
-*Figura 67. A8 Personal: wireframe.*
+*Figura 96. A8 Personal: lista y acciones: wireframe.*
 
-![A8 Personal: mockup](../assets/images/fig-68-a8-personal-mockup.png)
+![A8 Personal: lista y acciones: mockup](../assets/images/fig-97-a8-lista-mockup.png)
 
-*Figura 68. A8 Personal: mockup.*
+*Figura 97. A8 Personal: lista y acciones: mockup.*
+
+
+### 4.5.43 A8 Personal: invitar a una persona
+
+**User stories:** US22.
+
+Al invitar a una persona, cada rol muestra una descripción breve de lo que puede hacer, para elegir sin tener que recordar los permisos (H6). Se puede invitar como recepcionista o técnico; el rol «Dueño» no se ofrece, porque corresponde a quien registró el taller (H5). La invitación se abre en un panel lateral sin salir de la lista (H3).
+
+![A8 Personal: invitar a una persona: wireframe](../assets/images/fig-98-a8-personal-wireframe.png)
+
+*Figura 98. A8 Personal: invitar a una persona: wireframe.*
+
+![A8 Personal: invitar a una persona: mockup](../assets/images/fig-99-a8-personal-mockup.png)
+
+*Figura 99. A8 Personal: invitar a una persona: mockup.*
+
+
+### 4.5.44 A8 Diálogo: desactivar una cuenta
+
+**User stories:** US22.
+
+Explica las consecuencias antes de confirmar: se cierran las sesiones abiertas, las órdenes asignadas quedan sin técnico y los registros de esa persona se conservan (escenario 3 de US22). Se habla de «desactivar» y no de «eliminar» porque se puede revertir (H3, H5).
+
+![A8 Diálogo: desactivar una cuenta: wireframe](../assets/images/fig-100-a8-desactivar-wireframe.png)
+
+*Figura 100. A8 Diálogo: desactivar una cuenta: wireframe.*
+
+![A8 Diálogo: desactivar una cuenta: mockup](../assets/images/fig-101-a8-desactivar-mockup.png)
+
+*Figura 101. A8 Diálogo: desactivar una cuenta: mockup.*
 
 ## 4.6 Aplicación web: cliente
 
@@ -642,215 +893,306 @@ La vista del cliente se diseñó primero para celular, la clase de ventana compa
 
 **User stories:** US16, US32.
 
-La página pública del taller es la única entrada manual del cliente. El campo del código explica dónde encontrarlo y, si el código no existe, el error dice cómo corregirlo (H9, H10). También ofrece escanear el QR (US17).
+La página pública del taller es la única entrada manual del cliente. El campo del código explica dónde encontrarlo y, si el código no existe, el error dice cómo corregirlo (H9, H10). También ofrece escanear el QR (US17). La información del taller incluye la garantía por defecto (US32).
 
-![C1 Página pública del taller y consulta por código: wireframe y mockup](../assets/images/fig-69-c1-pagina-taller.png)
+![C1 Página pública del taller y consulta por código: wireframe y mockup](../assets/images/fig-102-c1-pagina-taller.png)
 
-*Figura 69. C1 Página pública del taller y consulta por código: wireframe y mockup.*
+*Figura 102. C1 Página pública del taller y consulta por código: wireframe y mockup.*
 
 
-### 4.6.2 C2 Seguimiento de la orden
+### 4.6.2 C1 Taller no encontrado
+
+**User stories:** US32.
+
+Si la dirección no existe o el taller ya no está activo, la página lo dice sin mostrar datos internos y ofrece otra forma de seguir la reparación (H9, escenario 2 de US32). Lleva la marca FixTrack porque no hay un taller que mostrar.
+
+![C1 Taller no encontrado: wireframe y mockup](../assets/images/fig-103-c1-no-encontrado.png)
+
+*Figura 103. C1 Taller no encontrado: wireframe y mockup.*
+
+
+### 4.6.3 C2 Seguimiento de la orden
 
 **User stories:** US16, US17, US19.
 
 El seguimiento muestra el estado actual en dos lugares, el chip y el paso resaltado de la línea de tiempo (H1). Cada estado lleva ícono y texto, no solo color (WCAG 1.4.1). La tarjeta «¿Qué sigue?» dice qué pasa ahora y cómo se le avisará (regla de cierre), y el presupuesto muestra el tipo de repuesto, lo que pidió la persona Lucía. «Ver detalle» abre el presupuesto en solo lectura (ES03).
 
-![C2 Seguimiento de la orden: wireframe y mockup](../assets/images/fig-70-c2-seguimiento.png)
+![C2 Seguimiento de la orden: wireframe y mockup](../assets/images/fig-104-c2-seguimiento.png)
 
-*Figura 70. C2 Seguimiento de la orden: wireframe y mockup.*
+*Figura 104. C2 Seguimiento de la orden: wireframe y mockup.*
 
 
-### 4.6.3 C2 Presupuesto por responder
+### 4.6.4 C2 Presupuesto por responder
 
 **User stories:** US16, US19, US27.
 
 Mientras la orden está en «Esperando aprobación», el seguimiento muestra el total y la vigencia, pero no permite responder: quien solo conoce el código no puede aprobar ni rechazar (ES03). En su lugar explica por qué y ofrece «Reenviarme el enlace», que llega solo al WhatsApp o correo registrado en la orden (H9, US27).
 
-![C2 Presupuesto por responder: wireframe y mockup](../assets/images/fig-71-c2-presupuesto-por-responder.png)
+![C2 Presupuesto por responder: wireframe y mockup](../assets/images/fig-105-c2-presupuesto-por-responder.png)
 
-*Figura 71. C2 Presupuesto por responder: wireframe y mockup.*
+*Figura 105. C2 Presupuesto por responder: wireframe y mockup.*
 
 
-### 4.6.4 C2 Seguimiento cargando
+### 4.6.5 C2 Seguimiento cargando
 
 **User stories:** US16.
 
 Mientras se carga la orden, el cliente ve el esqueleto de la tarjeta y de la línea de tiempo con la misma forma que tendrá la pantalla (H1).
 
-![C2 Seguimiento cargando: wireframe y mockup](../assets/images/fig-72-c2-seguimiento-cargando.png)
+![C2 Seguimiento cargando: wireframe y mockup](../assets/images/fig-106-c2-seguimiento-cargando.png)
 
-*Figura 72. C2 Seguimiento cargando: wireframe y mockup.*
+*Figura 106. C2 Seguimiento cargando: wireframe y mockup.*
 
 
-### 4.6.5 C2 Seguimiento: listo para recoger
+### 4.6.6 C2 Seguimiento: listo para recoger
 
 **User stories:** US19, US25.
 
 Cuando el equipo está listo, el estado se muestra con el color de éxito y la tarjeta «¿Qué sigue?» cambia: indica el horario del taller, la dirección y el plazo para recoger antes de que la orden pase a «Abandonado» (US25).
 
-![C2 Seguimiento: listo para recoger: wireframe y mockup](../assets/images/fig-73-c2-listo-recoger.png)
+![C2 Seguimiento: listo para recoger: wireframe y mockup](../assets/images/fig-107-c2-listo-recoger.png)
 
-*Figura 73. C2 Seguimiento: listo para recoger: wireframe y mockup.*
+*Figura 107. C2 Seguimiento: listo para recoger: wireframe y mockup.*
 
 
-### 4.6.6 C2 Seguimiento: por devolver
+### 4.6.7 C2 Seguimiento: por devolver
 
 **User stories:** US15, US19.
 
-Si el cliente rechazó el presupuesto o el equipo no tiene reparación, la pantalla lo explica sin culpar a nadie, indica que puede recoger el equipo sin reparar y cuánto cuesta el diagnóstico informado (H9, US11).
+Si el cliente rechazó el presupuesto o el equipo no tiene reparación, la pantalla lo explica sin culpar a nadie, indica que puede recoger el equipo sin reparar y cuánto cuesta el diagnóstico informado (H9, US11). «Ver detalle» abre el presupuesto rechazado.
 
-![C2 Seguimiento: por devolver: wireframe y mockup](../assets/images/fig-74-c2-por-devolver.png)
+![C2 Seguimiento: por devolver: wireframe y mockup](../assets/images/fig-108-c2-por-devolver.png)
 
-*Figura 74. C2 Seguimiento: por devolver: wireframe y mockup.*
+*Figura 108. C2 Seguimiento: por devolver: wireframe y mockup.*
 
 
-### 4.6.7 C2 Equipo entregado
+### 4.6.8 C2 Equipo entregado
 
 **User stories:** US16, US19, US11.
 
 Cierra el ciclo de la orden para el cliente. La línea de tiempo marca «Entregado» como paso actual y termina con la fecha de fin de la garantía, y «¿Qué sigue?» explica qué cubre la garantía y qué hacer si el equipo vuelve a fallar (H1, H10). El botón de cómo llegar ya no aparece.
 
-![C2 Equipo entregado: mockup](../assets/images/fig-75-c2-entregado.png)
+![C2 Equipo entregado: wireframe y mockup](../assets/images/fig-109-c2-entregado.png)
 
-*Figura 75. C2 Equipo entregado: mockup.*
+*Figura 109. C2 Equipo entregado: wireframe y mockup.*
 
 
-### 4.6.8 C3 Aprobar presupuesto
+### 4.6.9 C3 Aprobar presupuesto
 
 **User stories:** US14.
 
-El presupuesto muestra el diagnóstico, el detalle con el tipo de repuesto, el tiempo estimado, la garantía y la fecha de vencimiento. «Aprobar presupuesto» es la acción principal y «Rechazar» queda debajo, separada y con menor peso (ley de Fitts). A esta pantalla se llega únicamente desde el enlace de un solo uso del aviso, nunca desde el código o el QR (ES03).
+El presupuesto muestra el diagnóstico, el detalle con el tipo de repuesto, el tiempo estimado, la garantía, la fecha de vencimiento y dice cuánto se paga en total si se aprueba, con el diagnóstico incluido. Debajo de los botones se explica qué paga si rechaza (H5). «Aprobar presupuesto» es la acción principal y «Rechazar» queda debajo, separada y con menor peso (ley de Fitts). A esta pantalla se llega únicamente desde el enlace de un solo uso del aviso, nunca desde el código o el QR (ES03).
 
-![C3 Aprobar presupuesto: wireframe y mockup](../assets/images/fig-76-c3-aprobar-presupuesto.png)
+![C3 Aprobar presupuesto: wireframe y mockup](../assets/images/fig-110-c3-aprobar-presupuesto.png)
 
-*Figura 76. C3 Aprobar presupuesto: wireframe y mockup.*
+*Figura 110. C3 Aprobar presupuesto: wireframe y mockup.*
 
 
-### 4.6.9 C3 Confirmación del rechazo
+### 4.6.10 C3 Presupuesto con repuesto alternativo
+
+**User stories:** US13, US14.
+
+Cuando el presupuesto incluye un repuesto alternativo o usado, el ítem se destaca con color, ícono y texto, y explica qué significa sin jerga (H2). «Aprobar presupuesto» permanece deshabilitado hasta que el cliente marca «Acepto que se use este repuesto alternativo», y una nota dice por qué (H5, H9). Así queda registrada la aceptación expresa que piden US13 y el Código del Consumidor.
+
+![C3 Presupuesto con repuesto alternativo: wireframe y mockup](../assets/images/fig-111-c3-repuesto-alternativo.png)
+
+*Figura 111. C3 Presupuesto con repuesto alternativo: wireframe y mockup.*
+
+
+### 4.6.11 C3 Confirmación del rechazo
 
 **User stories:** US15.
 
-Rechazar pide confirmación y explica la consecuencia: el equipo se devuelve sin reparar (H5). El botón destructivo usa el color de error y hay una salida para volver (H3).
+Rechazar pide confirmación y explica la consecuencia: el equipo se devuelve sin reparar y solo se paga el diagnóstico informado (H5). El botón destructivo usa el color de error y hay una salida para volver (H3).
 
-![C3 Confirmación del rechazo: wireframe y mockup](../assets/images/fig-77-c3b-rechazo.png)
+![C3 Confirmación del rechazo: wireframe y mockup](../assets/images/fig-112-c3b-rechazo.png)
 
-*Figura 77. C3 Confirmación del rechazo: wireframe y mockup.*
+*Figura 112. C3 Confirmación del rechazo: wireframe y mockup.*
 
 
-### 4.6.10 C3 Presupuesto aprobado
+### 4.6.12 C3 Presupuesto aprobado
 
 **User stories:** US14.
 
 La confirmación de la aprobación cierra el flujo: dice qué pasó y cómo se avisará cuando el equipo esté listo (regla de cierre).
 
-![C3 Presupuesto aprobado: wireframe y mockup](../assets/images/fig-78-c3c-aprobado.png)
+![C3 Presupuesto aprobado: wireframe y mockup](../assets/images/fig-113-c3c-aprobado.png)
 
-*Figura 78. C3 Presupuesto aprobado: wireframe y mockup.*
+*Figura 113. C3 Presupuesto aprobado: wireframe y mockup.*
 
 
-### 4.6.11 C3 Presupuesto en solo lectura
+### 4.6.13 C3 Presupuesto en solo lectura
 
 **User stories:** US14, US16.
 
 Es el detalle que se abre desde el seguimiento cuando el presupuesto ya fue respondido. Muestra el diagnóstico, los ítems, el total y la fecha de la respuesta, sin botones de aprobar ni rechazar (H5, ES03).
 
-![C3 Presupuesto en solo lectura: wireframe y mockup](../assets/images/fig-79-c3-solo-lectura.png)
+![C3 Presupuesto en solo lectura: wireframe y mockup](../assets/images/fig-114-c3-solo-lectura.png)
 
-*Figura 79. C3 Presupuesto en solo lectura: wireframe y mockup.*
+*Figura 114. C3 Presupuesto en solo lectura: wireframe y mockup.*
 
 
-### 4.6.12 C4 Crear cuenta de cliente
+### 4.6.14 C3 Presupuesto rechazado
+
+**User stories:** US15, US16.
+
+Es el mismo detalle en solo lectura cuando el cliente rechazó. Muestra la fecha de la respuesta y recuerda que al recoger el equipo solo paga el diagnóstico (H1).
+
+![C3 Presupuesto rechazado: wireframe y mockup](../assets/images/fig-115-c3-rechazado.png)
+
+*Figura 115. C3 Presupuesto rechazado: wireframe y mockup.*
+
+
+### 4.6.15 C3 Presupuesto vencido
+
+**User stories:** US14, US29.
+
+Si el cliente abre el enlace después de la fecha de vencimiento, ve el detalle sin los botones de respuesta, la razón y qué hacer: contactar al taller para que envíe una nueva versión (H9, escenario 2 de US14).
+
+![C3 Presupuesto vencido: wireframe y mockup](../assets/images/fig-116-c3-vencido.png)
+
+*Figura 116. C3 Presupuesto vencido: wireframe y mockup.*
+
+
+### 4.6.16 C4 Crear cuenta de cliente
 
 **User stories:** US34.
 
 La cuenta es opcional. La pantalla explica para qué sirve, muestra el requisito de la contraseña antes de escribirla, al menos 15 caracteres como pide NF03 (H5) y pide aceptar la política de privacidad según la Ley 29733.
 
-![C4 Crear cuenta de cliente: wireframe y mockup](../assets/images/fig-80-c4a-crear-cuenta.png)
+![C4 Crear cuenta de cliente: wireframe y mockup](../assets/images/fig-117-c4a-crear-cuenta.png)
 
-*Figura 80. C4 Crear cuenta de cliente: wireframe y mockup.*
+*Figura 117. C4 Crear cuenta de cliente: wireframe y mockup.*
 
 
-### 4.6.13 C4 Mis reparaciones
+### 4.6.17 C4 Verificar el correo
+
+**User stories:** US34.
+
+La cuenta no da acceso a órdenes hasta verificar el correo (escenario 1 de US34). La pantalla dice a qué dirección se envió el enlace y cuánto dura, y permite reenviarlo (H1, H3).
+
+![C4 Verificar el correo: wireframe y mockup](../assets/images/fig-118-c4a-verificar-correo.png)
+
+*Figura 118. C4 Verificar el correo: wireframe y mockup.*
+
+
+### 4.6.18 C4 Mis reparaciones sin órdenes
 
 **User stories:** US35, US36.
 
-«Mis reparaciones» reúne las órdenes del cliente de distintos talleres, cada una con su estado. Para agregar una orden basta con su código (US36).
+Una cuenta nueva empieza vacía. En lugar de una lista en blanco, explica cómo vincular una orden y pone el campo del código ahí mismo (H10, escenario 2 de US35).
 
-![C4 Mis reparaciones: wireframe y mockup](../assets/images/fig-81-c4b-mis-reparaciones.png)
+![C4 Mis reparaciones sin órdenes: wireframe y mockup](../assets/images/fig-119-c4b-sin-ordenes.png)
 
-*Figura 81. C4 Mis reparaciones: wireframe y mockup.*
+*Figura 119. C4 Mis reparaciones sin órdenes: wireframe y mockup.*
 
 
-### 4.6.14 N1 Aviso por WhatsApp
+### 4.6.19 C4 Confirmar que la orden es tuya
+
+**User stories:** US36, ES10.
+
+Conocer el código no basta para vincular una orden: se envía un segundo código al contacto registrado, del que solo se muestran los últimos dígitos. Indica los intentos disponibles y qué hacer si el cliente ya no usa ese contacto (H5, H9, ES10).
+
+![C4 Confirmar que la orden es tuya: wireframe y mockup](../assets/images/fig-120-c4b-confirmar-codigo.png)
+
+*Figura 120. C4 Confirmar que la orden es tuya: wireframe y mockup.*
+
+
+### 4.6.20 C4 Mis reparaciones
+
+**User stories:** US35, US36.
+
+«Mis reparaciones» reúne las órdenes del cliente de distintos talleres, cada una con su estado y su garantía (escenario 1 de US35). Para agregar una orden basta con su código (US36).
+
+![C4 Mis reparaciones: wireframe y mockup](../assets/images/fig-121-c4b-mis-reparaciones.png)
+
+*Figura 121. C4 Mis reparaciones: wireframe y mockup.*
+
+
+### 4.6.21 N1 Aviso por WhatsApp
 
 **User stories:** US30.
 
 Los avisos de WhatsApp usan un tono corto y amable y llevan siempre el enlace a la pantalla que corresponde, para que el cliente no tenga que buscar nada (H6).
 
-![N1 Aviso por WhatsApp: wireframe y mockup](../assets/images/fig-82-n1a-aviso-whatsapp.png)
+![N1 Aviso por WhatsApp: wireframe y mockup](../assets/images/fig-122-n1a-aviso-whatsapp.png)
 
-*Figura 82. N1 Aviso por WhatsApp: wireframe y mockup.*
+*Figura 122. N1 Aviso por WhatsApp: wireframe y mockup.*
 
 
-### 4.6.15 N1 Aviso por correo
+### 4.6.22 N1 Aviso por correo
 
 **User stories:** US18.
 
 El correo repite el estado con el mismo chip y el mismo nombre que la aplicación (H4) y ofrece dejar de recibir avisos.
 
-![N1 Aviso por correo: wireframe y mockup](../assets/images/fig-83-n1b-aviso-correo.png)
+![N1 Aviso por correo: wireframe y mockup](../assets/images/fig-123-n1b-aviso-correo.png)
 
-*Figura 83. N1 Aviso por correo: wireframe y mockup.*
+*Figura 123. N1 Aviso por correo: wireframe y mockup.*
 
 ## 4.7 Flujos de usuario y prototipo
 
-Los *user flows* (flujos de usuario) muestran el recorrido de pantallas que sigue cada persona para cumplir su tarea principal. La Figura 84 es el flujo del taller para registrar una orden y enviar el presupuesto, y la Figura 85 el del cliente para seguir su reparación y aprobar el presupuesto.
+Los *user flows* (flujos de usuario) muestran el recorrido de pantallas que sigue cada persona para cumplir su tarea principal. La Figura 124 es el flujo del taller desde que registra una orden hasta que entrega el equipo, y la Figura 125 el del cliente para seguir su reparación y aprobar el presupuesto.
 
 ```mermaid
-flowchart LR
-    A2["A2 Inicio de sesión"] --> A3["A3 Órdenes"]
-    A3 --> A41["A4 Paso 1: cliente y equipo"]
-    A41 --> A42["A4 Paso 2: estado de ingreso"]
-    A42 --> A43["A4 Paso 3: confirmación"]
-    A43 -->|"WhatsApp con enlace"| N1["N1 Aviso al cliente"]
-    A43 --> A5["A5 Detalle de la orden"]
-    A5 --> A6["A6 Diagnóstico y presupuesto"]
-    A6 -->|"Enviar por WhatsApp"| N1
-    A6 -.->|"vence sin respuesta"| A6E["A6 Presupuesto vencido"]
+flowchart TB
+    subgraph R1["1. Registrar la orden"]
+        direction LR
+        A2["A2 Inicio de sesión"] --> A3["A3 Órdenes"] --> A41["A4 Paso 1: cliente y equipo"] --> A42["A4 Paso 2: estado de ingreso"] --> A43["A4 Paso 3: confirmación"]
+    end
+    subgraph R2["2. Diagnosticar y enviar el presupuesto"]
+        direction LR
+        A5R["A5 Recibida"] -->|"Iniciar"| A5D["A5 En diagnóstico"] -->|"Crear presupuesto"| A6["A6 Diagnóstico y presupuesto"] -->|"Enviar"| N1["N1 Aviso al cliente"]
+    end
+    subgraph R3["3. Reparar y entregar"]
+        direction LR
+        A5P["A5 En reparación"] -->|"Cambiar estado"| A5L["A5 Lista para recoger"] --> A5E["A5 Registrar entrega"] -.->|"vuelve con la falla"| A5G["A5 Reingreso por garantía"]
+    end
+    subgraph R4["Si no se repara"]
+        direction LR
+        A5V["A5 Por devolver"] --> A5X["A5 Registrar devolución"]
+    end
+    R1 -->|"Ver orden"| R2
+    R2 -->|"El cliente aprueba"| R3
+    R2 -.->|"rechaza, desiste o no tiene reparación"| R4
+    R3 ~~~ R4
 ```
 
-*Figura 84. Flujo del taller: registrar una orden y enviar el presupuesto.*
+*Figura 124. Flujo del taller: de registrar la orden a entregar el equipo.*
 
 ```mermaid
-flowchart LR
+flowchart TB
     N1["N1 Aviso por WhatsApp o correo"] -->|"enlace de aprobación"| C3["C3 Presupuesto"]
     N1 -->|"enlace de seguimiento"| C2["C2 Seguimiento"]
     QR["QR del comprobante"] --> C2
     C1["C1 Página del taller: código"] --> C2
+    C3 -.->|"si hay repuesto alternativo o usado"| C3X["C3 Aceptar el repuesto"]
+    C3X -->|"Aprobar"| C3C
     C3 -->|"Aprobar"| C3C["C3 Presupuesto aprobado"]
     C3 -->|"Rechazar"| C3B["C3 Confirmar rechazo"]
     C3C --> C2
     C2 -->|"ya respondido"| C3D["C3 Solo lectura"]
     C2 -->|"por responder"| R["Reenviarme el enlace"]
+    L1["L1 Landing: Sigue tu reparación"] --> C2
     R --> N1
     C2 -.->|"opcional"| C4["C4 Mis reparaciones"]
 ```
 
-*Figura 85. Flujo del cliente: seguir la reparación y aprobar el presupuesto.*
+*Figura 125. Flujo del cliente: seguir la reparación y aprobar el presupuesto.*
 
 El presupuesto solo se puede aprobar o rechazar desde el enlace del aviso. Con el código o el QR se ve el estado, y si el presupuesto sigue pendiente se puede pedir que el enlace se reenvíe al contacto registrado (ES03, US27).
 
 El cliente llega a su pantalla en un solo toque desde el aviso, sin crear cuenta ni escribir el código (hipótesis H5 del capítulo 2). El taller registra una orden completa en tres pasos.
 
-**Prototipo navegable.** Un *user flow* es el diagrama de los pasos; el **prototipo navegable** (o *clickable prototype*) es la simulación que se puede tocar y que se comporta como la aplicación. El de FixTrack se construyó con el HTML de los mockups: cada botón de los dos flujos lleva a la pantalla siguiente, al igual que los diálogos de A5, la recuperación de la contraseña y el segundo paso del registro, y al tocar fuera de un elemento interactivo se resaltan las zonas que se pueden tocar. Las pantallas del cliente se ven en un marco de celular y las del taller en uno de escritorio. Se abre desde cualquier navegador, sin instalar nada ni crear una cuenta, y es el material para las pruebas de usabilidad que validan las hipótesis H1 a H8 (sección 2.2).
+**Prototipo navegable.** Un *user flow* es el diagrama de los pasos; el **prototipo navegable** (o *clickable prototype*) es la simulación que se puede tocar y que se comporta como la aplicación. El de FixTrack se construyó con el HTML de los mockups e incluye las 68 pantallas, agrupadas en nueve recorridos: tres del cliente y seis del taller. Los botones llevan a la pantalla siguiente o muestran un aviso cuando la acción no tiene pantalla propia, y al tocar fuera de un elemento interactivo se resaltan las zonas que se pueden tocar. Las pantallas del cliente y las del taller en celular se ven en un marco de celular, y las demás en uno de escritorio. Se abre desde cualquier navegador, sin instalar nada ni crear una cuenta, y es el material para las pruebas de usabilidad que validan las hipótesis H1 a H8 (sección 2.2).
 
 Enlace del prototipo: https://claude.ai/artifact/JWfpM3N5s7rmFDCw4J33ru
 
-Los 44 mockups también están en Figma como capas editables, para seguir diseñando sobre ellos en los próximos sprints. Están ordenados en tres secciones (Landing, App del taller y Vistas del cliente) y conectados en siete flujos navegables: cuatro del cliente (aviso por WhatsApp, aviso por correo, consulta por código y equipo entregado), uno del taller desde la landing hasta la entrega y dos del taller en celular. Los botones que en la app real abren otra aplicación (mapas, llamada, WhatsApp) o que no tienen pantalla propia (imprimir, descargar, invitar) muestran un aviso que lo explica. Las pantallas de carga pasan solas a la siguiente después de un segundo. Enlace: https://www.figma.com/design/H65AQvu2edymNFGMKAOtxV
+Los 68 mockups también están en Figma como capas editables, para seguir diseñando sobre ellos en los próximos sprints. Están ordenados en tres secciones (Landing, App del taller y Vistas del cliente) y conectados en catorce flujos navegables: ocho del cliente (aviso por WhatsApp, aviso por correo, consulta por código, repuesto alternativo, presupuesto vencido, equipo entregado, cuenta y taller no encontrado), cuatro del taller en escritorio (de la landing a la orden, atender una orden, presupuesto vencido y equipo que nadie recogió) y dos en celular (landing y órdenes del taller). El presupuesto con repuesto alternativo tiene además su estado con la casilla marcada. Los botones que en la app real abren otra aplicación (mapas, llamada, WhatsApp) o que no tienen pantalla propia (imprimir, descargar, invitar) muestran un aviso que lo explica. Las pantallas de carga pasan solas a la siguiente después de un segundo y medio. Enlace: https://www.figma.com/design/H65AQvu2edymNFGMKAOtxV
 
 ## 4.8 Evaluación heurística
 
-Cada pantalla se revisó contra los principios de la sección 4.1, primero en el wireframe y después en el mockup. Cada problema se calificó con la escala de severidad de Nielsen: 0 (no es un problema), 1 (cosmético), 2 (menor), 3 (mayor) y 4 (catastrófico). Los de severidad 3 y 4 se corrigieron antes de cerrar el capítulo; en esta revisión también se corrigieron los de severidad 1 y 2. Los problemas 1 a 11 salieron de la revisión contra la sección 4.1, los 12 a 14 de la revisión del autor sobre los mockups y los 15 a 17 de la revisión de las pantallas de estados y celular contra el capítulo 3, y el 18 de una revisión externa del prototipo.
+Cada pantalla se revisó contra los principios de la sección 4.1, primero en el wireframe y después en el mockup. Cada problema se calificó con la escala de severidad de Nielsen: 0 (no es un problema), 1 (cosmético), 2 (menor), 3 (mayor) y 4 (catastrófico). Los de severidad 3 y 4 se corrigieron antes de cerrar el capítulo; en esta revisión también se corrigieron los de severidad 1 y 2. Los problemas 1 a 11 salieron de la revisión contra la sección 4.1, los 12 a 14 de la revisión del autor sobre los mockups, los 15 a 17 de la revisión de las pantallas de estados y celular contra el capítulo 3, los 18 a 26 de una primera revisión externa del informe, el prototipo y Figma, y los 27 a 31 de una segunda.
 
 | # | Pantalla | Problema encontrado | Principio | Sev. | Corrección |
 |---|---|---|---|---|---|
@@ -872,9 +1214,68 @@ Cada pantalla se revisó contra los principios de la sección 4.1, primero en el
 | 16 | C2 listo para recoger | Decía «Tienes 30 días para recogerlo», pero US25 da 15 días por defecto; los 30 días son el plazo antes del abandono | H2, US25 | 2 | «Tienes 15 días para recogerlo» en C2 listo y en C2 por devolver, y el horario con el mismo formato de C1 y A7 |
 | 17 | A3 y A5 en celular | En la captura, la barra inferior y el botón «Nueva orden» quedaban a media página y tapaban contenido | WCAG 2.4.11 | 1 | Captura con la ventana del alto de la página, como en un celular |
 | 18 | C2, C3 y landing | Desde el código o el QR se llegaba al presupuesto con «Aprobar» activo, y la landing decía que el QR servía para aprobar | H5, ES03 | 4 | C2 abre el presupuesto en solo lectura u ofrece reenviar el enlace; solo el enlace del aviso permite responder |
+| 19 | A3 y A5 en celular | En Figma, la barra inferior y las acciones fijas quedaban fuera de la pantalla, y «Nueva orden» llevaba a la versión de escritorio | H4, WCAG 2.4.11 | 3 | Barras dentro de la pantalla y los tres pasos de A4 en celular |
+| 20 | A5 | «Cambiar estado», «Crear presupuesto adicional» y «Registrar entrega» aparecían en estados que el ciclo de vida no permite | H5, US09, US26 | 3 | Una vista por estado, cada una solo con sus acciones; «Esperando aprobación» no se elige a mano |
+| 21 | A4 paso 1 | No se registraba el costo de diagnóstico, así que el cliente podía no conocerlo | H5, US06 | 3 | Campo con la opción de descontarlo; el costo se muestra en A5, A6, C3 y en la confirmación del rechazo |
+| 22 | A6, C3 | No se podía marcar un repuesto como usado, ni pedía la aceptación expresa del repuesto alternativo | US13, US14 | 3 | Opción «Usado» en A6 y vista de C3 que exige aceptar el repuesto antes de aprobar |
+| 23 | A4 paso 1 | El aviso de privacidad no decía responsable, plazo ni derechos, y no se pedía la aceptación de avisos por WhatsApp | NF04, US05, US30 | 3 | Aviso completo y dos casillas separadas |
+| 24 | A3, A5, C2 | «En reparación» era gris en el taller y turquesa para el cliente; algunas fechas no coincidían entre A5 y los avisos | H4 | 2 | Un solo color e ícono por estado y la misma historia de fechas en todas las pantallas |
+| 25 | A7 | La pestaña de perfil repetía los plazos, y sus textos no coincidían con los de la pestaña de plazos | H4 | 2 | Los plazos se muestran solo en su pestaña |
+| 26 | A3, A8 y L1 | La lista decía 12 órdenes y mostraba 8, se podía invitar a un «Dueño», y los filtros y enlaces del pie medían menos de 44 px en celular | H4, H5, WCAG 2.5.8 | 2 | Totales reales, solo los roles que se pueden invitar y objetivos de al menos 44 px |
+| 27 | A5 | No existía el detalle en «Recibido» ni «En diagnóstico», así que el primer presupuesto no se podía crear siguiendo la app | H1, US09, US13 | 4 | Vistas para ambos estados; A6 se abre desde «En diagnóstico» |
+| 28 | A5, A8, C1, C3, C4, L1 | Escenarios sin pantalla: devolución, abandono, reingreso por garantía, desactivar cuentas, presupuesto vencido, verificar el correo, vincular una orden y «Sigue tu reparación» | Trazabilidad (regla 1) | 3 | 19 pantallas nuevas y la Tabla 4.7 para comprobar la cobertura |
+| 29 | A6, C3 | «Se descuenta si apruebas» no aclaraba si se pagaba S/ 180 o S/ 150 | H2, H5 | 3 | «Si apruebas, pagas S/ 180.00 en total. El diagnóstico no se cobra aparte» |
+| 30 | C2 por devolver | «Ver detalle» no abría el presupuesto rechazado | H1 | 2 | Vista de solo lectura con la fecha del rechazo |
+| 31 | A5 en celular, A5 cambiar estado, C2 | Faltaba el costo de diagnóstico, una fecha no coincidía y se afirmaba que el enlace llegaba por dos canales | H4 | 1 | Dato agregado, fecha corregida y «WhatsApp o correo» |
 
 *Tabla 4.6. Problemas encontrados en la evaluación heurística y su corrección.*
 
-**Contraste de los mockups.** Además de la revisión visual, se midió por código el contraste de cada texto de los 40 mockups hechos en HTML contra su fondo, con la fórmula de WCAG. Todos los textos cumplen 4.5:1 (o 3:1 si son grandes). Las únicas excepciones son el separador decorativo del selector «ES | EN», una flecha de paginación deshabilitada y las horas y el enlace de los mensajes en la imitación de WhatsApp (N1), que reproduce la interfaz de esa aplicación; WCAG no exige contraste a elementos decorativos ni deshabilitados.
+**Contraste de los mockups.** Además de la revisión visual, se midió por código el contraste de cada texto de los 68 mockups contra su fondo, con la fórmula de WCAG. Todos los textos cumplen 4.5:1 (o 3:1 si son grandes). Las únicas excepciones son el separador decorativo del selector «ES | EN», las flechas de paginación deshabilitadas y las horas y el enlace de los mensajes en la imitación de WhatsApp (N1), que reproduce la interfaz de esa aplicación; WCAG no exige contraste a elementos decorativos ni deshabilitados.
 
 **Limitación.** NN/g recomienda que la evaluación heurística la hagan varios evaluadores por separado, porque uno solo pasa por alto problemas (S57). Esta revisión la hicieron el autor y la IA que lo asiste, así que se complementa con las pruebas de usabilidad del prototipo (sección 4.7).
+
+**Cobertura de las user stories.** La tabla se construyó con el campo «User stories» de cada pantalla.
+
+| Story | Título | Secciones |
+|---|---|---|
+| US01 | Conocer la propuesta de valor | 4.4.1, 4.4.2 |
+| US02 | Conocer los beneficios por segmento | 4.4.1, 4.4.2 |
+| US03 | Acceder a la aplicación desde la landing | 4.4.1, 4.4.2, 4.5.3 |
+| US04 | Cambiar el idioma de la landing | 4.4.1, 4.4.2 |
+| US05 | Registrar cliente y equipo | 4.5.10, 4.5.13 |
+| US06 | Crear orden de reparación | 4.5.10, 4.5.12, 4.5.13, 4.5.15 |
+| US07 | Listar órdenes del taller | 4.5.6, 4.5.7, 4.5.8, 4.5.9 |
+| US08 | Ver el detalle de una orden | 4.5.16, 4.5.17, 4.5.19, 4.5.21, 4.5.25, 4.5.28, 4.5.35, 4.5.36 |
+| US09 | Actualizar el estado de una orden | 4.5.16, 4.5.17, 4.5.18, 4.5.21, 4.5.22, 4.5.23, 4.5.35, 4.5.36 |
+| US10 | Asignar técnico a una orden | 4.5.6, 4.5.9, 4.5.16, 4.5.19 |
+| US11 | Registrar la entrega del equipo | 4.5.22, 4.5.24, 4.5.25, 4.5.28, 4.5.29, 4.5.36, 4.6.8 |
+| US12 | Registrar el diagnóstico | 4.5.17, 4.5.37 |
+| US13 | Crear presupuesto | 4.5.17, 4.5.37, 4.6.10 |
+| US14 | Aprobar presupuesto | 4.6.9, 4.6.10, 4.6.12, 4.6.13, 4.6.15 |
+| US15 | Rechazar presupuesto | 4.5.28, 4.6.7, 4.6.11, 4.6.14 |
+| US16 | Consultar el estado con el código | 4.6.1, 4.6.3, 4.6.4, 4.6.5, 4.6.8, 4.6.13, 4.6.14 |
+| US17 | Acceder al seguimiento con QR | 4.6.3 |
+| US18 | Recibir avisos por correo | 4.6.22 |
+| US19 | Ver el historial de estados | 4.5.22, 4.6.3, 4.6.4, 4.6.6, 4.6.7, 4.6.8 |
+| US20 | Registrar el taller | 4.5.1, 4.5.2 |
+| US21 | Iniciar sesión | 4.5.3 |
+| US22 | Gestionar cuentas del personal | 4.5.42, 4.5.43, 4.5.44 |
+| US23 | Cambiar el idioma de la aplicación | 4.5.40 |
+| US24 | Registrar el estado de ingreso del equipo | 4.5.11, 4.5.14 |
+| US25 | Avisar y controlar el plazo de recojo | 4.5.30, 4.5.31, 4.5.41, 4.6.6 |
+| US26 | Crear presupuesto adicional | 4.5.21, 4.5.37 |
+| US27 | Reenviar el enlace de aprobación | 4.5.19, 4.6.4 |
+| US28 | Registrar una aprobación presencial | 4.5.19, 4.5.32 |
+| US29 | Emitir una nueva versión de un presupuesto vencido | 4.5.38, 4.6.15 |
+| US30 | Recibir avisos por WhatsApp | 4.6.21 |
+| US31 | Configurar el perfil y los plazos del taller | 4.5.39, 4.5.41 |
+| US32 | Ver la página pública del taller | 4.6.1, 4.6.2 |
+| US33 | Regenerar el código de seguimiento | 4.5.20, 4.5.33 |
+| US34 | Crear una cuenta de cliente | 4.6.16, 4.6.17 |
+| US35 | Ver mis reparaciones | 4.6.18, 4.6.20 |
+| US36 | Vincular una orden a mi cuenta | 4.6.18, 4.6.19, 4.6.20 |
+| US37 | Consultar la auditoría de una orden | 4.5.20, 4.5.34 |
+| US38 | Restablecer la contraseña | 4.5.4, 4.5.5 |
+| US39 | Registrar un reingreso por garantía | 4.5.25, 4.5.26, 4.5.27 |
+
+*Tabla 4.7. Pantallas que cubren cada user story funcional.*

@@ -1,0 +1,46 @@
+/* Modo oscuro de FixTrack: mismos roles que el modo claro, con otros valores */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fx-surface: #121514;
+  --fx-surface-low: #1C201F;
+  --fx-surface-lowest: #222827;
+  --fx-surface-container: #1C201F;
+  --fx-surface-high: #2A302E;
+  --fx-neutral-chip: #2D3331;
+  --fx-dim: #2A302E;
+  --fx-on-surface: #E3E7E5;
+  --fx-on-surface-variant: #B9C1BE;
+  --fx-primary: #7FD8CA;
+  --fx-on-primary: #0B2F2A;
+  --fx-primary-container: #294640;
+  --fx-on-primary-container: #B4E8DE;
+  --fx-outline: #8A9390;
+  --fx-outline-variant: #343A38;
+  --fx-success-container: #2B3A33;
+  --fx-on-success-container: #9FE3BF;
+  --fx-warning-container: #3B3424;
+  --fx-on-warning-container: #EBD3A0;
+  --fx-warn-soft: #2C281D;
+  --fx-warn-line: #8F7A45;
+  --fx-error: #F2B8B0;
+  --fx-on-error: #5A1512;
+  --fx-error-container: #4A2523;
+  --fx-on-error-container: #F6D3CE;
+  --fx-on-solid: #0B2F2A;
+  --fx-page: #121514;
+  --fx-card: #1C201F;
+  --fx-card-line: #343A38;
+  --fx-tint: #222827;
+  --fx-alt: #161A19;
+  --fx-field: #121514;
+  --fx-ok: #222827;
+  --fx-on-ok: #7FD8CA;
+  --fx-device: #3A3F3E;
+  --fx-shadow: 0 24px 48px -28px rgba(0,0,0,.6);
+  --fx-shadow-lg: 0 44px 80px -34px rgba(0,0,0,.7), 0 12px 30px -12px rgba(0,0,0,.4);
+}
+[data-theme="dark"] body { background-color: var(--fx-surface); }
+[data-theme="dark"] .qr-placeholder { background-color: #FFFFFF; color: #171D1B; --fx-primary: #171D1B; --fx-on-surface-variant: #3C4946; }
+[data-theme="dark"] .brand-panel { background-color: #121514; }
+[data-theme="dark"] .auth-card { box-shadow: 0 44px 80px -34px rgba(0,0,0,.6), 0 12px 30px -12px rgba(0,0,0,.35); }
+[data-theme="dark"] .form-panel .btn-filled { box-shadow: none; }

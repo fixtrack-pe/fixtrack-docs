@@ -117,7 +117,7 @@ Cada story sigue el patrón *Como [rol], quiero [acción], para [beneficio]* y t
 
 Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcionista, técnico y dueño.
 
-**39 stories · 110 story points.**
+**40 stories · 112 story points.**
 
 ### 3.4.1 EP01 · Landing Page
 
@@ -129,7 +129,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | el visitante ingresa al sitio | se carga la página principal | el sitio presenta el nombre del producto, su propuesta de valor, el video hero y una descripción breve del servicio |
+| 1 | el visitante ingresa al sitio | se carga la página principal | el sitio presenta el nombre del producto, su propuesta de valor, una demostración animada del seguimiento, una descripción breve del servicio y un video que se reproduce al tocarlo |
 | 2 | el visitante usa un celular | ingresa al sitio | el contenido se adapta al ancho de su pantalla sin perder información ni desbordarse |
 
 #### US02 · Conocer los beneficios por segmento
@@ -551,6 +551,18 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 |---|---|---|---|
 | 1 | la aplicación se presenta en el idioma del navegador o, si no es inglés ni español, en español | selecciono el otro idioma | los textos y mensajes se presentan en el idioma elegido |
 | 2 | elegí un idioma | vuelvo a ingresar | la aplicación conserva mi elección |
+
+#### US40 · Cambiar entre modo claro y oscuro
+
+`FT-99` · EP05 · **2 SP** · Sprint 9 · Jira: *US40 Switch between light and dark mode*
+
+**Como** usuario, **quiero** usar la landing y la aplicación en modo claro u oscuro, **para** verlas con comodidad según la luz del lugar.
+
+| # | Dado que | Cuando | Entonces |
+|---|---|---|---|
+| 1 | no elegí ningún modo | abro la landing o la aplicación | se muestra en el modo que tiene mi celular o computadora |
+| 2 | estoy en la landing o en la aplicación | elijo claro, oscuro o, en Configuración, «igual que mi equipo» | el modo cambia al instante, sin perder lo que estaba escribiendo |
+| 3 | elegí un modo | vuelvo a ingresar en el mismo equipo | la landing y la aplicación conservan mi elección |
 
 ### 3.4.6 EP07 · Customer Portal
 
@@ -1239,11 +1251,12 @@ El *product backlog* es la lista ordenada de todo el trabajo del producto. Está
 | 80 | FT-90 | US03 | Acceder a la aplicación desde la landing | EP01 | 2 | S9 |
 | 81 | FT-91 | US04 | Cambiar el idioma de la landing | EP01 | 1 | S9 |
 | 82 | FT-92 | US23 | Cambiar el idioma de la aplicación | EP05 | 2 | S9 |
-| 83 | FT-93 | NF09 | Internacionalización | EP08 | 1 | S9 |
-| 84 | FT-94 | NF01 | Accesibilidad WCAG 2.2 AA | EP08 | 3 | S9 |
-| 85 | FT-95 | NF02 | Rendimiento | EP08 | 2 | S9 |
-| 86 | FT-96 | NF11 | Verificación ASVS 5.0 nivel 2 | EP08 | 3 | S9 |
-| | | | **Total** | | **230** | |
+| 83 | FT-99 | US40 | Cambiar entre modo claro y oscuro | EP05 | 2 | S9 |
+| 84 | FT-93 | NF09 | Internacionalización | EP08 | 1 | S9 |
+| 85 | FT-94 | NF01 | Accesibilidad WCAG 2.2 AA | EP08 | 3 | S9 |
+| 86 | FT-95 | NF02 | Rendimiento | EP08 | 2 | S9 |
+| 87 | FT-96 | NF11 | Verificación ASVS 5.0 nivel 2 | EP08 | 3 | S9 |
+| | | | **Total** | | **232** | |
 
 | Sprint | Objetivo (sprint goal) | Stories | SP |
 |---|---|---|---|
@@ -1256,13 +1269,13 @@ El *product backlog* es la lista ordenada de todo el trabajo del producto. Está
 | Sprint 6 · Cierre de la orden y personal | El taller cierra cada orden con constancia (entrega, devolución, abandono) y gestiona a su personal. | 8 | 23 |
 | Sprint 7 · Taller público y auditoría | Cada taller tiene su página pública, el dueño puede probar cualquier acción ante un reclamo y cualquier usuario puede restablecer su contraseña. **Release v0.3.0 · Plataforma multi-taller.** | 11 | 24 |
 | Sprint 8 · Portal del cliente | El cliente ve en una sola cuenta sus reparaciones de todos los talleres y el taller atiende los reingresos por garantía. | 9 | 22 |
-| Sprint 9 · Landing y release | La landing presenta el producto, todo funciona en dos idiomas y la versión pasa la verificación ASVS nivel 2. **Release v1.0.0 · Producto completo.** | 9 | 18 |
+| Sprint 9 · Landing y release | La landing presenta el producto, todo funciona en dos idiomas y en modo claro y oscuro, y la versión pasa la verificación ASVS nivel 2. **Release v1.0.0 · Producto completo.** | 10 | 20 |
 
 ### 3.8.1 Backlog en Jira
 
 El backlog está cargado en el proyecto FixTrack de Jira (`fixtrack.atlassian.net`, clave FT) con las mismas claves, story points, épicas y etiquetas (`landing`, `frontend`, `api`, `technical`, `security`, `nfr`).
 
-Las Figuras 11 a 15 muestran el backlog en Jira, de FT-13 a FT-96, sin repetir ninguna story. Se capturaron antes de agregar US38 (FT-97) y US39 (FT-98), que se sumaron al revisar el diseño del capítulo 4; por eso el encabezado de la Figura 11 indica 84 actividades y 225 story points, y no las 86 y 230 de la sección 3.8. Todas están en «Por hacer» porque aún no empieza ningún sprint.
+Las Figuras 11 a 15 muestran el backlog en Jira, de FT-13 a FT-96, sin repetir ninguna story. Se capturaron antes de agregar US38 (FT-97), US39 (FT-98) y US40 (FT-99), que se sumaron al revisar el diseño del capítulo 4; por eso el encabezado de la Figura 11 indica 84 actividades y 225 story points, y no las 87 y 232 de la sección 3.8. Todas están en «Por hacer» porque aún no empieza ningún sprint.
 
 ![Backlog de FixTrack en Jira, stories FT-13 a FT-26, con el encabezado con 84 actividades y 225 story points](../assets/images/fig-11-jira-backlog-1.png)
 

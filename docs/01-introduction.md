@@ -10,11 +10,11 @@ El informe se concentra en **la estructura del producto, el código y Scrum**. L
 
 | Tipo                        | Cantidad | Story points |
 |-----------------------------|----------|--------------|
-| User stories funcionales    | 39       | 110          |
+| User stories funcionales    | 40       | 112          |
 | User stories no funcionales | 14       | 30           |
 | Technical stories           | 20       | 59           |
 | Evil user stories           | 13       | 31           |
-| Total                       | 86       | 230          |
+| Total                       | 87       | 232          |
 
 Las **user stories funcionales** describen *qué hace* el sistema para un usuario; las **user stories no funcionales** describen *cómo debe comportarse* (seguridad, rendimiento, privacidad) y se escriben con el mismo patrón para que sean verificables.
 
@@ -95,7 +95,7 @@ Sitio `fixtrack.atlassian.net`, proyecto Scrum **FixTrack** con clave **FT** (lo
 | EP02 | Repair Order Management  | Clientes, equipos, estado de ingreso, órdenes y estados                            | 13      | 40  |
 | EP03 | Quotes & Approvals       | Diagnóstico, presupuestos, tipo de repuesto y aprobación con constancia            | 10      | 31  |
 | EP04 | Tracking & Notifications | Seguimiento con código y QR, avisos por correo y WhatsApp, plazos de recojo        | 10      | 30  |
-| EP05 | Shops & Access           | Taller (tenant), página pública, configuración, personal, inicio de sesión y roles | 11      | 32  |
+| EP05 | Shops & Access           | Taller (tenant), página pública, configuración, personal, inicio de sesión y roles | 12      | 34  |
 | EP06 | Security                 | Evil user stories: abusos que el sistema debe impedir                              | 14      | 33  |
 | EP07 | Customer Portal          | Cuenta opcional del cliente y sus órdenes en todos los talleres                    | 4       | 12  |
 | EP08 | Platform & Quality       | Arquitectura, CI/CD, datos y requisitos no funcionales                             | 20      | 45  |

@@ -620,8 +620,16 @@
     }
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}</style>
-<style>.fx-badge{width:72px;height:72px;border-radius:50%;background:#2DD4BF;color:#00201C;display:flex;align-items:center;justify-content:center;margin:8px auto 4px}.fx-c{text-align:center;font-size:15px;line-height:22px}.fx-code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.fx-code input{width:100%;height:56px;text-align:center;font:600 22px "JetBrains Mono",monospace;border:1.5px solid #6C7A76;border-radius:10px;background:#fff;color:inherit;padding:0}</style>
+<style>.fx-badge{width:72px;height:72px;border-radius:50%;background:var(--fx-primary-container,#2DD4BF);color:var(--fx-on-primary-container,#00201C);display:flex;align-items:center;justify-content:center;margin:8px auto 4px}.fx-c{text-align:center;font-size:15px;line-height:22px}.fx-code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.fx-code input{width:100%;height:56px;text-align:center;font:600 22px "JetBrains Mono",monospace;border:1.5px solid var(--fx-outline,#6C7A76);border-radius:10px;background:var(--fx-surface-lowest,#FFFFFF);color:inherit;padding:0}</style>
 <style>.top-bar .lang-toggle{margin-left:auto}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="screen">
@@ -631,14 +639,14 @@
         <span class="material-symbols-outlined">arrow_back</span>
       </button>
       <img src="../assets/fixtrack-logo-horizontal-light.svg" alt="FixTrack" style="height:28px;width:auto;display:block">
-      <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+      <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
         <span class="is-active">ES</span>
         <span class="sep">|</span>
         <span>EN</span>
-      </button>
+      </button></div>
     </header>
 
-    <main class="content"><header class="page-header"><h1>Confirma que es tuya</h1><p>Orden 7K2M-9QXA-C4RB1 · Samsung Galaxy A54</p></header><section class="card" aria-label="Código de confirmación"><p class="fx-c" style="text-align:left">Enviamos un código de 6 dígitos al WhatsApp registrado en la orden, que termina en <strong>321</strong>.</p><div class="field-group"><span class="field-label" id="lc">Código de confirmación</span><div class="fx-code" role="group" aria-labelledby="lc"><input inputmode="numeric" maxlength="1" value="4" aria-label="Dígito 1"><input inputmode="numeric" maxlength="1" value="8" aria-label="Dígito 2"><input inputmode="numeric" maxlength="1" value="2" aria-label="Dígito 3"><input inputmode="numeric" maxlength="1" value="9" aria-label="Dígito 4"><input inputmode="numeric" maxlength="1" value="1" aria-label="Dígito 5"><input inputmode="numeric" maxlength="1" value="3" aria-label="Dígito 6"></div><p class="field-helper">Tienes 5 intentos.</p></div><button type="button" class="btn-filled">Confirmar</button></section><div class="fx-ban" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid #BBCAC5;border-radius:12px;background:#EFF5F2;font-size:14px;line-height:20px"><span class="material-symbols-outlined" style="font-size: 20px;flex:none">info</span><span>¿Ya no usas ese número o correo? Pide al taller que lo actualice; sin ese código no podemos vincular la orden.</span></div><button type="button" class="btn-text-link">Reenviar el código</button></main>
+    <main class="content"><header class="page-header"><h1>Confirma que es tuya</h1><p>Orden 7K2M-9QXA-C4RB1 · Samsung Galaxy A54</p></header><section class="card" aria-label="Código de confirmación"><p class="fx-c" style="text-align:left">Enviamos un código de 6 dígitos al WhatsApp registrado en la orden, que termina en <strong>321</strong>.</p><div class="field-group"><span class="field-label" id="lc">Código de confirmación</span><div class="fx-code" role="group" aria-labelledby="lc"><input inputmode="numeric" maxlength="1" value="4" aria-label="Dígito 1"><input inputmode="numeric" maxlength="1" value="8" aria-label="Dígito 2"><input inputmode="numeric" maxlength="1" value="2" aria-label="Dígito 3"><input inputmode="numeric" maxlength="1" value="9" aria-label="Dígito 4"><input inputmode="numeric" maxlength="1" value="1" aria-label="Dígito 5"><input inputmode="numeric" maxlength="1" value="3" aria-label="Dígito 6"></div><p class="field-helper">Tienes 5 intentos.</p></div><button type="button" class="btn-filled">Confirmar</button></section><div class="fx-ban" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--fx-outline-variant,#BBCAC5);border-radius:12px;background:var(--fx-surface-low,#EFF5F2);font-size:14px;line-height:20px"><span class="material-symbols-outlined" style="font-size: 20px;flex:none">info</span><span>¿Ya no usas ese número o correo? Pide al taller que lo actualice; sin ese código no podemos vincular la orden.</span></div><button type="button" class="btn-text-link">Reenviar el código</button></main>
 
     <footer class="footer">
       Con la tecnología de FixTrack

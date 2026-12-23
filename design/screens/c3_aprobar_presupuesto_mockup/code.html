@@ -734,6 +734,14 @@
     }
   </style>
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="screen">
@@ -744,11 +752,11 @@
       </button>
       <div class="shop-monogram" aria-label="Logo de Taller Electro Lima">TE</div>
       <span class="shop-name">Taller Electro Lima</span>
-      <button type="button" class="lang-toggle" aria-label="Cambiar idioma" onclick="showToast(&#39;Idioma: Español&#39;)">
+      <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma" onclick="showToast(&#39;Idioma: Español&#39;)">
         <span class="is-active">ES</span>
         <span class="sep" aria-hidden="true">|</span>
         <span>EN</span>
-      </button>
+      </button></div>
     </header>
 
     <main class="content">

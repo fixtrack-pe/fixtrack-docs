@@ -654,6 +654,14 @@
 <style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}</style>
 <style>.fx-badge{width:72px;height:72px;border-radius:50%;background:#E2E2E2;color:#1A1A1A;display:flex;align-items:center;justify-content:center;margin:8px auto 4px}.fx-c{text-align:center;font-size:15px;line-height:22px}.fx-code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.fx-code input{width:100%;height:56px;text-align:center;font:600 22px "JetBrains Mono",monospace;border:1.5px solid #555;border-radius:10px;background:#fff;color:inherit;padding:0}</style>
 <style>.top-bar .lang-toggle{margin-left:auto}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
 </head>
 <body>
   <div class="screen">
@@ -668,11 +676,11 @@
         <span>LOGO</span>
       </div>
       <div class="brand-title">FixTrack</div>
-      <button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+      <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
         <span class="is-active">ES</span>
         <span class="sep">|</span>
         <span>EN</span>
-      </button>
+      </button></div>
     </header>
 
     <main class="content"><header class="page-header"><h1>No encontramos este taller</h1><p>La dirección puede estar mal escrita o el taller ya no usa FixTrack</p></header><section class="card" aria-label="Taller no encontrado"><div class="fx-badge"><span class="material-symbols-outlined" style="font-size: 36px;">store</span></div><p class="fx-c">Revisa el enlace de tu comprobante. Si tienes tu código, también puedes seguir tu reparación desde aquí.</p><button type="button" class="btn btn-filled">Sigue tu reparación</button></section></main>

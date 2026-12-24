@@ -64,7 +64,7 @@ Graphite greys with very little green: color is kept for the main action, links,
 - Status chips (order): Recibido, En diagnóstico, Esperando aprobación (warning), En reparación, Listo para recoger (success), Entregado, Por devolver, Devuelto sin reparar, Abandonado (error).
 - Status chips (quote): Pendiente (warning), Aprobado (success), Rechazado (error), Vencido (neutral), Reemplazado (neutral).
 - Timeline (vertical stepper) for the order status history: done steps filled primary, current step highlighted, future steps outline.
-- Snackbar for confirmations with an optional "Deshacer" action. Dialogs for confirmations with consequences.
+- Snackbar for confirmations. After a status change it offers "Cancelar" for 5 seconds; the change is sent when that time ends. Dialogs for confirmations with consequences.
 - Navigation: shop app uses a navigation rail on desktop and a bottom navigation bar on mobile (max 5 items). Customer views use a simple top app bar with the shop's name and logo.
 - Every screen shows its empty, loading (skeleton) and error states when relevant.
 - Sign-in and registration screens (exception to the sizes above): light brand panel with a fluted glass background on the left half that blends into the white right half; form in a 28 px radius card with a soft shadow; 52 px tall fields with 12 px radius; titles 32/40 and tagline 40/48. The glass is never used inside the app.

@@ -1415,7 +1415,7 @@
     .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
     .form-panel .lang-toggle { position: static; }
   </style>
-</head>
+<style>.fx-reason{display:flex;flex-direction:column;gap:6px;margin:14px 0 4px}.fx-reason label{font-size:13px;font-weight:600;color:var(--fx-on-surface,#171D1B)}.fx-reason textarea{width:100%;box-sizing:border-box;min-height:76px;padding:12px;resize:none;border:1.5px solid var(--fx-outline,#6B7A76);border-radius:10px;background:var(--fx-surface-lowest,#FFF);font-family:inherit;font-size:14px;line-height:20px;color:var(--fx-on-surface,#171D1B)}.fx-reason textarea::placeholder{color:var(--fx-on-surface-variant,#3C4A46);opacity:1}.fx-reason span{font-size:12px;line-height:16px;color:var(--fx-on-surface-variant,#3C4A46)}</style></head>
 <body>
   <div class="app-shell">
     <!-- Left Navigation Rail -->
@@ -1558,7 +1558,7 @@
             </section>
 
             <!-- Card: Diagnóstico -->
-            <section class="card" aria-label="Diagnóstico"><div class="card-header"><h2 class="card-title">Diagnóstico</h2></div><p class="diagnosis-body">Revisa si es la misma falla. Si la garantía la cubre, la orden pasa a «En reparación» sin presupuesto. Si no, necesitas un presupuesto aprobado.</p><p class="quote-validity" style="margin:8px 0 0">Costo de diagnóstico: S/ 0.00, por garantía.</p></section>
+            <section class="card" aria-label="Diagnóstico"><div class="card-header"><h2 class="card-title">Diagnóstico</h2></div><p class="diagnosis-body">Revisa si es la misma falla. Si la garantía la cubre, la orden pasa a «En reparación» sin presupuesto. Si no, necesitas un presupuesto aprobado.</p><div class="fx-reason"><label for="motivo">Motivo de la decisión</label><textarea id="motivo" placeholder="Ejemplo: es la misma falla, o el equipo tiene golpes o humedad"></textarea><span>Obligatorio. Se guarda en el historial. Si la garantía no cubre la falla, el cliente también lo verá en su presupuesto.</span></div><p class="quote-validity" style="margin:8px 0 0">Costo de diagnóstico: S/ 0.00, por garantía.</p></section>
 
             <!-- Card: Presupuesto v1 -->
             <section class="card" aria-label="Presupuesto"><div class="card-header"><h2 class="card-title">Presupuesto</h2></div><p class="diagnosis-body">No hace falta mientras la garantía cubra la falla.</p></section>

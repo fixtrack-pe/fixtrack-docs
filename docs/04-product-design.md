@@ -644,7 +644,7 @@ Muestra la orden original, la vigencia de la garantía y el costo de diagnóstic
 
 **User stories:** US39.
 
-El aviso superior enlaza con la orden original (H6). El técnico decide si la garantía cubre la falla: si la cubre, la orden pasa a reparación sin presupuesto; si no, se necesita un presupuesto aprobado, como en cualquier orden (escenarios 2 y 3 de US39).
+El aviso superior enlaza con la orden original (H6). El técnico decide si la garantía cubre la falla: si la cubre, la orden pasa a reparación sin presupuesto; si no, se necesita un presupuesto aprobado, como en cualquier orden (escenarios 2 y 3 de US39). En los dos casos escribe el **motivo de la decisión**, que es obligatorio y queda en el historial; si lo deja vacío, el error aparece junto al campo (H5, H9). La ayuda le avisa que el cliente leerá ese motivo cuando la garantía no cubra la falla. La sección 4.6.24 muestra qué pasa después de cada respuesta.
 
 ![A5 Reingreso en diagnóstico: wireframe](../assets/images/fig-68-a5-reingreso-diagnostico-wireframe.png)
 
@@ -1063,7 +1063,7 @@ Es el mismo detalle en solo lectura cuando el cliente rechazó. Muestra la fecha
 
 **User stories:** US14, US29.
 
-Si el cliente abre el enlace después de la fecha de vencimiento, ve el detalle sin los botones de respuesta, la razón y qué hacer: contactar al taller para que envíe una nueva versión (H9, escenario 2 de US14).
+Si el cliente abre el enlace después de la fecha de vencimiento, ve el detalle sin los botones de respuesta, la razón y qué hacer: contactar al taller para que envíe una nueva versión (H9, escenario 2 de US14). «Volver al seguimiento» abre el estado de la Figura 135, que también dice «Vencido».
 
 ![C3 Presupuesto vencido: wireframe y mockup](../assets/images/fig-116-c3-vencido.png)
 
@@ -1178,9 +1178,47 @@ La paleta es gris con muy poco verde. El turquesa queda para la acción principa
 
 *Figura 129. L1 Landing page en celular en modo claro y oscuro.*
 
+### 4.6.24 Estados de la garantía y del presupuesto vencido
+
+**User stories:** US14, US16, US29, US39.
+
+Son cuatro estados de pantallas que ya se mostraron, no pantallas nuevas: conservan la misma estructura y solo cambian los datos y las acciones disponibles.
+
+**Si la garantía cubre la falla**, el reingreso pasa a «En reparación» con su propio código. El motivo aparece en el diagnóstico y en el historial, y no hay presupuesto ni cobro (H1, escenario 2 de US39).
+
+![A5 Reingreso en reparación: wireframe](../assets/images/fig-130-a5-reingreso-reparacion-wireframe.png)
+
+*Figura 130. A5 Reingreso en reparación: wireframe.*
+
+![A5 Reingreso en reparación: mockup](../assets/images/fig-131-a5-reingreso-reparacion-mockup.png)
+
+*Figura 131. A5 Reingreso en reparación: mockup.*
+
+**Si la garantía no la cubre**, el técnico prepara el presupuesto del reingreso, no el de la orden original. El aviso superior repite el motivo que acaba de registrar y la vista previa muestra cómo lo verá el cliente (H1, H6, escenario 3 de US39).
+
+![A6 Presupuesto de un reingreso no cubierto: wireframe](../assets/images/fig-132-a6-reingreso-no-cubierto-wireframe.png)
+
+*Figura 132. A6 Presupuesto de un reingreso no cubierto: wireframe.*
+
+![A6 Presupuesto de un reingreso no cubierto: mockup](../assets/images/fig-133-a6-reingreso-no-cubierto-mockup.png)
+
+*Figura 133. A6 Presupuesto de un reingreso no cubierto: mockup.*
+
+El cliente que vuelve con garantía espera no pagar, así que su presupuesto empieza por el motivo, antes del diagnóstico y del precio. Como el diagnóstico de un reingreso no tiene costo, si rechaza no paga nada (H2, H5).
+
+![C3 Presupuesto de un reingreso no cubierto: wireframe y mockup](../assets/images/fig-134-c3-reingreso-no-cubierto.png)
+
+*Figura 134. C3 Presupuesto de un reingreso no cubierto: wireframe y mockup.*
+
+**Si el presupuesto venció**, el seguimiento dice «Vencido», deja de ofrecer el reenvío del enlace y explica qué puede pasar: el taller envía uno nuevo o el cliente recoge su equipo. La orden sigue en «Esperando aprobación» hasta que el técnico decida (H4, H9, US29).
+
+![C2 Seguimiento con el presupuesto vencido: wireframe y mockup](../assets/images/fig-135-c2-presupuesto-vencido.png)
+
+*Figura 135. C2 Seguimiento con el presupuesto vencido: wireframe y mockup.*
+
 ## 4.7 Flujos de usuario y prototipo
 
-Los *user flows* (flujos de usuario) muestran el recorrido de pantallas que sigue cada persona para cumplir su tarea principal. La Figura 130 es el flujo del taller desde que registra una orden hasta que entrega el equipo, y la Figura 131 el del cliente para seguir su reparación y aprobar el presupuesto.
+Los *user flows* (flujos de usuario) muestran el recorrido de pantallas que sigue cada persona para cumplir su tarea principal. La Figura 136 es el flujo del taller desde que registra una orden hasta que entrega el equipo, y la Figura 137 el del cliente para seguir su reparación y aprobar el presupuesto.
 
 ```mermaid
 flowchart TB
@@ -1206,7 +1244,7 @@ flowchart TB
     R3 ~~~ R4
 ```
 
-*Figura 130. Flujo del taller: de registrar la orden a entregar el equipo.*
+*Figura 136. Flujo del taller: de registrar la orden a entregar el equipo.*
 
 ```mermaid
 flowchart TB
@@ -1226,18 +1264,18 @@ flowchart TB
     C2 -.->|"opcional"| C4["C4 Mis reparaciones"]
 ```
 
-*Figura 131. Flujo del cliente: seguir la reparación y aprobar el presupuesto.*
+*Figura 137. Flujo del cliente: seguir la reparación y aprobar el presupuesto.*
 
 El presupuesto solo se puede aprobar o rechazar desde el enlace del aviso. Con el código o el QR se ve el estado, y si el presupuesto sigue pendiente se puede pedir que el enlace se reenvíe al contacto registrado (ES03, US27).
 
 El cliente llega a su pantalla en un solo toque desde el aviso, sin crear cuenta ni escribir el código (hipótesis H5 del capítulo 2). El taller registra una orden completa en tres pasos.
 
-**Prototipo navegable.** Un *user flow* es el diagrama de los pasos; el **prototipo navegable** (o *clickable prototype*) es la simulación que se puede tocar y que se comporta como la aplicación. El de FixTrack se construyó con el HTML de los mockups e incluye las 68 pantallas, con su modo claro y oscuro, agrupadas en nueve recorridos: tres del cliente y seis del taller. Los botones llevan a la pantalla siguiente o muestran un aviso cuando la acción no tiene pantalla propia, y al tocar fuera de un elemento interactivo se resaltan las zonas que se pueden tocar. Las pantallas del cliente y las del taller en celular se ven en un marco de celular, y las demás en uno de escritorio. Esta versión web está en el repositorio, en `design/prototype/`. Para usarla, se descarga el repositorio y se abre `index.html` en el navegador. Para verlo en línea, sin descargar nada, está el prototipo en Figma, que se enlaza a continuación y es el material para las pruebas de usabilidad que validan las hipótesis H1 a H8 (sección 2.2).
+**Prototipo navegable.** Un *user flow* es el diagrama de los pasos; el **prototipo navegable** (o *clickable prototype*) es la simulación que se puede tocar y que se comporta como la aplicación. El de FixTrack se construyó con el HTML de los mockups e incluye las 68 pantallas y los cuatro estados de la sección 4.6.24, con su modo claro y oscuro, agrupadas en nueve recorridos: tres del cliente y seis del taller. Los botones llevan a la pantalla siguiente o muestran un aviso cuando la acción no tiene pantalla propia, y al tocar fuera de un elemento interactivo se resaltan las zonas que se pueden tocar. Las pantallas del cliente y las del taller en celular se ven en un marco de celular, y las demás en uno de escritorio. Esta versión web está en el repositorio, en `design/prototype/`. Para usarla, se descarga el repositorio y se abre `index.html` en el navegador. Para verlo en línea, sin descargar nada, está el prototipo en Figma, que se enlaza a continuación y es el material para las pruebas de usabilidad que validan las hipótesis H1 a H8 (sección 2.2).
 
-Los 68 mockups y seis pantallas en modo oscuro también están en Figma como capas editables, para seguir diseñando sobre ellos en los próximos sprints. Están ordenados en tres secciones (Landing, App del taller y Vistas del cliente) y conectados en catorce flujos navegables: ocho del cliente (aviso por WhatsApp, aviso por correo, consulta por código, repuesto alternativo, presupuesto vencido, equipo entregado, cuenta y taller no encontrado), cuatro del taller en escritorio (de la landing a la orden, atender una orden, presupuesto vencido y equipo que nadie recogió) y dos en celular (landing y órdenes del taller). El presupuesto con repuesto alternativo tiene además su estado con la casilla marcada. Los botones que en la app real abren otra aplicación (mapas, llamada, WhatsApp) o que no tienen pantalla propia (imprimir, descargar, invitar) muestran un aviso que lo explica. Las pantallas de carga pasan solas a la siguiente después de un segundo y medio.
+Los 68 mockups, los cuatro estados de la sección 4.6.24 y seis pantallas en modo oscuro también están en Figma como capas editables, para seguir diseñando sobre ellos en los próximos sprints. Están ordenados en tres secciones (Landing, App del taller y Vistas del cliente) y conectados en quince flujos navegables: ocho del cliente (aviso por WhatsApp, aviso por correo, consulta por código, repuesto alternativo, presupuesto vencido, equipo entregado, cuenta y taller no encontrado), cinco del taller en escritorio (de la landing a la orden, atender una orden, presupuesto vencido, equipo que nadie recogió y reingreso por garantía) y dos en celular (landing y órdenes del taller). El presupuesto con repuesto alternativo tiene además su estado con la casilla marcada. Los botones que en la app real abren otra aplicación (mapas, llamada, WhatsApp) o que no tienen pantalla propia (imprimir, descargar, invitar) muestran un aviso que lo explica. Las pantallas de carga pasan solas a la siguiente después de un segundo y medio.
 
 - **Archivo de diseño:** https://www.figma.com/design/H65AQvu2edymNFGMKAOtxV
-- **Prototipo en Figma:** [abrir los catorce flujos navegables](https://www.figma.com/proto/H65AQvu2edymNFGMKAOtxV/FixTrack?page-id=0%3A1&node-id=57-8157&starting-point-node-id=57%3A8157&scaling=min-zoom&content-scaling=fixed&show-proto-sidebar=1). La barra lateral permite elegir el flujo.
+- **Prototipo en Figma:** [abrir los quince flujos navegables](https://www.figma.com/proto/H65AQvu2edymNFGMKAOtxV/FixTrack?page-id=0%3A1&node-id=57-8157&starting-point-node-id=57%3A8157&scaling=min-zoom&content-scaling=fixed&show-proto-sidebar=1). La barra lateral permite elegir el flujo.
 
 **Videos del diseño.** Tres videos cortos muestran los recorridos sin tener que abrir el prototipo. Están en `design/prototype/videos/`:
 
@@ -1251,7 +1289,7 @@ Los 68 mockups y seis pantallas en modo oscuro también están en Figma como cap
 
 ## 4.8 Evaluación heurística
 
-Cada pantalla se revisó contra los principios de la sección 4.1, primero en el wireframe y después en el mockup. Cada problema se calificó con la escala de severidad de Nielsen: 0 (no es un problema), 1 (cosmético), 2 (menor), 3 (mayor) y 4 (catastrófico). Los de severidad 3 y 4 se corrigieron antes de cerrar el capítulo; en esta revisión también se corrigieron los de severidad 1 y 2. Los problemas 1 a 11 salieron de la revisión contra la sección 4.1, los 12 a 14 de la revisión del autor sobre los mockups, los 15 a 17 de la revisión de las pantallas de estados y celular contra el capítulo 3, los 18 a 26 de una primera revisión externa del informe, el prototipo y Figma, los 27 a 31 de una segunda, y los 32 a 34 de una última revisión del autor.
+Cada pantalla se revisó contra los principios de la sección 4.1, primero en el wireframe y después en el mockup. Cada problema se calificó con la escala de severidad de Nielsen: 0 (no es un problema), 1 (cosmético), 2 (menor), 3 (mayor) y 4 (catastrófico). Los de severidad 3 y 4 se corrigieron antes de cerrar el capítulo; en esta revisión también se corrigieron los de severidad 1 y 2. Los problemas 1 a 11 salieron de la revisión contra la sección 4.1, los 12 a 14 de la revisión del autor sobre los mockups, los 15 a 17 de la revisión de las pantallas de estados y celular contra el capítulo 3, los 18 a 26 de una primera revisión externa del informe, el prototipo y Figma, los 27 a 31 de una segunda, los 32 a 34 de una revisión del autor y los 35 a 37 de una última revisión externa contra las user stories.
 
 | # | Pantalla | Problema encontrado | Principio | Sev. | Corrección |
 |---|---|---|---|---|---|
@@ -1289,10 +1327,13 @@ Cada pantalla se revisó contra los principios de la sección 4.1, primero en el
 | 32 | A1, A2 (todas sus variantes) | El panel era un color plano y oscuro que pesaba más que el formulario, y el acceso para clientes se confundía con el de registro | H8, H6 | 1 | Panel claro de vidrio acanalado que se une con el lado del formulario, y recuadro propio para clientes |
 | 33 | Toda la aplicación | No había un modo para lugares con poca luz | H7 | 1 | Modo oscuro con selector junto al idioma y en Configuración (US40) |
 | 34 | L1 | La landing tenía otro estilo y otra paleta oscura que la aplicación, y la portada mostraba un recuadro vacío de video | H4, H2 | 2 | Mismo estilo y paleta, demostración animada en la portada y video aparte que se reproduce al tocarlo |
+| 35 | A5 Reingreso en diagnóstico | No se pedía el motivo de la decisión sobre la garantía, y las dos respuestas abrían la orden original, ya pagada y entregada | H1, trazabilidad (regla 1) | 3 | Campo obligatorio «Motivo de la decisión» y estados propios del reingreso (Figuras 130 a 133) |
+| 36 | A6, C3 | El presupuesto de un reingreso no explicaba al cliente por qué debía pagar | H2, H9 | 3 | El motivo va primero en el presupuesto del cliente y se agregó al escenario 3 de US39 (Figura 134) |
+| 37 | C3 vencido, C2 | «Volver al seguimiento» mostraba como «Pendiente» un presupuesto que acababa de verse «Vencido» | H4 | 2 | Estado «Vencido» en el seguimiento, sin el botón de reenvío (Figura 135) |
 
 *Tabla 4.8. Problemas encontrados en la evaluación heurística y su corrección.*
 
-**Contraste de los mockups.** Además de la revisión visual, se midió por código el contraste de cada texto de los 68 mockups contra su fondo, en modo claro y en modo oscuro, con la fórmula de WCAG. Todos los textos cumplen 4.5:1 (o 3:1 si son grandes). Las únicas excepciones son el separador decorativo del selector «ES | EN», las flechas de paginación deshabilitadas y las horas y el enlace de los mensajes en la imitación de WhatsApp (N1), que reproduce la interfaz de esa aplicación; WCAG no exige contraste a elementos decorativos ni deshabilitados.
+**Contraste de los mockups.** Además de la revisión visual, se midió por código el contraste de cada texto de los 68 mockups y de los cuatro estados de la sección 4.6.24 contra su fondo, en modo claro y en modo oscuro, con la fórmula de WCAG. Todos los textos cumplen 4.5:1 (o 3:1 si son grandes). Las únicas excepciones son el separador decorativo del selector «ES | EN», las flechas de paginación deshabilitadas y las horas y el enlace de los mensajes en la imitación de WhatsApp (N1), que reproduce la interfaz de esa aplicación; WCAG no exige contraste a elementos decorativos ni deshabilitados.
 
 **Limitación.** NN/g recomienda que la evaluación heurística la hagan varios evaluadores por separado, porque uno solo pasa por alto problemas (S57). Esta revisión la hicieron el autor y la IA que lo asiste, así que se complementa con las pruebas de usabilidad del prototipo (sección 4.7).
 
@@ -1313,9 +1354,9 @@ Cada pantalla se revisó contra los principios de la sección 4.1, primero en el
 | US11 | Registrar la entrega del equipo | 4.5.22, 4.5.24, 4.5.25, 4.5.28, 4.5.29, 4.5.36, 4.6.8 |
 | US12 | Registrar el diagnóstico | 4.5.17, 4.5.37 |
 | US13 | Crear presupuesto | 4.5.17, 4.5.37, 4.6.10 |
-| US14 | Aprobar presupuesto | 4.6.9, 4.6.10, 4.6.12, 4.6.13, 4.6.15 |
+| US14 | Aprobar presupuesto | 4.6.9, 4.6.10, 4.6.12, 4.6.13, 4.6.15, 4.6.24 |
 | US15 | Rechazar presupuesto | 4.5.28, 4.6.7, 4.6.11, 4.6.14 |
-| US16 | Consultar el estado con el código | 4.6.1, 4.6.3, 4.6.4, 4.6.5, 4.6.8, 4.6.13, 4.6.14 |
+| US16 | Consultar el estado con el código | 4.6.1, 4.6.3, 4.6.4, 4.6.5, 4.6.8, 4.6.13, 4.6.14, 4.6.24 |
 | US17 | Acceder al seguimiento con QR | 4.6.3 |
 | US18 | Recibir avisos por correo | 4.6.22 |
 | US19 | Ver el historial de estados | 4.5.22, 4.6.3, 4.6.4, 4.6.6, 4.6.7, 4.6.8 |
@@ -1328,7 +1369,7 @@ Cada pantalla se revisó contra los principios de la sección 4.1, primero en el
 | US26 | Crear presupuesto adicional | 4.5.21, 4.5.37 |
 | US27 | Reenviar el enlace de aprobación | 4.5.19, 4.6.4 |
 | US28 | Registrar una aprobación presencial | 4.5.19, 4.5.32 |
-| US29 | Emitir una nueva versión de un presupuesto vencido | 4.5.38, 4.6.15 |
+| US29 | Emitir una nueva versión de un presupuesto vencido | 4.5.38, 4.6.15, 4.6.24 |
 | US30 | Recibir avisos por WhatsApp | 4.6.21 |
 | US31 | Configurar el perfil y los plazos del taller | 4.5.39, 4.5.41 |
 | US32 | Ver la página pública del taller | 4.6.1, 4.6.2 |
@@ -1338,7 +1379,7 @@ Cada pantalla se revisó contra los principios de la sección 4.1, primero en el
 | US36 | Vincular una orden a mi cuenta | 4.6.18, 4.6.19, 4.6.20 |
 | US37 | Consultar la auditoría de una orden | 4.5.20, 4.5.34 |
 | US38 | Restablecer la contraseña | 4.5.4, 4.5.5 |
-| US39 | Registrar un reingreso por garantía | 4.5.25, 4.5.26, 4.5.27 |
+| US39 | Registrar un reingreso por garantía | 4.5.25, 4.5.26, 4.5.27, 4.6.24 |
 | US40 | Cambiar entre modo claro y oscuro | 4.4.1, 4.4.2, 4.5.40, 4.6.23 |
 
 *Tabla 4.9. Pantallas que cubren cada user story funcional.*

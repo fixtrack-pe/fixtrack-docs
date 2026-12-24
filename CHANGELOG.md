@@ -27,7 +27,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - US04 and US23 open in the browser language with Spanish as fallback; US19 shows the upcoming steps; US30 lists every WhatsApp notice promised by US06, US13, US25 and US33; the to-be journey map (figure 8) matches US18 and US30.
 - Chapter 1: cross-references to deployment, costs and Definition of Done now point to chapter 6.
 - Annex A: sources S7, S11, S12, S16, S17, S18, S24 and S54–S56, cited in chapters 2 and 3.
-- ES03 in the design: tracking by code or QR shows the quote as read-only or offers to resend the link; only the notice link can approve or reject (figures 105, 114 and 131).
+- ES03 in the design: tracking by code or QR shows the quote as read-only or offers to resend the link; only the notice link can approve or reject (figures 105, 114 and 137).
 - Design fixes from the external review: diagnosis cost, privacy notice and WhatsApp consent when creating an order (figures 38 and 43); order detail with only the actions each status allows (figures 46–75); acceptance of alternative or used parts before approving (figure 111); new order on mobile (figures 43–45); US05 and US06 state the WhatsApp consent and whether the diagnosis cost stops being charged separately on approval.
 - 19 new views that complete the order lifecycle and the customer account: received and in-diagnosis orders, withdrawal, return, abandonment, warranty return (US39), account deactivation, expired and rejected quotes, email verification, empty list, link confirmation code and shop not found; «Sigue tu reparación» on the landing page.
 - Sign-in, registration and password reset screens: light brand panel with a fluted glass background that blends into the form, larger form fields and a separate box for customers (figures 20–29).
@@ -37,3 +37,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Links to the public Figma file and its prototype in section 4.7, and three design videos recorded again with the new design: customer flow, shop flow, and light and dark mode (table 4.7).
 - Figma is now the only online link to the prototype; the web version stays in `design/prototype/`.
 - The web prototype now keeps the menu, the frame and the light or dark mode in sync when `index.html` is opened directly from the file system.
+- Warranty return: the technician records the reason for the decision, and the customer sees it in the quote when the warranty does not cover the fault (US39, scenario 3; figures 68, 69 and 130–134).
+- Tracking shows the quote as expired after its due date (figure 135).

@@ -1415,7 +1415,7 @@
     .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
     .form-panel .lang-toggle { position: static; }
   </style>
-<link rel="stylesheet" href="../assets/theme-dark.css"><script>{let t=window.name;try{t=parent.fxTheme||t}catch(e){}if(t==="fx-dark")document.documentElement.dataset.theme="dark"}</script></head>
+<style>.fx-reason{display:flex;flex-direction:column;gap:6px;margin:14px 0 4px}.fx-reason label{font-size:13px;font-weight:600;color:var(--fx-on-surface,#171D1B)}.fx-reason textarea{width:100%;box-sizing:border-box;min-height:76px;padding:12px;resize:none;border:1.5px solid var(--fx-outline,#6B7A76);border-radius:10px;background:var(--fx-surface-lowest,#FFF);font-family:inherit;font-size:14px;line-height:20px;color:var(--fx-on-surface,#171D1B)}.fx-reason textarea::placeholder{color:var(--fx-on-surface-variant,#3C4A46);opacity:1}.fx-reason span{font-size:12px;line-height:16px;color:var(--fx-on-surface-variant,#3C4A46)}</style><link rel="stylesheet" href="../assets/theme-dark.css"><script>{let t=window.name;try{t=parent.fxTheme||t}catch(e){}if(t==="fx-dark")document.documentElement.dataset.theme="dark"}</script></head>
 <body>
   <div class="app-shell">
     <!-- Left Navigation Rail -->
@@ -1558,7 +1558,7 @@
             </section>
 
             <!-- Card: Diagnóstico -->
-            <section class="card" aria-label="Diagnóstico"><div class="card-header"><h2 class="card-title">Diagnóstico</h2></div><p class="diagnosis-body">Revisa si es la misma falla. Si la garantía la cubre, la orden pasa a «En reparación» sin presupuesto. Si no, necesitas un presupuesto aprobado.</p><p class="quote-validity" style="margin:8px 0 0">Costo de diagnóstico: S/ 0.00, por garantía.</p></section>
+            <section class="card" aria-label="Diagnóstico"><div class="card-header"><h2 class="card-title">Diagnóstico</h2></div><p class="diagnosis-body">Revisa si es la misma falla. Si la garantía la cubre, la orden pasa a «En reparación» sin presupuesto. Si no, necesitas un presupuesto aprobado.</p><div class="fx-reason"><label for="motivo">Motivo de la decisión</label><textarea id="motivo" placeholder="Ejemplo: es la misma falla, o el equipo tiene golpes o humedad"></textarea><span>Obligatorio. Se guarda en el historial. Si la garantía no cubre la falla, el cliente también lo verá en su presupuesto.</span></div><p class="quote-validity" style="margin:8px 0 0">Costo de diagnóstico: S/ 0.00, por garantía.</p></section>
 
             <!-- Card: Presupuesto v1 -->
             <section class="card" aria-label="Presupuesto"><div class="card-header"><h2 class="card-title">Presupuesto</h2></div><p class="diagnosis-body">No hace falta mientras la garantía cubra la falla.</p></section>
@@ -1646,7 +1646,7 @@
 
 <style>.proto-hot{cursor:pointer!important;outline:2px dashed rgba(45,212,191,0);outline-offset:2px;transition:outline-color .2s}body.proto-hint .proto-hot{outline-color:rgba(45,212,191,.95)}#ptoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(340px,88vw);background:#0E1513;color:#DDE4E1;padding:14px 18px;border-radius:12px;font:500 14px/20px Inter,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:9999}#ptoast[hidden]{display:none}</style>
 <div id="ptoast" role="status" hidden></div>
-<script>{const tell=m=>parent.postMessage(m,'*');tell({page:location.pathname.split('/').pop().replace('.html','')});const M=[["Órdenes", "a3"], ["Nueva orden", "a41"], ["Configuración", "a7"], ["Personal", "a8l"], ["La garantía cubre la falla", "a5r"], ["No la cubre", "a6"], ["more_vert", "@"], ["Contactar por WhatsApp", "@Abriría el contacto del taller (teléfono o WhatsApp)."], ["Imprimir", "@"], ["Descargar", "@"], ["Cambiar", "@"]];const DLG=false;
+<script>{const tell=m=>parent.postMessage(m,'*');tell({page:location.pathname.split('/').pop().replace('.html','')});const M=[["Órdenes", "a3"], ["Nueva orden", "a41"], ["Configuración", "a7"], ["Personal", "a8l"], ["La garantía cubre la falla", "a5rg"], ["No la cubre", "a6g"], ["more_vert", "@"], ["Contactar por WhatsApp", "@Abriría el contacto del taller (teléfono o WhatsApp)."], ["Imprimir", "@"], ["Descargar", "@"], ["Cambiar", "@"]];const DLG=false;
 const toast=document.getElementById('ptoast');let tm;const say=t=>{toast.textContent=t;toast.hidden=false;clearTimeout(tm);tm=setTimeout(()=>toast.hidden=true,3500)};
 const own=e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();
 const SEL='a,button,[role=button],label,.btn,tr,[class*=nav-item],[class*=order-card],[class*=repair-card],[class*=item-card]';

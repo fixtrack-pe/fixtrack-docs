@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A5-movil – Detalle de orden móvil (Wireframe)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --wf-bg: #ffffff;
+      --wf-surface: #f5f5f5;
+      --wf-surface-alt: #ebebeb;
+      --wf-border: #bdbdbd;
+      --wf-border-strong: #424242;
+      --wf-text-primary: #1a1a1a;
+      --wf-text-secondary: #525252;
+      --wf-solid: #2b2b2b;
+      --wf-on-solid: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--wf-surface);
+      color: var(--wf-text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 390px;
+      min-height: 844px;
+      margin: 0 auto;
+      background-color: var(--wf-bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border-left: 1px solid var(--wf-border);
+      border-right: 1px solid var(--wf-border);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Top App Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 56px;
+      padding: 8px 12px;
+      background-color: var(--wf-bg);
+      border-bottom: 1.5px solid var(--wf-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--wf-text-primary);
+      cursor: pointer;
+    }
+
+    .top-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+      flex: 1;
+    }
+
+    .content {
+      padding: 16px 16px 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .order-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .device-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--wf-text-primary);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--wf-border-strong);
+      background-color: var(--wf-surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+    }
+
+    .card {
+      background-color: var(--wf-surface);
+      border: 1.5px solid var(--wf-border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--wf-text-primary);
+    }
+
+    .info-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--wf-text-primary);
+    }
+
+    .info-line.muted { color: var(--wf-text-secondary); }
+
+    .checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--wf-text-primary);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .photo-box {
+      height: 76px;
+      border-radius: 8px;
+      border: 1.5px dashed var(--wf-border-strong);
+      background-color: var(--wf-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      color: var(--wf-text-secondary);
+    }
+
+    .note-box {
+      font-size: 13px;
+      color: var(--wf-text-secondary);
+      background-color: var(--wf-bg);
+      border: 1px solid var(--wf-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .body-text {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--wf-text-secondary);
+    }
+
+    .quote-rows {
+      background-color: var(--wf-bg);
+      border: 1px solid var(--wf-border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quote-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--wf-text-primary);
+    }
+
+    .divider { height: 1px; background-color: var(--wf-border); }
+
+    .quote-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .timeline {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tl-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 5px;
+      border: 2px solid var(--wf-border-strong);
+      background-color: var(--wf-bg);
+      flex-shrink: 0;
+    }
+
+    .tl-item.is-current .tl-dot {
+      background-color: var(--wf-solid);
+      border-color: var(--wf-solid);
+    }
+
+    .tl-title { font-size: 13px; font-weight: 600; color: var(--wf-text-primary); }
+    .tl-meta { font-size: 12px; color: var(--wf-text-secondary); }
+
+    /* Fixed Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 390px;
+      padding: 12px 16px;
+      background-color: var(--wf-bg);
+      border-top: 1.5px solid var(--wf-border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0 12px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-filled {
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+      border: 1.5px solid var(--wf-solid);
+    }
+
+    .btn-outlined {
+      background-color: var(--wf-bg);
+      color: var(--wf-text-primary);
+      border: 1.5px solid var(--wf-border-strong);
+    }
+  </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.filter-chip{min-height:44px}</style>
+<style>.bottom-bar .btn{padding-left:8px!important;padding-right:8px!important;white-space:nowrap;font-size:14px}</style>
+</head>
+<body>
+  <div class="screen">
+    <header class="top-bar">
+      <button type="button" class="icon-btn" aria-label="Volver a órdenes">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <span class="top-code">7K2M-9QXA-C4RB1</span>
+      <button type="button" class="icon-btn" aria-label="Más opciones">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
+    </header>
+
+    <main class="content">
+      <section class="order-hero">
+        <h1 class="device-title">Samsung Galaxy A54</h1>
+        <span class="chip">
+          <span class="material-symbols-outlined" style="font-size: 16px;">hourglass_top</span>
+          Esperando aprobación
+        </span>
+      </section>
+
+      <section class="card" aria-label="Cliente">
+        <div class="card-header">
+          <h2 class="card-title">Cliente</h2>
+        </div>
+        <div class="info-line">
+          <span class="material-symbols-outlined" style="font-size: 18px;">person</span>
+          <strong>Lucía Torres</strong>
+        </div>
+        <div class="info-line muted">
+          <span class="material-symbols-outlined" style="font-size: 18px;">call</span>
+          <span>987 654 321</span>
+        </div>
+        <div class="info-line muted">
+          <span class="material-symbols-outlined" style="font-size: 18px;">mail</span>
+          <span>lucia.torres@ejemplo.pe</span>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Estado de ingreso">
+        <div class="card-header">
+          <h2 class="card-title">Estado de ingreso</h2>
+        </div>
+        <div class="checklist">
+          <span class="check-item">
+            <span class="material-symbols-outlined" style="font-size: 18px;">check_box</span>
+            Pantalla con rayones
+          </span>
+          <span class="check-item">
+            <span class="material-symbols-outlined" style="font-size: 18px;">check_box</span>
+            Sin chip
+          </span>
+          <span class="check-item">
+            <span class="material-symbols-outlined" style="font-size: 18px;">check_box</span>
+            Con funda
+          </span>
+        </div>
+        <p class="note-box" style="margin-bottom:10px"><strong>Falla reportada:</strong> No carga al conectar el cable y el puerto se siente flojo.</p>
+<div class="photo-grid">
+          <div class="photo-box"><span class="material-symbols-outlined">image</span><span>Foto 1</span></div>
+          <div class="photo-box"><span class="material-symbols-outlined">image</span><span>Foto 2</span></div>
+          <div class="photo-box"><span class="material-symbols-outlined">image</span><span>Foto 3</span></div>
+        </div>
+        <p class="note-box">
+          <strong>Nota:</strong> Equipo ingresa encendido. Cliente indica que dejó de cargar ayer.
+        </p>
+      </section>
+
+      <section class="card" aria-label="Diagnóstico">
+        <div class="card-header">
+          <h2 class="card-title">Diagnóstico</h2>
+        </div>
+        <p class="body-text">
+          El puerto de carga está dañado y no permite cargar el equipo. Se requiere reemplazo del módulo de carga y limpieza interna.
+        </p>
+      <p class="tl-meta" style="margin-top:8px">Costo de diagnóstico: S/ 30.00. No se cobra aparte si aprueba.</p></section>
+
+      <section class="card" aria-label="Presupuesto v1">
+        <div class="card-header">
+          <h2 class="card-title">Presupuesto v1</h2>
+          <span class="chip" style="padding: 3px 10px; font-size: 12px;">Pendiente</span>
+        </div>
+        <div class="quote-rows">
+          <div class="quote-row">
+            <span>Puerto de carga (Original)</span>
+            <span>S/ 120.00</span>
+          </div>
+          <div class="quote-row">
+            <span>Mano de obra</span>
+            <span>S/ 60.00</span>
+          </div>
+          <div class="divider"></div>
+          <div class="quote-total">
+            <span>Total</span>
+            <span>S/ 180.00</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Historial">
+        <div class="card-header">
+          <h2 class="card-title">Historial</h2>
+        </div>
+        <ul class="timeline">
+          <li class="tl-item is-current">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div>
+              <div class="tl-title">Esperando aprobación</div>
+              <div class="tl-meta">Jorge Huamán · 19 dic, 11:00 a. m.</div>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div>
+              <div class="tl-title">En diagnóstico</div>
+              <div class="tl-meta">Jorge Huamán · 18 dic, 2:30 p. m.</div>
+            </div>
+          </li>
+          <li class="tl-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div>
+              <div class="tl-title">Recibido</div>
+              <div class="tl-meta">Recepción · 18 dic, 10:15 a. m.</div>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <div class="bottom-bar" role="region" aria-label="Acciones de la orden">
+      <button type="button" class="btn btn-outlined">
+        <span class="material-symbols-outlined" style="font-size: 18px;">send</span>
+        Reenviar enlace
+      </button>
+      <button type="button" class="btn btn-filled">Registrar aprobación
+      </button>
+    </div>
+  </div>
+</body>
+</html>

@@ -45,6 +45,7 @@ body { margin: 0; }
 h1 { string-set: chapter content(); font-size: 20pt; color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 2mm; margin: 0 0 6mm; }
 h2 { font-size: 14pt; color: var(--primary); margin: 8mm 0 3mm; break-after: avoid; }
 h3 { font-size: 11.5pt; margin: 5mm 0 2mm; break-after: avoid; }
+.intro { break-inside: avoid; }
 /* Story cards: the heading, its metadata line and its user story stay with the scenarios table */
 h4 { font-size: 10.5pt; margin: 5mm 0 1.5mm; break-after: avoid; }
 h4 + p, h4 + p + p { break-after: avoid; margin: 1mm 0; }
@@ -56,7 +57,7 @@ blockquote p { margin: 0; }
 /* Tables never split a row; short tables stay on one page */
 table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 3mm 0 5mm; }
 th { background: var(--primary); color: #fff; text-align: left; padding: 2mm; }
-td { border-bottom: 1px solid var(--line); padding: 1.8mm 2mm; vertical-align: top; }
+td { border-bottom: 1px solid var(--line); padding: 1.7mm 2mm; vertical-align: top; }
 tr { break-inside: avoid; }
 thead { display: table-header-group; }
 
@@ -72,3 +73,9 @@ figcaption { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
 figure.diagram img, img { max-width: 100%; }
 figure.diagram img { max-height: 110mm; width: auto; }
 figure.diagram { margin: 4mm 0; text-align: center; break-inside: avoid; }
+figure.figure img[src*="-wireframe.png"], figure.figure img[src*="-mockup.png"] { max-width: 150mm; }
+/* Landing captures are split in parts, side by side, so they can use the full width */
+figure.figure img[src*="-l1-"] { max-width: 100% !important; max-height: 160mm; }
+/* Desktop captures: tuned so that a wireframe and its mockup leave less empty space */
+figure.figure img[src*="-wireframe.png"]:not([src*="-l1-"]), figure.figure img[src*="-mockup.png"]:not([src*="-l1-"]) { max-height: 95mm; }
+figure.figure { margin: 3mm 0; }

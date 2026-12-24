@@ -1,0 +1,684 @@
+<!DOCTYPE html><html lang="es-PE"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C4a-verificar – Verifica tu correo (Mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <style data-stitch-css-vh="3060103dd30179b1===
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--fx-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Top App Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      margin-left: -12px;
+      border: none;
+      background: transparent;
+      color: var(--fx-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .brand-monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--fx-on-surface);
+      flex: 1;
+    }
+
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 6px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle .is-active {
+      font-weight: 700;
+      color: var(--fx-primary);
+      text-decoration: underline;
+    }
+
+    .lang-toggle .sep {
+      color: var(--fx-outline-variant);
+    }
+
+    /* Main Content */
+    .content {
+      padding: 20px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 28px;
+      color: var(--fx-on-surface);
+      margin-bottom: 6px;
+    }
+
+    .page-header p {
+      font-size: 14px;
+      color: var(--fx-on-surface-variant);
+      line-height: 20px;
+    }
+
+    /* Form Card */
+    .card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fx-on-surface);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--fx-outline);
+      background-color: var(--fx-surface-lowest);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--fx-on-surface);
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--fx-primary);
+      border-width: 2px;
+    }
+
+    .input.has-icon {
+      padding-right: 48px;
+    }
+
+    .input::placeholder {
+      color: var(--fx-outline);
+    }
+
+    .toggle-visibility {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .field-helper {
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      line-height: 16px;
+    }
+
+    /* Terms Checkbox */
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .checkbox-touch {
+      min-width: 24px;
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .checkbox-touch input[type=&#34;checkbox&#34;] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--fx-primary);
+      cursor: pointer;
+    }
+
+    .checkbox-label {
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .checkbox-label span.link {
+      color: var(--fx-primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Buttons &amp; Links */
+    .btn-filled {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 24px;
+      border: 1.5px solid var(--fx-primary);
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 0 20px;
+    }
+
+    .verify-note {
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--fx-on-surface-variant);
+      text-align: center;
+    }
+
+    .btn-text-link {
+      min-height: 48px;
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fx-primary);
+      text-decoration: underline;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+  ">
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 884px;
+      background-color: var(--fx-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Top App Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      margin-left: -12px;
+      border: none;
+      background: transparent;
+      color: var(--fx-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .brand-monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--fx-on-surface);
+      flex: 1;
+    }
+
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 6px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle .is-active {
+      font-weight: 700;
+      color: var(--fx-primary);
+      text-decoration: underline;
+    }
+
+    .lang-toggle .sep {
+      color: var(--fx-outline-variant);
+    }
+
+    /* Main Content */
+    .content {
+      padding: 20px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 28px;
+      color: var(--fx-on-surface);
+      margin-bottom: 6px;
+    }
+
+    .page-header p {
+      font-size: 14px;
+      color: var(--fx-on-surface-variant);
+      line-height: 20px;
+    }
+
+    /* Form Card */
+    .card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fx-on-surface);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--fx-outline);
+      background-color: var(--fx-surface-lowest);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--fx-on-surface);
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--fx-primary);
+      border-width: 2px;
+    }
+
+    .input.has-icon {
+      padding-right: 48px;
+    }
+
+    .input::placeholder {
+      color: var(--fx-outline);
+    }
+
+    .toggle-visibility {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .field-helper {
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      line-height: 16px;
+    }
+
+    /* Terms Checkbox */
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .checkbox-touch {
+      min-width: 24px;
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .checkbox-touch input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--fx-primary);
+      cursor: pointer;
+    }
+
+    .checkbox-label {
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .checkbox-label span.link {
+      color: var(--fx-primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Buttons & Links */
+    .btn-filled {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 24px;
+      border: 1.5px solid var(--fx-primary);
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 0 20px;
+    }
+
+    .verify-note {
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--fx-on-surface-variant);
+      text-align: center;
+    }
+
+    .btn-text-link {
+      min-height: 48px;
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fx-primary);
+      text-decoration: underline;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+  </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}</style>
+<style>.fx-badge{width:72px;height:72px;border-radius:50%;background:var(--fx-primary-container,#2DD4BF);color:var(--fx-on-primary-container,#00201C);display:flex;align-items:center;justify-content:center;margin:8px auto 4px}.fx-c{text-align:center;font-size:15px;line-height:22px}.fx-code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.fx-code input{width:100%;height:56px;text-align:center;font:600 22px "JetBrains Mono",monospace;border:1.5px solid var(--fx-outline,#6C7A76);border-radius:10px;background:var(--fx-surface-lowest,#FFFFFF);color:inherit;padding:0}</style>
+<style>.top-bar .lang-toggle{margin-left:auto}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
+<link rel="stylesheet" href="../assets/theme-dark.css"><script>{let t=window.name;try{t=parent.fxTheme||t}catch(e){}if(t==="fx-dark")document.documentElement.dataset.theme="dark"}</script></head>
+<body>
+  <div class="screen">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <button type="button" class="icon-btn" aria-label="Volver">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <img src="../assets/fixtrack-logo-horizontal-light.svg" alt="FixTrack" style="height:28px;width:auto;display:block">
+      <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+        <span class="is-active">ES</span>
+        <span class="sep">|</span>
+        <span>EN</span>
+      </button></div>
+    </header>
+
+    <main class="content"><header class="page-header"><h1>Revisa tu correo</h1><p>Falta un paso para activar tu cuenta</p></header><section class="card" aria-label="Verificación"><div class="fx-badge"><span class="material-symbols-outlined" style="font-size: 36px;">mark_email_unread</span></div><p class="fx-c">Enviamos un enlace a <strong>lucia.torres@ejemplo.pe</strong>. Ábrelo en las próximas 24 horas para verificar tu cuenta.</p><button type="button" class="btn-filled">Ya abrí el enlace</button><p class="field-helper" style="text-align:center">¿No llegó? Revisa la carpeta de spam.</p></section><button type="button" class="btn-text-link">Reenviar el correo</button></main>
+
+    <footer class="footer">
+      Con la tecnología de FixTrack
+    </footer>
+  </div>
+
+
+
+<style>.proto-hot{cursor:pointer!important;outline:2px dashed rgba(45,212,191,0);outline-offset:2px;transition:outline-color .2s}body.proto-hint .proto-hot{outline-color:rgba(45,212,191,.95)}#ptoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(340px,88vw);background:#0E1513;color:#DDE4E1;padding:14px 18px;border-radius:12px;font:500 14px/20px Inter,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:9999}#ptoast[hidden]{display:none}</style>
+<div id="ptoast" role="status" hidden></div>
+<script>{const tell=m=>parent.postMessage(m,'*');tell({page:location.pathname.split('/').pop().replace('.html','')});const M=[["Ya abrí el enlace", "c4e"], ["Reenviar el correo", "@"], ["arrow_back", "c4a"]];const DLG=false;
+const toast=document.getElementById('ptoast');let tm;const say=t=>{toast.textContent=t;toast.hidden=false;clearTimeout(tm);tm=setTimeout(()=>toast.hidden=true,3500)};
+const own=e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();
+const SEL='a,button,[role=button],label,.btn,tr,[class*=nav-item],[class*=order-card],[class*=repair-card],[class*=item-card]';
+for(const [t,to] of M){
+ if(t==='~'){setTimeout(()=>location.href=to+'.html',1800);continue}
+ let c=[...document.querySelectorAll('body *')].filter(e=>own(e)===t&&!e.closest('script,style')&&(!e.closest('h1,h2')||e.closest('article,li')));
+ if(DLG&&c.length>1)c=[c[c.length-1]];
+ for(const e of c){const g=e.closest(SEL)||e.closest('article')||e.closest('[class*=card]')||e;if(g.dataset.h)continue;g.classList.add('proto-hot');g.dataset.h=t;
+  g.addEventListener('click',ev=>{if(g.disabled)return;ev.preventDefault();ev.stopPropagation();if(to[0]==='@')say(to.length>1?'En la app real: '+to.slice(1):'En la app real, este botón hace la acción sin cambiar de pantalla.');else location.href=to+'.html'})}
+}
+
+if(document.querySelector('link[href$="theme-dark.css"]')){const R=document.documentElement;
+ const set=d=>{window.name=d?'fx-dark':'fx-light';try{parent.fxTheme=window.name}catch(e){}tell({theme:window.name});R.dataset.theme=d?'dark':'light';
+  document.querySelectorAll('img[data-dark]').forEach(i=>{i.dataset.light=i.dataset.light||i.getAttribute('src');i.setAttribute('src',d?i.dataset.dark:i.dataset.light)});
+  document.querySelectorAll('img:not([data-dark])').forEach(i=>{const s=i.getAttribute('src')||'';const n=d?s.replace('auth-panel.webp','auth-panel-dark.webp').replace('horizontal-light','horizontal-dark'):s.replace('auth-panel-dark.webp','auth-panel.webp').replace('horizontal-dark','horizontal-light');if(n!==s)i.setAttribute('src',n)});
+  document.querySelectorAll('.theme-toggle').forEach(b=>{b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.firstElementChild.textContent=d?'light_mode':'dark_mode'})};
+ set(R.dataset.theme==='dark');
+ if(!DLG)document.querySelectorAll('.theme-toggle').forEach(b=>{b.classList.add('proto-hot');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();set(R.dataset.theme!=='dark')})});
+ const md=[...document.querySelectorAll('input[name=modo]')];md.forEach((r,i)=>{const c=r.closest('label');c.classList.add('proto-hot');c.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTimeout(()=>{r.checked=true;md.forEach(x=>x.closest('label').classList.toggle('is-selected',x===r));set(i===2||(i===0&&matchMedia('(prefers-color-scheme: dark)').matches))},0)})});
+}
+document.addEventListener('click',e=>{toast.hidden=true;const an=e.target.closest('a[href^="#"]');const go=an&&an.getAttribute('href').length>1&&document.querySelector(an.getAttribute('href'));if(go){e.preventDefault();go.scrollIntoView({behavior:'smooth'});return}if(!e.target.closest('.proto-hot,.fx-altc')){e.preventDefault();document.body.classList.add('proto-hint');setTimeout(()=>document.body.classList.remove('proto-hint'),900)}});
+document.addEventListener('submit',e=>e.preventDefault(),true);
+}</script>
+</body></html>

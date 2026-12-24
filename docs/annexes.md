@@ -2,7 +2,7 @@
 
 ## A Fuentes
 
-S1–S33 y los temas C1–C6 provienen de la investigación documental (lista completa en ese documento). S34–S53 se consultaron entre el 14 y el 16 de diciembre de 2026, y S54–S56 el 19 de diciembre de 2026.
+S1–S33 y los temas C1–C6 provienen de la investigación documental (lista completa en ese documento). S34–S53 se consultaron entre el 14 y el 16 de diciembre de 2026, S54–S56 el 19 de diciembre de 2026, S57–S62 el 20 de diciembre de 2026, y S63 el 23 de diciembre de 2026.
 
 | ID       | Fuente                                                                                                                                                                 |
 |----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -42,3 +42,10 @@ S1–S33 y los temas C1–C6 provienen de la investigación documental (lista co
 | S54      | Nielsen Norman Group — 7 Ways to Analyze a Customer-Journey Map (momentos de la verdad). nngroup.com                                                                   |
 | S55      | Victoria State Government — Future-state journey map (análisis de brechas). vic.gov.au/future-state-journey-map                                                        |
 | S56      | UXPressia — Moments of truth in customer journey mapping. uxpressia.com/blog/moments-of-truth-customer-journey                                                         |
+| S57      | Nielsen Norman Group — 10 Usability Heuristics for User Interface Design; How to Conduct a Heuristic Evaluation. nngroup.com                                          |
+| S58      | Ben Shneiderman — The Eight Golden Rules of Interface Design (Designing the User Interface, 6.ª ed.). cs.umd.edu/~ben/goldenrules.html                               |
+| S59      | Jon Yablonski — Laws of UX. lawsofux.com                                                                                                                             |
+| S60      | W3C — Web Content Accessibility Guidelines (WCAG) 2.2; What's New in WCAG 2.2. w3.org/WAI                                                                            |
+| S61      | Google — Material Design 3: layout, window size classes, spacing y touch targets. m3.material.io · developer.android.com                                              |
+| S62      | Google web.dev — Learn Forms: Design basics; Level Access — Designer tips for accessible forms. web.dev · levelaccess.com                                            |
+| S63      | Nielsen Norman Group — F-Shaped Pattern of Reading on the Web; Text Scanning Patterns: Eyetracking Evidence. nngroup.com |

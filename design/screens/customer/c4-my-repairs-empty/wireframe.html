@@ -1,0 +1,606 @@
+<!DOCTYPE html><html lang="es-PE"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C4b-vacio – Mis reparaciones sin órdenes (Wireframe)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <style data-stitch-css-vh="878a5e0f3f561e54===
+    :root {
+      --wf-bg: #ffffff;
+      --wf-surface: #f5f5f5;
+      --wf-surface-alt: #ebebeb;
+      --wf-border: #bdbdbd;
+      --wf-border-strong: #424242;
+      --wf-text-primary: #1a1a1a;
+      --wf-text-secondary: #525252;
+      --wf-text-muted: #757575;
+      --wf-solid: #2b2b2b;
+      --wf-on-solid: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--wf-bg);
+      color: var(--wf-text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--wf-bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* 1. Top App Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1.5px solid var(--wf-border);
+      background-color: var(--wf-bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .top-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 24px;
+      color: var(--wf-text-primary);
+    }
+
+    .avatar-btn {
+      min-width: 48px;
+      min-height: 48px;
+      margin-right: -6px;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--wf-surface-alt);
+      border: 1.5px solid var(--wf-border-strong);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--wf-text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Order Cards */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-card {
+      width: 100%;
+      text-align: left;
+      background-color: var(--wf-surface);
+      border: 1.5px solid var(--wf-border);
+      border-radius: 12px;
+      padding: 14px 12px 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .order-card:hover {
+      border-color: var(--wf-border-strong);
+    }
+
+    .order-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .order-device {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 22px;
+      color: var(--wf-text-primary);
+    }
+
+    .order-shop {
+      font-size: 13px;
+      color: var(--wf-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .order-shop .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .order-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--wf-border-strong);
+      background-color: var(--wf-bg);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+    }
+
+    .status-chip.is-solid {
+      background-color: var(--wf-solid);
+      border-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+    }
+
+    .status-chip .material-symbols-outlined {
+      font-size: 15px;
+    }
+
+    .order-updated {
+      font-size: 12px;
+      color: var(--wf-text-secondary);
+    }
+
+    .chevron {
+      color: var(--wf-text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* Link Order Section */
+    .link-section {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 0 18px;
+    }
+
+    .btn-filled {
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+      border: 1.5px solid var(--wf-solid);
+    }
+
+    .inline-link-card {
+      background-color: var(--wf-surface);
+      border: 1.5px dashed var(--wf-border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inline-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+    }
+
+    .inline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-mono {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--wf-border-strong);
+      background-color: var(--wf-bg);
+      font-family: &#39;JetBrains Mono&#39;, monospace;
+      font-size: 13px;
+      color: var(--wf-text-primary);
+      outline: none;
+    }
+
+    .input-mono::placeholder {
+      color: var(--wf-text-muted);
+    }
+
+    .btn-inline {
+      width: auto;
+      flex-shrink: 0;
+      padding: 0 16px;
+      border-radius: 12px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--wf-text-muted);
+      border-top: 1px solid var(--wf-surface-alt);
+    }
+  ">
+    :root {
+      --wf-bg: #ffffff;
+      --wf-surface: #f5f5f5;
+      --wf-surface-alt: #ebebeb;
+      --wf-border: #bdbdbd;
+      --wf-border-strong: #424242;
+      --wf-text-primary: #1a1a1a;
+      --wf-text-secondary: #525252;
+      --wf-text-muted: #757575;
+      --wf-solid: #2b2b2b;
+      --wf-on-solid: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--wf-bg);
+      color: var(--wf-text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 884px;
+      background-color: var(--wf-bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* 1. Top App Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1.5px solid var(--wf-border);
+      background-color: var(--wf-bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .top-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 24px;
+      color: var(--wf-text-primary);
+    }
+
+    .avatar-btn {
+      min-width: 48px;
+      min-height: 48px;
+      margin-right: -6px;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--wf-surface-alt);
+      border: 1.5px solid var(--wf-border-strong);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--wf-text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Order Cards */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-card {
+      width: 100%;
+      text-align: left;
+      background-color: var(--wf-surface);
+      border: 1.5px solid var(--wf-border);
+      border-radius: 12px;
+      padding: 14px 12px 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .order-card:hover {
+      border-color: var(--wf-border-strong);
+    }
+
+    .order-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .order-device {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 22px;
+      color: var(--wf-text-primary);
+    }
+
+    .order-shop {
+      font-size: 13px;
+      color: var(--wf-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .order-shop .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .order-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--wf-border-strong);
+      background-color: var(--wf-bg);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+    }
+
+    .status-chip.is-solid {
+      background-color: var(--wf-solid);
+      border-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+    }
+
+    .status-chip .material-symbols-outlined {
+      font-size: 15px;
+    }
+
+    .order-updated {
+      font-size: 12px;
+      color: var(--wf-text-secondary);
+    }
+
+    .chevron {
+      color: var(--wf-text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* Link Order Section */
+    .link-section {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 0 18px;
+    }
+
+    .btn-filled {
+      background-color: var(--wf-solid);
+      color: var(--wf-on-solid);
+      border: 1.5px solid var(--wf-solid);
+    }
+
+    .inline-link-card {
+      background-color: var(--wf-surface);
+      border: 1.5px dashed var(--wf-border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inline-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--wf-text-primary);
+    }
+
+    .inline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-mono {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--wf-border-strong);
+      background-color: var(--wf-bg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--wf-text-primary);
+      outline: none;
+    }
+
+    .input-mono::placeholder {
+      color: var(--wf-text-muted);
+    }
+
+    .btn-inline {
+      width: auto;
+      flex-shrink: 0;
+      padding: 0 16px;
+      border-radius: 12px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--wf-text-muted);
+      border-top: 1px solid var(--wf-surface-alt);
+    }
+  </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}</style>
+</head>
+<body>
+  <div class="screen">
+    <!-- 1. Top Bar -->
+    <header class="top-bar">
+      <h1 class="top-title">Mis reparaciones</h1>
+      <button type="button" class="avatar-btn" aria-label="Perfil de usuario">
+        <span class="avatar-circle">LT</span>
+      </button>
+    </header>
+
+    <main class="content">
+      <!-- 2. List of 3 order cards from different shops -->
+      <section aria-label="Sin órdenes" style="text-align:center;padding:24px 8px"><div style="width:72px;height:72px;border-radius:50%;background:#E2E2E2;display:flex;align-items:center;justify-content:center;margin:0 auto 16px"><span class="material-symbols-outlined" style="font-size: 36px;">smartphone</span></div><h2 style="font-size:20px;line-height:28px;margin:0 0 8px">Aún no tienes reparaciones</h2><p style="font-size:15px;line-height:22px;margin:0">Vincula una orden con el código de tu comprobante o del mensaje del taller. Te pediremos confirmar que es tuya.</p></section>
+
+      <!-- 3. Vincular una orden + inline field -->
+      <section class="link-section" aria-label="Vincular una orden">
+        
+
+        <div class="inline-link-card">
+          <label for="link-code" class="inline-label">Código de seguimiento</label>
+          <div class="inline-row">
+            <input id="link-code" type="text" class="input-mono" value="7K2M-9QXA-C4RB1">
+            <button type="button" class="btn btn-filled btn-inline">Vincular</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Con la tecnología de FixTrack
+    </footer>
+  </div>
+
+
+</body></html>

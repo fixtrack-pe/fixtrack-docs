@@ -76,10 +76,21 @@ function toFigures(html) {
   });
 }
 
+// A level-3 heading never ends a page alone: it is wrapped with what introduces the section.
+// Screens: heading, "User stories" line and first paragraph. Epics: heading and first story card.
+function keepIntro(html) {
+  const P = '<p>(?:(?!</p>)[\\s\\S])*</p>\\s*';
+  const H3 = '<h3[^>]*>(?:(?!</h3>)[\\s\\S])*</h3>\\s*';
+  const H4 = '<h4[^>]*>(?:(?!</h4>)[\\s\\S])*</h4>\\s*';
+  const screen = `${H3}<p><strong>User stories:</strong>(?:(?!</p>)[\\s\\S])*</p>\\s*${P}`;
+  const epic = `${H3}${H4}${P}${P}`;
+  return html.replace(new RegExp(`${screen}|${epic}`, 'g'), (intro) => `<div class="intro">${intro}</div>\n`);
+}
+
 const chapters = config.chapters.map((file) => {
   const text = readFileSync(join(ROOT, 'docs', file), 'utf8');
   // Images in docs/ point to ../assets/...; the HTML lives in build/, which is also one level down.
-  return `<section class="chapter">\n${toFigures(md.render(text))}</section>`;
+  return `<section class="chapter">\n${keepIntro(toFigures(md.render(text)))}</section>`;
 });
 
 // ---------- Table of contents (with page numbers via Paged.js target-counter) ----------
@@ -121,7 +132,7 @@ if (release) {
 } else {
   pdfPath = join(BUILD, `${config.fileName}_preview.pdf`);
 }
-run('pagedjs-cli', [htmlPath, '-o', pdfPath]);
+run('pagedjs-cli', [htmlPath, '-o', pdfPath, '--additional-script', join(HERE, 'repeat-headers.js')]);
 
 console.log(`\nPDF listo: ${relative(ROOT, pdfPath)}`);
 if (release) {

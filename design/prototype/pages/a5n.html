@@ -1510,7 +1510,7 @@ Registrar aprobación</button>
               <span class="material-symbols-outlined">more_vert</span>
             </button>
 
-            <div class="fx-menu"><button type="button" class="fx-mi"><b>Regenerar código</b><span>Invalida el código y el QR actuales</span></button><button type="button" class="fx-mi"><b>Ver auditoría</b><span>Quién hizo cada cambio y cuándo</span></button><button type="button" class="fx-mi"><b>Copiar enlace de seguimiento</b><span>Para enviarlo por otro medio</span></button></div><div id="overflowMenu" class="overflow-menu" role="menu">
+            <div class="fx-menu"><button type="button" class="fx-mi"><b>Corregir datos del cliente</b><span>Nombre, teléfono o correo</span></button><button type="button" class="fx-mi"><b>Regenerar código</b><span>Invalida el código y el QR actuales</span></button><button type="button" class="fx-mi"><b>Ver auditoría</b><span>Quién hizo cada cambio y cuándo</span></button><button type="button" class="fx-mi"><b>Copiar enlace de seguimiento</b><span>Para enviarlo por otro medio</span></button></div><div id="overflowMenu" class="overflow-menu" role="menu">
               <button type="button" class="menu-item" role="menuitem">
                 <span class="material-symbols-outlined" style="font-size: 18px;">refresh</span>
                 Regenerar código
@@ -1713,7 +1713,7 @@ Registrar aprobación</button>
 
 <style>.proto-hot{cursor:pointer!important;outline:2px dashed rgba(45,212,191,0);outline-offset:2px;transition:outline-color .2s}body.proto-hint .proto-hot{outline-color:rgba(45,212,191,.95)}#ptoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(340px,88vw);background:#0E1513;color:#DDE4E1;padding:14px 18px;border-radius:12px;font:500 14px/20px Inter,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:9999}#ptoast[hidden]{display:none}</style>
 <div id="ptoast" role="status" hidden></div>
-<script>{const tell=m=>parent.postMessage(m,'*');tell({page:location.pathname.split('/').pop().replace('.html','')});const M=[["Órdenes", "a3"], ["Nueva orden", "a41"], ["Configuración", "a7"], ["Personal", "a8l"], ["Registrar aprobación", "a5d3"], ["Reenviar enlace", "@"], ["more_vert", "a5"], ["Regenerar código", "a5d4"], ["Ver auditoría", "a5d5"], ["Copiar enlace de seguimiento", "@"]];const DLG=false;
+<script>{const tell=m=>parent.postMessage(m,'*');tell({page:location.pathname.split('/').pop().replace('.html','')});const M=[["Órdenes", "a3"], ["Nueva orden", "a41"], ["Configuración", "a7"], ["Personal", "a8l"], ["Registrar aprobación", "a5d3"], ["Reenviar enlace", "@"], ["more_vert", "a5"], ["Regenerar código", "a5d4"], ["Ver auditoría", "a5d5"], ["Copiar enlace de seguimiento", "@"], ["Corregir datos del cliente", "a5d10"]];const DLG=false;
 const toast=document.getElementById('ptoast');let tm;const say=t=>{toast.textContent=t;toast.hidden=false;clearTimeout(tm);tm=setTimeout(()=>toast.hidden=true,3500)};
 const own=e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();
 const SEL='a,button,[role=button],label,.btn,tr,[class*=nav-item],[class*=order-card],[class*=repair-card],[class*=item-card]';

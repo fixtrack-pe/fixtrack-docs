@@ -43,8 +43,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - PDF export: table headers repeat on every page, screen headings stay with their text, landing captures are split in parts (figures 17–19, 128 and 129), and each wireframe fits with its mockup.
 - Prototype: the back arrow of the warranty quote no longer opens a shop screen.
 - Chapter 5, Software Design: event storming with 41 domain events, the seven bounded contexts and their integration patterns, C4 diagrams (context, containers, components and a dynamic view), layers and repository structure, class diagrams, PostgreSQL data model with one schema per context, API design, multi-tenant isolation, security, architecture decisions and how the design was checked (figures 150–189, tables 5.1–5.16).
-- `diagrams/`: C4 model in Structurizr, class diagram of each bounded context, and the database schema (29 tables) with 107 tests and a check that removes 40 protections one by one.
-- `diagrams/model/`: domain events, classes and traceability as data, with 35 tests that compare them with the report, the database and the C4 model.
+- `diagrams/`: C4 model in Structurizr, class diagram of each bounded context, and the database schema (29 tables) with 91 tests that name the stories they check.
 - Annex B: traceability of the 88 stories to components, classes, tables and tests. Annex A: sources S64–S80.
 - US41 Change password (FT-100, EP05, 2 SP, sprint 7); totals updated to 88 stories and 234 SP.
 - Seven new screens (section 4.6.25, figures 136–147): customer sign-in, account menus, staff invitation, correcting the contact data of a customer, registering a pickup call and changing the password. The Figma file and the prototype have 75 views. The heuristic evaluation adds findings 38–49 (table 4.8).

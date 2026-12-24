@@ -26,8 +26,7 @@ fixtrack-docs/
 ├─ diagrams/
 │  ├─ structurizr/      C4 model (workspace.dsl)
 │  ├─ classes/          Class diagram of each bounded context
-│  ├─ database/         PostgreSQL schema and its tests
-│  └─ model/            Events, classes and traceability as data, with their tests
+│  └─ database/         PostgreSQL schema and its tests
 ├─ tools/export/        Markdown → PDF export (template, stylesheet, script)
 ├─ exports/             Exported PDF versions (read-only history)
 ├─ CHANGELOG.md
@@ -44,7 +43,7 @@ npm run export                   # working copy  -> build/FixTrack_Informe_previ
 npm run export -- --release 1.0  # new version   -> exports/FixTrack_Informe_v1.0.pdf
 ```
 
-Chapter 5 can be checked against its sources: [diagrams/README.md](diagrams/README.md) explains how to open the C4 model and run the checks.
+Chapter 5 can be checked against its sources: [diagrams/README.md](diagrams/README.md) explains how to open the C4 model and run the database tests.
 
 The table of contents is generated from the chapter headings (levels 1 to 3), with page numbers. Figures are written as an image alone in its paragraph followed by an italic caption that starts with "Figura", for example `*Figura 1. Análisis 5W2H de la problemática.*`; the export turns them into numbered figures and builds the list of figures (Índice de figuras). A released version is never overwritten; after exporting it, add its row to `exports/README.md` and its entry to `CHANGELOG.md`.
 

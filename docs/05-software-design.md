@@ -669,12 +669,14 @@ El diseño se comprobó antes de programar, para no trasladar errores al código
 
 | Qué se comprobó | Cómo | Resultado |
 |---|---|---|
-| Que la base de datos cumple las stories | 107 pruebas en un PostgreSQL 16 real, cada una ligada a su story (`diagrams/database/test_schema.py`) | Todas aprobadas |
-| Que las pruebas detectan errores | Se quitaron 40 protecciones del esquema, una por una | Las pruebas fallaron en los 40 casos |
-| Que los eventos siguen los ciclos de vida | 17 pruebas contra las Figuras 9 y 10, con 20 000 órdenes simuladas (`diagrams/model/test_events.py`) | Todas aprobadas |
-| Que los diagramas coinciden entre sí | 18 pruebas que comparan eventos, clases, columnas, estados y relaciones (`diagrams/model/test_consistency.py`) | Sin diferencias |
+| Que la base de datos cumple las stories | 91 pruebas, 107 casos en total, en un PostgreSQL 16 real, cada una ligada a su story (`diagrams/database/test_schema.py`) | Todas aprobadas |
+| Que las pruebas detectan errores | Se quitaron 40 protecciones del esquema, una por una* | Las pruebas fallaron en los 40 casos |
+| Que los eventos siguen los ciclos de vida | 17 comprobaciones contra las Figuras 9 y 10, con 20 000 órdenes simuladas* | Todas aprobadas |
+| Que los diagramas coinciden entre sí | Comparación automática de eventos, clases, columnas, estados y relaciones* | Sin diferencias |
 | Que ninguna story queda fuera | Cada una de las 88 tiene un componente asignado (Anexo B) | 63 tienen además una prueba en la base de datos |
 
 *Tabla 5.16. Comprobación del diseño.*
+
+Las comprobaciones con asterisco (*) se hicieron una sola vez, al terminar el diseño, y sus scripts no están en el repositorio. Las de la base de datos sí se conservan, porque serán la base de las pruebas de integración del API.
 
 **Lo que no cubre.** Todavía no hay código. Las reglas que viven en C#, como los permisos por rol, los límites por IP y el cálculo del cobro, se probarán al programar cada story. Las 25 stories sin prueba en la base de datos son de interfaz, infraestructura o proceso, o dependen de ese código.

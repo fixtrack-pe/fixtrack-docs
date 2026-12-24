@@ -51,6 +51,10 @@ md.renderer.rules.fence = (tokens, idx, options, env, self) => {
   return `<figure class="diagram"><img src="${svg}" alt="Diagrama"></figure>`;
 };
 
+// Code names may break after a dot, slash or underscore and between words, never in the middle of a word.
+md.renderer.rules.code_inline = (tokens, idx) =>
+  `<code>${escapeHtml(tokens[idx].content).replace(/([._/])(?=\w)|([a-z])(?=[A-Z])/g, '$&<wbr>')}</code>`;
+
 function renderMermaid(source) {
   const hash = createHash('sha1').update(source).digest('hex').slice(0, 12);
   const input = join(BUILD, 'mermaid', `${hash}.mmd`);

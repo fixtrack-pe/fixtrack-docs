@@ -19,7 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - PDF export: Mermaid diagrams with a «Figura» caption are numbered and listed in the list of figures; story cards keep their heading, metadata and table together.
 - Chapter 4, Product Design (outline): style guide, information architecture, landing page, web app for the shop and for the customer, and navigable prototype. Software Design and Implementation & Delivery move to chapters 5 and 6.
 - Chapter 4, section 4.1: design principles and standards applied (Nielsen heuristics, Shneiderman golden rules, Laws of UX, WCAG 2.2 AA, Material Design 3, form guidelines, project rules and reading patterns); section 4.8 for the heuristic evaluation; sources S57–S63.
-- Chapter 4, sections 4.2–4.8: style guide, information architecture (figure 16), wireframes and mockups of the 68 views of the landing page, shop app and customer views, including loading, empty, error and success states, the order detail dialogs and actions menu, password reset and mobile versions (figures 17–123), user flows (figures 130 and 131), heuristic evaluation with 34 findings fixed and a story coverage table (table 4.9); design system in `design/DESIGN.md`, screen HTML in `design/screens/`, grouped by landing, shop and customer with one folder per screen (from the Stitch export in `design/stitch-export.zip`, with the real logo and product screenshots added) and a navigable prototype of the customer and shop flows in `design/prototype/`; the 68 mockups and a clickable prototype with fourteen flows are also in a Figma file linked from section 4.7.
+- Chapter 4, sections 4.2–4.8: style guide, information architecture (figure 16), wireframes and mockups of the 68 views of the landing page, shop app and customer views, including loading, empty, error and success states, the order detail dialogs and actions menu, password reset and mobile versions (figures 17–123), user flows (figures 148 and 149), heuristic evaluation with 34 findings fixed and a story coverage table (table 4.9); design system in `design/DESIGN.md`, screen HTML in `design/screens/`, grouped by landing, shop and customer with one folder per screen (from the Stitch export in `design/stitch-export.zip`, with the real logo and product screenshots added) and a navigable prototype of the customer and shop flows in `design/prototype/`; the 68 mockups and a clickable prototype with fourteen flows are also in a Figma file linked from section 4.7.
 - PDF export: wireframe and mockup figures are limited to 150 mm wide so two fit on a page.
 - US38 Reset password (FT-97, EP05, 2 SP, sprint 7), found while designing the sign-in screen.
 - US39 Register warranty return (FT-98, EP02, 3 SP, sprint 8); chapter 1 and chapter 3 totals updated to 86 stories and 230 SP.
@@ -27,7 +27,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - US04 and US23 open in the browser language with Spanish as fallback; US19 shows the upcoming steps; US30 lists every WhatsApp notice promised by US06, US13, US25 and US33; the to-be journey map (figure 8) matches US18 and US30.
 - Chapter 1: cross-references to deployment, costs and Definition of Done now point to chapter 6.
 - Annex A: sources S7, S11, S12, S16, S17, S18, S24 and S54–S56, cited in chapters 2 and 3.
-- ES03 in the design: tracking by code or QR shows the quote as read-only or offers to resend the link; only the notice link can approve or reject (figures 105, 114 and 137).
+- ES03 in the design: tracking by code or QR shows the quote as read-only or offers to resend the link; only the notice link can approve or reject (figures 105, 114 and 149).
 - Design fixes from the external review: diagnosis cost, privacy notice and WhatsApp consent when creating an order (figures 38 and 43); order detail with only the actions each status allows (figures 46–75); acceptance of alternative or used parts before approving (figure 111); new order on mobile (figures 43–45); US05 and US06 state the WhatsApp consent and whether the diagnosis cost stops being charged separately on approval.
 - 19 new views that complete the order lifecycle and the customer account: received and in-diagnosis orders, withdrawal, return, abandonment, warranty return (US39), account deactivation, expired and rejected quotes, email verification, empty list, link confirmation code and shop not found; «Sigue tu reparación» on the landing page.
 - Sign-in, registration and password reset screens: light brand panel with a fluted glass background that blends into the form, larger form fields and a separate box for customers (figures 20–29).
@@ -42,3 +42,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Tracking code can be entered on the landing page or on the shop public page (sections 4.3 and 4.6.1, figure 16).
 - PDF export: table headers repeat on every page, screen headings stay with their text, landing captures are split in parts (figures 17–19, 128 and 129), and each wireframe fits with its mockup.
 - Prototype: the back arrow of the warranty quote no longer opens a shop screen.
+- Chapter 5, Software Design: event storming with 41 domain events, the seven bounded contexts and their integration patterns, C4 diagrams (context, containers, components and a dynamic view), layers and repository structure, class diagrams, PostgreSQL data model with one schema per context, API design, multi-tenant isolation, security, architecture decisions and how the design was checked (figures 150–189, tables 5.1–5.16).
+- `diagrams/`: C4 model in Structurizr, class diagram of each bounded context, and the database schema (29 tables) with 107 tests and a check that removes 40 protections one by one.
+- `diagrams/model/`: domain events, classes and traceability as data, with 35 tests that compare them with the report, the database and the C4 model.
+- Annex B: traceability of the 88 stories to components, classes, tables and tests. Annex A: sources S64–S80.
+- US41 Change password (FT-100, EP05, 2 SP, sprint 7); totals updated to 88 stories and 234 SP.
+- Seven new screens (section 4.6.25, figures 136–147): customer sign-in, account menus, staff invitation, correcting the contact data of a customer, registering a pickup call and changing the password. The Figma file and the prototype have 75 views. The heuristic evaluation adds findings 38–49 (table 4.8).
+
+### Changed
+
+- Quote lifecycle (figure 10): new Draft status; a sent quote cannot be edited, only replaced by a new version (US13, US29).
+- Order lifecycle (figure 9): when an additional quote is not approved or expires, the repair continues with what was already approved (US26, TS19).
+- US25: a registered phone call counts as a pickup notice, so customers without email or WhatsApp also reach the two notices.
+- US05: correcting the contact data of a customer cancels the pending approval links and sends new ones.
+- US21, US22, US36 and US38: session, invitation, code and reset link lifetimes set according to OWASP ASVS 5.0.
+- US30: WhatsApp notices are sent from a FixTrack number shared by all shops; “STOP” applies to all of them.
+- Two ASVS level 2 requirements are recorded as accepted risks in section 5.11.3: second factor (6.3.3) and the list of open sessions (7.5.2).
+- PDF export: names in code style break between words, and chapter 5 diagrams can use almost the whole page.

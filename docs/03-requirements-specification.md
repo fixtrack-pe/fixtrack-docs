@@ -287,7 +287,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 |---|---|---|---|
 | 1 | la orden está en «Entregado» y su garantía está vigente | registro el reingreso con la falla reportada | el sistema crea una orden nueva en «Recibido», vinculada a la original y con costo de diagnóstico cero |
 | 2 | la orden es un reingreso y está en «En diagnóstico» | el técnico confirma que la garantía cubre la falla | la orden pasa a «En reparación» sin presupuesto y el motivo queda en el historial |
-| 3 | la orden es un reingreso y está en «En diagnóstico» | el técnico registra con su motivo que la garantía no cubre la falla | la reparación sigue el flujo normal y requiere un presupuesto aprobado |
+| 3 | la orden es un reingreso y está en «En diagnóstico» | el técnico registra con su motivo que la garantía no cubre la falla | la reparación sigue el flujo normal, requiere un presupuesto aprobado y el cliente ve el motivo en su presupuesto |
 | 4 | la garantía ya venció | intento registrar el reingreso | el sistema lo rechaza y ofrece crear una orden normal |
 
 ### 3.4.3 EP03 · Quotes & Approvals

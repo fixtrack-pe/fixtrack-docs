@@ -1,0 +1,817 @@
+<!DOCTYPE html><html lang="es-PE"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A7-clave – Cambiar mi contraseña (Mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <style data-stitch-css-vh="569b4bd5127ed2db===
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-container: #E9EFEC;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .material-symbols-outlined.filled {
+      font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 500, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+    }
+
+    .app-shell {
+      width: 1440px;
+      min-height: 1024px;
+      margin: 0 auto;
+      display: flex;
+      background-color: var(--fx-surface);
+    }
+
+    .nav-rail {
+      width: 104px;
+      flex-shrink: 0;
+      background-color: var(--fx-surface-container);
+      border-right: 1px solid var(--fx-outline-variant);
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .shop-monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rail-items { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+
+    .rail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 56px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .rail-icon-pill {
+      width: 56px;
+      height: 32px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rail-item.is-selected { color: var(--fx-on-surface); font-weight: 700; }
+
+    .rail-item.is-selected .rail-icon-pill {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+    }
+
+    .main-wrapper { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    .top-bar {
+      height: 64px;
+      padding: 8px 32px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 460px;
+      height: 44px;
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      border-radius: 22px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--fx-on-surface);
+      width: 100%;
+    }
+
+    .search-box input::placeholder { color: var(--fx-on-surface-variant); }
+
+    .top-bar-right { display: flex; align-items: center; gap: 16px; }
+
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle .is-active {
+      font-weight: 700;
+      color: var(--fx-primary);
+      text-decoration: underline;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 12px 4px 4px;
+      border-radius: 24px;
+      border: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface-low);
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .user-name { font-size: 13px; font-weight: 600; color: var(--fx-on-surface); }
+
+    .main-content {
+      padding: 28px 32px 48px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 36px;
+      color: var(--fx-on-surface);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      padding: 0 20px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .tab-btn.is-selected {
+      font-weight: 700;
+      color: var(--fx-primary);
+      border-bottom-color: var(--fx-primary);
+    }
+
+    .card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--fx-on-surface);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+    }
+
+    .radio-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--fx-outline);
+      background-color: var(--fx-surface-lowest);
+      cursor: pointer;
+    }
+
+    .radio-card.is-selected {
+      border: 2px solid var(--fx-primary);
+      background-color: rgba(45, 212, 191, 0.14);
+    }
+
+    .radio-card input[type=&#34;radio&#34;] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--fx-primary);
+      flex-shrink: 0;
+    }
+
+    .radio-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fx-on-surface);
+    }
+
+    .radio-sub {
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .helper-text {
+      font-size: 13px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .actions-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-filled {
+      min-height: 48px;
+      padding: 0 28px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  ">
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-container: #E9EFEC;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+
+    .app-shell {
+      width: 1440px;
+      min-height: 1024px;
+      margin: 0 auto;
+      display: flex;
+      background-color: var(--fx-surface);
+    }
+
+    .nav-rail {
+      width: 104px;
+      flex-shrink: 0;
+      background-color: var(--fx-surface-container);
+      border-right: 1px solid var(--fx-outline-variant);
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 1024px;
+    }
+
+    .shop-monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rail-items { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+
+    .rail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 56px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .rail-icon-pill {
+      width: 56px;
+      height: 32px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rail-item.is-selected { color: var(--fx-on-surface); font-weight: 700; }
+
+    .rail-item.is-selected .rail-icon-pill {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+    }
+
+    .main-wrapper { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    .top-bar {
+      height: 64px;
+      padding: 8px 32px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 460px;
+      height: 44px;
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      border-radius: 22px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--fx-on-surface);
+      width: 100%;
+    }
+
+    .search-box input::placeholder { color: var(--fx-on-surface-variant); }
+
+    .top-bar-right { display: flex; align-items: center; gap: 16px; }
+
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle .is-active {
+      font-weight: 700;
+      color: var(--fx-primary);
+      text-decoration: underline;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 12px 4px 4px;
+      border-radius: 24px;
+      border: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface-low);
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .user-name { font-size: 13px; font-weight: 600; color: var(--fx-on-surface); }
+
+    .main-content {
+      padding: 28px 32px 48px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 36px;
+      color: var(--fx-on-surface);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      padding: 0 20px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .tab-btn.is-selected {
+      font-weight: 700;
+      color: var(--fx-primary);
+      border-bottom-color: var(--fx-primary);
+    }
+
+    .card {
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--fx-on-surface);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+    }
+
+    .radio-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--fx-outline);
+      background-color: var(--fx-surface-lowest);
+      cursor: pointer;
+    }
+
+    .radio-card.is-selected {
+      border: 2px solid var(--fx-primary);
+      background-color: rgba(45, 212, 191, 0.14);
+    }
+
+    .radio-card input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--fx-primary);
+      flex-shrink: 0;
+    }
+
+    .radio-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fx-on-surface);
+    }
+
+    .radio-sub {
+      font-size: 12px;
+      color: var(--fx-on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .helper-text {
+      font-size: 13px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .actions-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-filled {
+      min-height: 48px;
+      padding: 0 28px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
+<style>    .modal-scrim { position: absolute; inset: 0; background-color: rgba(23, 29, 27, 0.48); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 30; }
+    .dialog { width: 520px; background-color: var(--fx-surface-lowest); border: 1px solid var(--fx-outline-variant); border-radius: 16px; box-shadow: 0 20px 48px rgba(0, 32, 28, 0.18); display: flex; flex-direction: column; overflow: hidden; }
+    .dialog-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--fx-outline-variant); display: flex; align-items: center; justify-content: space-between; }
+    .dialog-title { font-size: 20px; font-weight: 700; }
+    .icon-close { min-width: 40px; min-height: 40px; border: none; background: transparent; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--fx-on-surface-variant); }
+    .dialog-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .summary-box { background-color: var(--fx-surface-low); border: 1px solid var(--fx-outline-variant); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 14px; }
+    .summary-label { color: var(--fx-on-surface-variant); }
+    .summary-value { font-weight: 600; color: var(--fx-on-surface); }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 13px; font-weight: 600; color: var(--fx-on-surface); }
+    .input { width: 100%; min-height: 48px; padding: 0 12px; border: 1.5px solid var(--fx-outline); border-radius: 10px; background-color: var(--fx-surface-lowest); font-family: inherit; font-size: 14px; color: var(--fx-on-surface); }
+    .helper-text { font-size: 12px; color: var(--fx-on-surface-variant); }
+    .checkbox-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--fx-outline-variant); border-radius: 10px; background-color: var(--fx-surface-low); font-size: 14px; font-weight: 500; cursor: pointer; }
+    .checkbox-row input { width: 18px; height: 18px; accent-color: var(--fx-primary); }
+    .dialog-footer { padding: 16px 24px 20px; border-top: 1px solid var(--fx-outline-variant); display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+    .btn { min-height: 48px; padding: 0 24px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+    .btn-outlined { background-color: var(--fx-surface-lowest); color: var(--fx-primary); border: 1.5px solid var(--fx-outline); }
+    .btn-filled { background-color: var(--fx-primary); color: var(--fx-on-primary); border: none; }</style><style>.modal-scrim{min-height:1024px}</style></head>
+<body>
+  <div class="app-shell">
+    <aside class="nav-rail" aria-label="Navegación principal">
+      <div class="shop-monogram" aria-label="Taller Electro Lima">TE</div>
+
+      <nav class="rail-items">
+        <button type="button" class="rail-item">
+          <span class="rail-icon-pill">
+            <span class="material-symbols-outlined">assignment</span>
+          </span>
+          <span>Órdenes</span>
+        </button>
+        <button type="button" class="rail-item">
+          <span class="rail-icon-pill">
+            <span class="material-symbols-outlined">add_circle</span>
+          </span>
+          <span>Nueva orden</span>
+        </button>
+        <button type="button" class="rail-item is-selected" aria-current="page">
+          <span class="rail-icon-pill">
+            <span class="material-symbols-outlined filled">settings</span>
+          </span>
+          <span>Configuración</span>
+        </button>
+        <button type="button" class="rail-item">
+          <span class="rail-icon-pill">
+            <span class="material-symbols-outlined">badge</span>
+          </span>
+          <span>Personal</span>
+        </button>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div class="search-box">
+          <span class="material-symbols-outlined">search</span>
+          <input type="search" placeholder="Buscar por código, cliente o teléfono" aria-label="Buscar por código, cliente o teléfono">
+        </div>
+
+        <div class="top-bar-right">
+          <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+            <span class="is-active">ES</span>
+            <span>|</span>
+            <span>EN</span>
+          </button></div>
+
+          <div class="user-chip">
+            <div class="avatar-circle" aria-hidden="true">JH</div>
+            <span class="user-name">Jorge Huamán</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <h1 class="page-title">Configuración</h1>
+
+        <div class="tabs" role="tablist" aria-label="Secciones de configuración">
+          <button type="button" class="tab-btn" role="tab" aria-selected="false">Perfil del taller</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false">Plazos y avisos</button>
+          <button type="button" class="tab-btn is-selected" role="tab" aria-selected="true">Idioma y apariencia</button>
+        </div>
+
+        <section class="card" aria-label="Idioma de la interfaz">
+          <h2 class="card-title">Idioma</h2>
+
+          <div class="radio-cards" role="radiogroup" aria-label="Seleccionar idioma">
+            <label class="radio-card is-selected">
+              <input type="radio" name="idioma" value="es-PE" checked>
+              <div>
+                <div class="radio-title">Español (Perú)</div>
+                <div class="radio-sub">Soles (S/) · Formato DD/MM/AAAA</div>
+              </div>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="idioma" value="en">
+              <div>
+                <div class="radio-title">English</div>
+                <div class="radio-sub">Interface in English</div>
+              </div>
+            </label>
+          </div>
+
+          <p class="helper-text">Tu elección se guarda y se usa cada vez que entres.</p>
+        </section>
+
+        <section class="card" aria-label="Apariencia">
+          <h2 class="card-title">Apariencia</h2>
+          <div class="radio-cards" role="radiogroup" aria-label="Seleccionar modo" style="grid-template-columns:repeat(3,1fr)">
+            <label class="radio-card is-selected">
+              <input type="radio" name="modo" checked>
+              <div>
+                <div class="radio-title" style="display:flex;align-items:center;gap:8px"><span class="material-symbols-outlined">devices</span>Igual que mi equipo</div>
+                <div class="radio-sub">Usa el modo de tu celular o computadora</div>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="modo">
+              <div>
+                <div class="radio-title" style="display:flex;align-items:center;gap:8px"><span class="material-symbols-outlined">light_mode</span>Claro</div>
+                <div class="radio-sub">Fondo blanco, para lugares con mucha luz</div>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="modo">
+              <div>
+                <div class="radio-title" style="display:flex;align-items:center;gap:8px"><span class="material-symbols-outlined">dark_mode</span>Oscuro</div>
+                <div class="radio-sub">Fondo gris oscuro, para lugares con poca luz</div>
+              </div>
+            </label>
+          </div>
+          <p class="helper-text">También puedes cambiarlo con el ícono de luna o sol, junto al idioma.</p>
+        </section>
+
+        <div class="actions-footer">
+          <button type="button" class="btn-filled">Guardar cambios</button>
+        </div>
+      </main>
+    </div>
+  <div class="modal-scrim">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+        <header class="dialog-header"><h2 id="dlg-title" class="dialog-title">Cambiar mi contraseña</h2><button type="button" class="icon-close" aria-label="Cerrar"><span class="material-symbols-outlined">close</span></button></header>
+        <div class="dialog-body"><div class="field"><label class="field-label" for="p0">Contraseña actual</label><div style="position:relative"><input id="p0" type="password" class="input" value="mi taller en lima 2026" /><span class="material-symbols-outlined" style="position:absolute;right:14px;top:14px;color:var(--fx-on-surface-variant,#3C4946)">visibility</span></div></div><div class="field"><label class="field-label" for="p1">Contraseña nueva</label><div style="position:relative"><input id="p1" type="password" class="input" value="reparamos con calma 2027" /><span class="material-symbols-outlined" style="position:absolute;right:14px;top:14px;color:var(--fx-on-surface-variant,#3C4946)">visibility</span></div><span class="helper-text">Usa al menos 15 caracteres. Puede ser una frase fácil de recordar.</span></div><div class="field"><label class="field-label" for="p2">Repite la contraseña nueva</label><div style="position:relative"><input id="p2" type="password" class="input" value="reparamos con calma 2027" /><span class="material-symbols-outlined" style="position:absolute;right:14px;top:14px;color:var(--fx-on-surface-variant,#3C4946)">visibility</span></div></div><div style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--fx-outline-variant,#C4D0CC);border-radius:12px;background:var(--fx-surface-low,#EFF5F2);color:var(--fx-on-surface,#171D1B);font-size:13px;line-height:19px"><span class="material-symbols-outlined" style="font-size:20px;flex:none">lock</span><span>Cerraremos tus otras sesiones abiertas y te avisaremos por correo.</span></div></div>
+        <footer class="dialog-footer"><button type="button" class="btn btn-outlined">Cancelar</button><button type="button" class="btn btn-filled">Guardar contraseña</button></footer>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

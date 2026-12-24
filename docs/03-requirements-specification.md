@@ -33,8 +33,9 @@ El *ubiquitous language* (lenguaje ubicuo) es el vocabulario común del dominio 
 |---|---|---|
 | Repair Shop (tenant) | Taller | Negocio que se registra en FixTrack. Es el *tenant* (inquilino): dueño de sus órdenes, clientes, personal y configuración. Sus datos están aislados de los demás talleres. |
 | Shop Slug | Dirección pública | Nombre corto y único del taller en la URL de su página pública (`fixtrack.pe/electro-lima`). |
-| Shop Settings | Configuración del taller | Valores por defecto: vigencia del presupuesto (7 días), plazo de recojo (15 días), garantía (90 días), logo y horario. |
+| Shop Settings | Configuración del taller | Valores por defecto: vigencia del presupuesto (7 días), plazo de recojo (15 días), garantía (90 días), logo, horario y canales de aviso activos. |
 | Staff Member | Personal | Usuario de un taller con rol Owner (dueño), Receptionist (recepcionista) o Technician (técnico). Pertenece a un solo taller. |
+| Staff Invitation | Invitación del personal | Enlace de un solo uso, válido por 7 días, con el que una persona crea su cuenta en el taller con el rol que eligió el dueño. |
 | Customer | Cliente del taller | Registro del cliente dentro de un taller (nombre, teléfono, correo). Cada taller tiene sus propios clientes. |
 | Customer Account | Cuenta del cliente | Cuenta global y opcional de una persona. Agrupa sus órdenes de todos los talleres, vinculadas por su correo verificado o por código. |
 | Privacy Notice | Aviso de tratamiento de datos | Información previa sobre finalidad, responsable, plazo y derechos (Ley 29733, art. 18). |
@@ -43,19 +44,20 @@ El *ubiquitous language* (lenguaje ubicuo) es el vocabulario común del dominio 
 | Repair Order | Orden de reparación | Ingreso de un equipo al taller, con estado, código de seguimiento, estado de ingreso e historial. |
 | Order Status | Estado de la orden | Received, In Diagnosis, Awaiting Approval, In Repair, Ready for Pickup, Delivered, Ready for Return, Returned Unrepaired, Abandoned (sección 3.3). |
 | Diagnosis / Diagnosis Fee | Diagnóstico / costo de diagnóstico | Causa de la falla según el técnico; monto informado al ingreso, que puede ser cero o descontarse si se aprueba la reparación. |
-| Quote / Quote Item / Part Type | Presupuesto / ítem / tipo de repuesto | Propuesta de costo con versión y vigencia. Sus ítems son de mano de obra o de repuesto; el repuesto es original, alternativo o usado. |
+| Quote / Quote Item / Part Type | Presupuesto / ítem / tipo de repuesto | Propuesta de costo con versión y vigencia. Empieza como borrador, que solo ve el taller. Sus ítems son de mano de obra o de repuesto; el repuesto es original, alternativo o usado. |
 | Additional Quote | Presupuesto adicional | Presupuesto por una falla nueva encontrada durante la reparación. No reemplaza al aprobado. |
-| Approval Link / In-person Approval | Enlace de aprobación / aprobación presencial | Enlace de un solo uso ligado a una versión del presupuesto, que vence con ella; o respuesta registrada en el mostrador con la firma del cliente. |
-| Tracking Code | Código de seguimiento | 13 caracteres aleatorios en Crockford Base32 (`XXXX-XXXX-XXXXX`, 65 bits). Vence 30 días después del fin de la garantía y se puede regenerar. |
+| Approval Link / In-person Approval | Enlace de aprobación / aprobación presencial | El enlace es de un solo uso, está ligado a una versión del presupuesto y a un canal (correo o WhatsApp), y vence con esa versión; al usar uno, los demás dejan de valer. La aprobación presencial es la respuesta registrada en el mostrador con la firma del cliente. |
+| Tracking Code | Código de seguimiento | 13 caracteres aleatorios en Crockford Base32 (`XXXX-XXXX-XXXXX`, 65 bits). Vence 30 días después del fin de la garantía o, si la orden se cerró sin garantía, 30 días después de su cierre. Se puede regenerar. |
 | Notification Channel | Canal de aviso | Correo o WhatsApp. WhatsApp solo si el cliente lo aceptó. |
 | Outbox Message | Aviso en bandeja de salida | Aviso guardado en la misma transacción que el evento que lo origina y enviado después por un proceso en segundo plano, para que no se pierda ninguno. |
 | Pickup Deadline / Warranty | Plazo de recojo / garantía | Días para recoger el equipo tras el aviso; días de cobertura desde la entrega. |
+| Handover | Constancia de entrega | Quién recogió el equipo, quién lo entregó, cuándo y cuánto se cobró, en una entrega o en una devolución. |
 | Warranty Return | Reingreso por garantía | Orden nueva, vinculada a una ya entregada, para atender una falla dentro del plazo de garantía. |
 | Audit Log | Registro de auditoría | Registro de solo inserción: quién, qué, cuándo, desde dónde y por qué canal. |
 
 ## 3.3 Ciclo de vida de la orden de reparación
 
-La orden y el presupuesto tienen ciclos de vida separados. «Rechazado» es un estado del presupuesto, no de la orden: si el cliente rechaza, la orden pasa a «Por devolver». El dominio rechaza cualquier transición que no esté en los diagramas (US09, TS02).
+La orden y el presupuesto tienen ciclos de vida separados. «Rechazado» es un estado del presupuesto, no de la orden: si el cliente rechaza, la orden pasa a «Por devolver». Un presupuesto adicional es distinto: si se rechaza o vence, la orden vuelve a «En reparación» con el trabajo ya aprobado (US26). El dominio rechaza cualquier transición que no esté en los diagramas (US09, TS02).
 
 La orden puede llegar a «Por devolver» desde cualquier etapa anterior a «Listo para recoger»: porque el cliente desiste antes de recibir el presupuesto, porque lo rechaza o lo deja vencer, o porque el equipo no se puede reparar, ya sea en el diagnóstico o a mitad de la reparación. En todos los casos queda registrado el motivo. Un reingreso por garantía es una orden nueva vinculada a la original, que no cambia de estado; si la garantía cubre la falla, la orden nueva pasa del diagnóstico a la reparación sin presupuesto (US39).
 
@@ -73,7 +75,7 @@ stateDiagram-v2
     [*] --> R
     R --> D: inicia diagnóstico
     D --> W: envía presupuesto
-    W --> IR: aprueba
+    W --> IR: aprueba, o no aprueba el adicional (US26)
     IR --> W: presupuesto adicional (US26)
     IR --> L: termina
     L --> E: entrega
@@ -94,12 +96,14 @@ stateDiagram-v2
 ```mermaid
 stateDiagram-v2
     direction LR
+    state "Borrador (Draft)" as DR
     state "Pendiente (Pending)" as P
     state "Aprobado (Approved)" as AP
     state "Rechazado (Rejected)" as RJ
     state "Vencido (Expired)" as EX
     state "Reemplazado (Superseded)" as SU
-    [*] --> P
+    [*] --> DR
+    DR --> P: envía
     P --> AP: cliente aprueba
     P --> RJ: cliente rechaza
     P --> EX: pasa la vigencia
@@ -109,7 +113,9 @@ stateDiagram-v2
 
 *Figura 10. Estados del presupuesto.*
 
-Un presupuesto **vence** cuando pasa su vigencia (7 días por defecto, configurable por taller) sin que el cliente responda: queda «Vencido» y ya no se puede aprobar. El técnico decide entonces emitir una nueva versión (US29), que deja la anterior como «Reemplazado», o enviar la orden a «Por devolver». Un presupuesto «Aprobado» no se puede modificar (ES07).
+Todo presupuesto empieza como **borrador**: solo lo ve el taller y se puede editar (US13). Al enviarlo queda «Pendiente», empieza su vigencia y sus ítems ya no cambian; para corregirlo se envía una nueva versión (US29).
+
+Un presupuesto **vence** cuando pasa su vigencia (7 días por defecto, configurable por taller) sin que el cliente responda: queda «Vencido» y ya no se puede aprobar. El técnico decide entonces emitir una nueva versión (US29), que deja la anterior como «Reemplazado», o enviar la orden a «Por devolver»; si el que vence es un presupuesto adicional, la orden vuelve sola a «En reparación». Un presupuesto «Aprobado» no se puede modificar (ES07).
 
 Cada story sigue el patrón *Como [rol], quiero [acción], para [beneficio]* y tiene al menos dos escenarios *Dado que [contexto], cuando [acción], entonces [resultado]* (el formato *Given-When-Then* de los criterios de aceptación). **SP** son los *story points*: una estimación relativa del esfuerzo en escala de Fibonacci (1, 2, 3, 5). Cada story indica su clave en Jira, su épica y el sprint en que se construye.
 
@@ -117,7 +123,7 @@ Cada story sigue el patrón *Como [rol], quiero [acción], para [beneficio]* y t
 
 Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcionista, técnico y dueño.
 
-**40 stories · 112 story points.**
+**41 stories · 114 story points.**
 
 ### 3.4.1 EP01 · Landing Page
 
@@ -180,6 +186,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | 1 | el cliente no está registrado en el taller | el recepcionista ingresa nombre, teléfono, correo opcional y el tipo, marca, modelo y número de serie o IMEI del equipo | el sistema guarda al cliente y su equipo dentro del taller del recepcionista |
 | 2 | se registran datos de contacto | se guarda el registro | el sistema muestra el aviso de tratamiento de datos (finalidad, responsable, plazo y derechos) y registra la fecha en que fue informado; la aceptación de avisos por WhatsApp y el consentimiento promocional se guardan por separado y son opcionales |
 | 3 | ya existe un cliente del taller con el mismo correo o, si no tiene correo, con el mismo teléfono | el recepcionista registra un nuevo equipo | el sistema asocia el equipo al cliente existente sin duplicarlo |
+| 4 | el nombre, teléfono o correo de un cliente es incorrecto o cambió | el personal lo corrige | el sistema guarda el cambio y lo registra en la auditoría; si hay un presupuesto por responder, envía un enlace nuevo al contacto corregido y anula los anteriores |
 
 #### US06 · Crear orden de reparación
 
@@ -251,7 +258,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | la orden no tiene técnico | asigno un técnico activo de mi taller | la orden queda asociada a ese técnico |
+| 1 | la orden no tiene técnico | asigno a un técnico activo de mi taller, o al dueño si también repara | la orden queda asociada a esa persona |
 | 2 | la orden ya tiene técnico | asigno otro | el sistema reemplaza la asignación y registra el cambio en el historial |
 
 #### US11 · Registrar la entrega del equipo
@@ -262,7 +269,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | la orden está en «Listo para recoger» | registro la entrega con los días de garantía (por defecto los del taller) | la orden pasa a «Entregado» y se calcula la fecha de fin de garantía |
+| 1 | la orden está en «Listo para recoger» | registro quién recoge, el monto cobrado y los días de garantía (por defecto, los del presupuesto aprobado; si no hay, los del taller) | la orden pasa a «Entregado», queda la constancia de la entrega y se calcula la fecha de fin de garantía |
 | 2 | la orden está en «Por devolver» | registro la devolución | la orden pasa a «Devuelto sin reparar» y solo queda como cobro el diagnóstico informado, si el diagnóstico llegó a iniciarse |
 | 3 | la orden está en «En reparación» | intento registrar la entrega | el sistema rechaza la operación |
 
@@ -274,7 +281,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | la orden está activa | regenero su código | el sistema emite un código y QR nuevos, el anterior deja de funcionar y el cambio queda en la auditoría |
+| 1 | la orden está activa o en garantía | regenero su código | el sistema emite un código y QR nuevos, el anterior deja de funcionar y el cambio queda en la auditoría |
 | 2 | el cliente tiene correo o WhatsApp | se regenera el código | el sistema le envía el código nuevo por esos canales |
 
 #### US39 · Registrar un reingreso por garantía
@@ -289,6 +296,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | 2 | la orden es un reingreso y está en «En diagnóstico» | el técnico confirma que la garantía cubre la falla | la orden pasa a «En reparación» sin presupuesto y el motivo queda en el historial |
 | 3 | la orden es un reingreso y está en «En diagnóstico» | el técnico registra con su motivo que la garantía no cubre la falla | la reparación sigue el flujo normal, requiere un presupuesto aprobado y el cliente ve el motivo en su presupuesto |
 | 4 | la garantía ya venció | intento registrar el reingreso | el sistema lo rechaza y ofrece crear una orden normal |
+| 5 | el reingreso se reparó, con o sin costo | registro su entrega (US11) | el equipo recibe una garantía nueva, como en cualquier entrega |
 
 ### 3.4.3 EP03 · Quotes & Approvals
 
@@ -314,6 +322,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | 1 | la orden tiene diagnóstico | registro los ítems con descripción, precio y, en los repuestos, su tipo (original, alternativo o usado) | el sistema calcula el total, fija la vigencia configurada por el taller (7 días por defecto) y la orden pasa a «Esperando aprobación» |
 | 2 | el presupuesto incluye repuestos alternativos o usados | se envía al cliente | esos ítems se muestran destacados y requieren su aceptación expresa |
 | 3 | el presupuesto no tiene ítems o un ítem tiene precio cero o negativo | intento enviarlo | el sistema rechaza la operación |
+| 4 | aún no termino el presupuesto | lo guardo como borrador | queda en «Borrador» y puedo editarlo hasta enviarlo; el cliente no lo ve ni recibe avisos, y la orden no cambia de estado |
 
 #### US26 · Crear presupuesto adicional
 
@@ -325,6 +334,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 |---|---|---|---|
 | 1 | la orden está en «En reparación» | creo un presupuesto adicional | la orden vuelve a «Esperando aprobación» y el presupuesto aprobado anterior se conserva |
 | 2 | el cliente rechaza el presupuesto adicional | se registra la respuesta | la orden vuelve a «En reparación» solo con el trabajo ya aprobado |
+| 3 | el presupuesto adicional sigue sin respuesta | termina su vigencia | queda «Vencido», se avisa al técnico y la orden vuelve a «En reparación» solo con el trabajo ya aprobado |
 
 #### US14 · Aprobar presupuesto
 
@@ -335,8 +345,8 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
 | 1 | abro un enlace de aprobación vigente | apruebo el presupuesto | la orden pasa a «En reparación» y queda registrada la versión, el total, la fecha, el canal y la aceptación de los repuestos no originales |
-| 2 | el presupuesto venció o fue reemplazado | intento aprobarlo | el sistema rechaza la acción e indica que el taller puede enviarme una nueva versión (US29) |
-| 3 | el presupuesto ya fue respondido | intento aprobarlo otra vez | el sistema rechaza la acción e indica la respuesta registrada |
+| 2 | el presupuesto venció o fue reemplazado | abro su enlace | el sistema muestra el detalle en solo lectura, no acepta respuestas e indica que el taller puede enviarme una nueva versión (US29) |
+| 3 | el presupuesto ya fue respondido | abro su enlace otra vez | el sistema muestra el detalle en solo lectura con la respuesta registrada, que ya no puedo cambiar |
 
 #### US15 · Rechazar presupuesto
 
@@ -383,6 +393,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 |---|---|---|---|
 | 1 | el presupuesto venció y la orden sigue en «Esperando aprobación» | emito una nueva versión con los mismos o nuevos ítems | la versión anterior queda «Reemplazado», la nueva tiene vigencia completa y se envía al cliente |
 | 2 | el presupuesto venció y el cliente no responde | decido no reenviarlo | marco la orden como «Por devolver» con el motivo «presupuesto vencido» |
+| 3 | el presupuesto sigue pendiente y debo corregirlo | envío una nueva versión | la anterior queda «Reemplazado», sus enlaces dejan de valer y el cliente recibe la nueva |
 
 ### 3.4.4 EP04 · Tracking & Notifications
 
@@ -394,8 +405,8 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | el código es válido | lo consulto | el sistema presenta el logo y datos del taller, el estado actual, el equipo, el total vigente, la última actualización y, si aplica, la garantía |
-| 2 | el código no existe o venció (30 días después del fin de la garantía) | lo consulto | el sistema informa que no encuentra una orden con ese código |
+| 1 | el código es válido | lo consulto | el sistema presenta el logo y datos del taller, el estado actual, el equipo, el total vigente (la suma de los presupuestos aprobados o, si no hay ninguno, el total del último enviado), la última actualización y, si aplica, la garantía |
+| 2 | el código no existe o venció (30 días después del fin de la garantía o, si no hubo garantía, del cierre de la orden) | lo consulto | el sistema informa que no encuentra una orden con ese código |
 | 3 | el código es válido | se presenta el seguimiento | la vista no incluye correo, teléfono ni nombre completo del cliente |
 
 #### US17 · Acceder al seguimiento con QR
@@ -431,6 +442,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | 1 | la orden cambia de estado | el cambio se registra | recibo un correo con el nuevo estado, el nombre del taller y el acceso al seguimiento |
 | 2 | el técnico envía un presupuesto | la orden pasa a «Esperando aprobación» | recibo un correo con el total, la vigencia y mi enlace de aprobación |
 | 3 | el servicio de correo no está disponible | ocurre un cambio de estado | el cambio se registra igual y el aviso queda en la bandeja de salida para reintento |
+| 4 | elijo «Dejar de recibir avisos por correo» en un mensaje | ocurre otro evento | el taller deja de enviarme avisos por correo; puedo seguir mi orden con el código |
 
 #### US30 · Recibir avisos por WhatsApp
 
@@ -440,9 +452,10 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | acepté recibir avisos por WhatsApp al registrarme | se crea mi orden (US06), recibo un presupuesto (US13), la orden pasa a «Listo para recoger» o «Por devolver», vence el plazo de recojo (US25) o cambia mi código (US33) | recibo un mensaje de plantilla aprobada con el estado y mi enlace |
+| 1 | acepté recibir avisos por WhatsApp al registrarme | se crea mi orden (US06), recibo un presupuesto (US13), la orden pasa a «Listo para recoger» o «Por devolver», vence el plazo de recojo (US25) o cambia mi código (US33) | recibo del número de FixTrack un mensaje de plantilla aprobada con el nombre de mi taller, el estado y mi enlace |
 | 2 | no acepté avisos por WhatsApp | ocurre un evento | el sistema solo envía correo y no usa mi número para WhatsApp |
-| 3 | respondo «STOP» o retiro mi aceptación | ocurre otro evento | el sistema deja de enviarme mensajes por WhatsApp y lo registra |
+| 3 | respondo «STOP» | ocurre otro evento | el sistema deja de enviarme mensajes por WhatsApp de cualquier taller, porque todos usan el mismo número de FixTrack, y lo registra |
+| 4 | retiro mi aceptación en el taller | ocurre otro evento | el sistema deja de enviarme los mensajes por WhatsApp de ese taller y lo registra |
 
 #### US25 · Avisar y controlar el plazo de recojo
 
@@ -455,6 +468,8 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | 1 | la orden pasa a «Listo para recoger» o «Por devolver» | se registra el cambio | el cliente recibe un aviso con el plazo configurado por el taller (15 días por defecto) |
 | 2 | el plazo vence sin recojo | corresponde el recordatorio | el sistema envía un segundo aviso y lo registra en el historial |
 | 3 | pasaron 30 días desde el primer aviso y se enviaron al menos dos avisos | el dueño lo confirma | la orden pasa a «Abandonado»; el sistema no dispone del equipo |
+| 4 | un mismo aviso se envía por correo y por WhatsApp | se cuentan los avisos | cuenta como uno si salió por al menos un canal, y no cuenta si falló en todos |
+| 5 | el cliente no tiene correo ni WhatsApp, o sus avisos fallaron | el personal lo llama y registra la llamada | queda en el historial con fecha y responsable, y cuenta como un aviso |
 
 ### 3.4.5 EP05 · Shops & Access
 
@@ -481,6 +496,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | 1 | soy dueño del taller | cambio la vigencia del presupuesto, los días de recojo o la garantía por defecto | las órdenes y presupuestos nuevos usan esos valores; los existentes no cambian |
 | 2 | subo un logo | el archivo no es PNG, JPG o WebP o pesa más de 2 MB | el sistema lo rechaza e indica el motivo |
 | 3 | soy técnico o recepcionista | intento cambiar la configuración | el sistema niega la operación |
+| 4 | soy dueño del taller | desactivo los avisos por correo o por WhatsApp | mis clientes dejan de recibir avisos por ese canal; los correos de cuenta (verificación y contraseña) no cambian |
 
 #### US32 · Ver la página pública del taller
 
@@ -490,7 +506,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | el slug existe y el taller está activo | abro la página | el sistema presenta logo, nombre, dirección, horario, garantía por defecto y un acceso a «Sigue tu reparación» |
+| 1 | el slug existe y el taller está activo | abro la página | el sistema presenta logo, nombre, dirección, horario, teléfono, WhatsApp, garantía por defecto y un acceso a «Sigue tu reparación» |
 | 2 | el slug no existe o el taller está desactivado | abro la página | el sistema muestra una página de «taller no encontrado» sin datos internos |
 
 #### US21 · Iniciar sesión
@@ -503,7 +519,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 |---|---|---|---|
 | 1 | las credenciales son correctas | inicio sesión | accedo a las funciones de mi rol solo dentro de mi taller |
 | 2 | las credenciales son incorrectas | intento iniciar sesión | el sistema niega el acceso con un mensaje genérico que no revela qué dato es incorrecto |
-| 3 | cierro sesión o pasan 30 minutos sin actividad | intento seguir trabajando | el sistema pide iniciar sesión otra vez |
+| 3 | cierro sesión, pasan 30 minutos sin actividad o se cumplen 12 horas desde que ingresé | intento seguir trabajando | el sistema pide iniciar sesión otra vez |
 
 #### US38 · Restablecer la contraseña
 
@@ -516,19 +532,33 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | 1 | ingreso mi correo en «¿Olvidaste tu contraseña?» | lo envío | el sistema muestra siempre el mismo mensaje, exista o no la cuenta, y si existe envía un enlace de un solo uso que vence en 30 minutos |
 | 2 | abro un enlace vigente | defino una contraseña nueva que cumple NF03 | el sistema la guarda, invalida el enlace y cierra las demás sesiones abiertas |
 | 3 | el enlace venció o ya se usó | lo abro | el sistema lo rechaza y ofrece pedir uno nuevo |
-| 4 | la cuenta quedó bloqueada por intentos fallidos (ES01) | restablezco la contraseña | la cuenta se desbloquea |
+| 4 | la cuenta exige restablecer la contraseña por intentos fallidos (ES01) | la restablezco | puedo volver a iniciar sesión |
+
+#### US41 · Cambiar mi contraseña
+
+`FT-100` · EP05 · **2 SP** · Sprint 7 · Jira: *US41 Change password*
+
+**Como** usuario con cuenta (del taller o cliente), **quiero** cambiar mi contraseña desde mi cuenta, **para** proteger mi acceso cuando sospecho que alguien la conoce.
+
+| # | Dado que | Cuando | Entonces |
+|---|---|---|---|
+| 1 | inicié sesión | escribo mi contraseña actual y una nueva que cumple NF03 | el sistema la cambia, cierra mis demás sesiones y me avisa por correo |
+| 2 | la contraseña actual es incorrecta | intento cambiarla | el sistema lo rechaza y lo cuenta como intento fallido (ES01) |
+| 3 | la contraseña nueva tiene menos de 15 caracteres o aparece en listas de contraseñas filtradas | intento guardarla | el sistema la rechaza e indica el requisito |
 
 #### US22 · Gestionar cuentas del personal
 
 `FT-68` · EP05 · **5 SP** · Sprint 6 · Jira: *US22 Manage staff accounts*
 
-**Como** dueño, **quiero** crear y desactivar cuentas de mi personal con rol de recepcionista o técnico, **para** que cada uno acceda solo a lo que le corresponde.
+**Como** dueño, **quiero** invitar a mi personal con rol de recepcionista o técnico y desactivar sus cuentas, **para** que cada uno acceda solo a lo que le corresponde.
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | soy dueño | creo una cuenta con rol de técnico | esa cuenta puede actualizar estados, diagnosticar y crear presupuestos, pero no gestionar personal |
-| 2 | soy dueño | creo una cuenta con rol de recepcionista | esa cuenta puede registrar clientes, crear órdenes, registrar aprobaciones presenciales y entregas |
-| 3 | desactivo una cuenta | ese usuario intenta usar el sistema | el sistema niega el acceso y revoca sus sesiones activas |
+| 1 | soy dueño | invito a una persona por correo con rol de técnico | recibe un enlace de un solo uso que vence en 7 días; al abrirlo escribe su nombre y crea su contraseña, y su cuenta puede actualizar estados, diagnosticar y crear presupuestos, pero no gestionar personal |
+| 2 | soy dueño | invito a una persona por correo con rol de recepcionista | sigue los mismos pasos y su cuenta puede registrar clientes, crear órdenes, registrar aprobaciones presenciales y entregas |
+| 3 | desactivo una cuenta | ese usuario intenta usar el sistema | el sistema niega el acceso, revoca sus sesiones activas y deja sus órdenes «Sin asignar»; puedo reactivar la cuenta después |
+| 4 | la invitación venció o la anulé | la persona abre el enlace | el sistema lo rechaza y le indica que pida una invitación nueva; puedo reenviarla |
+| 5 | soy dueño | cambio el rol de una persona | el sistema cierra sus sesiones y, al volver a entrar, aplica los permisos del rol nuevo |
 
 #### US37 · Consultar la auditoría de una orden
 
@@ -577,6 +607,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 | 1 | mi correo no tiene cuenta | me registro con correo y contraseña | el sistema crea la cuenta sin acceso a órdenes hasta que verifique el correo |
 | 2 | recibo el correo de verificación | abro el enlace dentro de 24 horas | la cuenta queda verificada |
 | 3 | nunca creo una cuenta | sigo mi reparación con el código | todo funciona igual: la cuenta es opcional |
+| 4 | ya tengo una cuenta verificada | inicio sesión con mi correo y contraseña | entro a «Mis reparaciones», con los mismos límites de sesión y de intentos que el personal (US21, ES01) |
 
 #### US35 · Ver mis reparaciones
 
@@ -597,7 +628,7 @@ Describen *qué hace* el sistema para cada usuario: visitante, cliente, recepcio
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | ingreso un código válido | pido vincular la orden | el sistema envía un código de confirmación al correo o WhatsApp registrado en la orden y la vincula cuando lo ingreso |
+| 1 | ingreso un código válido | pido vincular la orden | el sistema envía un código de confirmación de 6 dígitos, que vence en 10 minutos, al correo o WhatsApp registrado en la orden y la vincula cuando lo ingreso |
 | 2 | no tengo acceso al contacto registrado en la orden | pido vincularla | la orden no se vincula (ES10) |
 
 ## 3.5 User stories no funcionales
@@ -660,7 +691,7 @@ Describen *cómo debe comportarse* el sistema (seguridad, rendimiento, privacida
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | pasaron 24 meses desde la entrega o el fin de la garantía, lo que ocurra último | corre el trabajo diario de retención | nombre, correo y teléfono se anonimizan y los datos técnicos de la orden se conservan |
+| 1 | pasaron 24 meses desde el fin de la garantía de su última orden o, si no tuvo garantía, desde su cierre | corre el trabajo diario de retención | nombre, correo y teléfono se borran del cliente, de la constancia de entrega y de los avisos enviados, y los datos técnicos de la orden se conservan |
 | 2 | un cliente ejerce su derecho de cancelación | el dueño lo registra | sus datos de contacto se anonimizan en máximo 10 días hábiles y queda constancia |
 
 #### NF06 · Respaldo y restauración
@@ -682,7 +713,7 @@ Describen *cómo debe comportarse* el sistema (seguridad, rendimiento, privacida
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | ocurre un cambio de estado, un presupuesto, una respuesta del cliente o un cambio de permisos | se confirma | se guarda autor (o token), fecha UTC, IP, canal y datos clave |
+| 1 | ocurre un cambio de estado, un presupuesto, una respuesta del cliente, un aviso enviado o fallido, una corrección de datos de contacto o un cambio de permisos | se confirma | se guarda autor (o token), fecha UTC, IP, canal y datos clave |
 | 2 | cualquier usuario o proceso de la aplicación | intenta actualizar o borrar un registro de auditoría | la base de datos lo impide (permiso solo de inserción) |
 
 #### NF08 · Gestión de incidentes
@@ -704,8 +735,9 @@ Describen *cómo debe comportarse* el sistema (seguridad, rendimiento, privacida
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | cualquier texto visible | se revisa en CI | proviene de los archivos de traducción en-US y es-419; no hay textos fijos en el código |
+| 1 | cualquier texto visible | se revisa en CI | proviene de los archivos de traducción en inglés y español; no hay textos fijos en el código |
 | 2 | el API responde un error | el cliente envía Accept-Language: es | el detalle del error viene en español |
+| 3 | un cliente elige inglés en su seguimiento | se le envía un aviso | el correo o el WhatsApp sale en inglés; si no eligió idioma, sale en español |
 
 #### NF10 · Aislamiento entre talleres
 
@@ -798,11 +830,11 @@ Describen trabajo técnico desde el rol developer: endpoints del API, infraestru
 
 `FT-32` · EP02 · **3 SP** · Sprint 2 · Jira: *TS18 Secure photo upload*
 
-**Como** developer, **quiero** un servicio de subida de fotos de ingreso y logos, **para** guardarlos sin riesgo para la plataforma.
+**Como** developer, **quiero** un servicio de subida de fotos de ingreso, documentos firmados, firmas y logos, **para** guardarlos sin riesgo para la plataforma.
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | se sube una imagen PNG, JPG o WebP de hasta 5 MB | el API la recibe | valida los bytes de firma, la reprocesa para quitar metadatos (incluida la ubicación), la renombra con un identificador aleatorio y la guarda fuera del servidor web, por taller |
+| 1 | se sube una imagen PNG, JPG o WebP de hasta 5 MB, o de hasta 2 MB si es un logo | el API la recibe | valida los bytes de firma, la reprocesa para quitar metadatos (incluida la ubicación), la renombra con un identificador aleatorio y la guarda fuera del servidor web, por taller |
 | 2 | el archivo no es una imagen válida, pesa más del límite o supera 8000 px por lado | se sube | el API responde 400 o 413 y no guarda nada |
 
 ### 3.6.2 EP03 · Quotes & Approvals
@@ -815,9 +847,10 @@ Describen trabajo técnico desde el rol developer: endpoints del API, infraestru
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | la orden tiene diagnóstico | se envía POST /api/v1/repair-orders/{id}/quotes con ítems válidos | el API responde 201 con total, versión y vigencia |
-| 2 | el token de aprobación es válido | se envía POST /api/v1/quote-responses con la decisión | el API responde 200 y actualiza el presupuesto y la orden en una sola transacción |
-| 3 | el presupuesto está vencido, reemplazado o ya respondido | se envía una respuesta | el API responde 409 |
+| 1 | la orden tiene diagnóstico | se envía POST /api/v1/repair-orders/{id}/quotes con ítems válidos | el API responde 201 con el borrador, su total y su versión |
+| 2 | el borrador está completo | se envía PATCH /api/v1/quotes/{id}/status con «Pending» | el API responde 200 con la vigencia, y la orden pasa a «Esperando aprobación» en la misma transacción |
+| 3 | el token de aprobación es válido | se envía POST /api/v1/quote-responses con la decisión | el API responde 200 y actualiza el presupuesto y la orden en una sola transacción |
+| 4 | el presupuesto está vencido, reemplazado o ya respondido | el personal registra una respuesta presencial | el API responde 409 con el motivo |
 
 #### TS08 · Enlaces de aprobación de un solo uso
 
@@ -827,8 +860,8 @@ Describen trabajo técnico desde el rol developer: endpoints del API, infraestru
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | se envía un presupuesto | se genera el enlace | usa un token aleatorio de 128 bits, se guarda solo su hash, se liga a la versión y vence con el presupuesto |
-| 2 | el token ya se usó o venció | se intenta usar | el API responde 410 |
+| 1 | se envía un presupuesto | se genera un enlace por cada canal del cliente | usa un token aleatorio de 128 bits, se guarda solo su hash, se liga a la versión y vence con el presupuesto |
+| 2 | el token ya se usó, venció o fue anulado | se intenta responder con él | el API responde 410; abrir el enlace solo muestra el presupuesto en lectura |
 | 3 | se emite una versión nueva o se reenvía el enlace | se genera el nuevo | los anteriores dejan de ser válidos |
 
 ### 3.6.3 EP04 · Tracking & Notifications
@@ -860,7 +893,7 @@ Describen trabajo técnico desde el rol developer: endpoints del API, infraestru
 
 `FT-57` · EP04 · **5 SP** · Sprint 5 · Jira: *TS12 WhatsApp Cloud API integration*
 
-**Como** developer, **quiero** enviar avisos por WhatsApp Cloud API con plantillas de utilidad, **para** llegar al cliente por su canal principal.
+**Como** developer, **quiero** enviar por WhatsApp Cloud API los avisos con plantillas de utilidad y el código de confirmación con una plantilla de autenticación (US36), **para** llegar al cliente por su canal principal.
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
@@ -875,7 +908,7 @@ Describen trabajo técnico desde el rol developer: endpoints del API, infraestru
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | es la hora programada | corre el trabajo de vencimientos | los presupuestos con vigencia pasada pasan a «Vencido» y se avisa al técnico |
+| 1 | es la hora programada | corre el trabajo de vencimientos | los presupuestos con vigencia pasada pasan a «Vencido» y se avisa al técnico; si era un adicional, la orden vuelve a «En reparación» |
 | 2 | el trabajo se ejecuta dos veces por error | termina | no se duplican avisos ni cambios |
 
 ### 3.6.4 EP05 · Shops & Access
@@ -889,8 +922,10 @@ Describen trabajo técnico desde el rol developer: endpoints del API, infraestru
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
 | 1 | los datos de registro son válidos | se envía POST /api/v1/authentication/sign-up | el API responde 201 y guarda la contraseña con Argon2id |
-| 2 | las credenciales son correctas | se envía POST /api/v1/authentication/sign-in | el API responde 200 con un JWT de 15 minutos que incluye user_id, rol y shop_id, y un refresh token rotativo en cookie HttpOnly |
+| 2 | las credenciales son correctas | se envía POST /api/v1/authentication/sign-in | el API responde 200 con un JWT de 15 minutos que incluye user_id, rol, shop_id y el id de la sesión, y un refresh token rotativo en cookie HttpOnly |
 | 3 | la cuenta está en espera por intentos fallidos | llega un nuevo intento | el API responde 429 con el tiempo de espera |
+| 4 | la sesión se cerró, fue revocada o llegó a su límite (30 minutos sin uso o 12 horas) | se usa su token | el API responde 401 |
+| 5 | el usuario envía su contraseña actual y una nueva válida (US41) | se envía PUT /api/v1/users/me/password | el API responde 204 y revoca las demás sesiones |
 
 #### TS10 · Aislamiento por taller
 
@@ -912,7 +947,7 @@ Describen trabajo técnico desde el rol developer: endpoints del API, infraestru
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | el slug existe | se envía GET /api/v1/shops/{slug} | el API responde 200 solo con datos públicos (nombre, logo, dirección, horario, garantía) |
+| 1 | el slug existe | se envía GET /api/v1/shops/{slug} | el API responde 200 solo con datos públicos (nombre, logo, dirección, horario, teléfonos y garantía) |
 | 2 | el slug no existe | se envía la petición | el API responde 404 |
 
 ### 3.6.5 EP06 · Security
@@ -925,7 +960,7 @@ Describen trabajo técnico desde el rol developer: endpoints del API, infraestru
 
 | # | Dado que | Cuando | Entonces |
 |---|---|---|---|
-| 1 | ocurre un cambio de estado, un presupuesto o una respuesta | se confirma | se registra tipo de acción, autor o token, taller, fecha, IP y datos clave |
+| 1 | ocurre una de las acciones de NF07 | se confirma | se registra tipo de acción, autor o token, taller, fecha, IP y datos clave |
 | 2 | existe un registro | alguien intenta editarlo o eliminarlo | el API y la base de datos lo impiden |
 
 ### 3.6.6 EP07 · Customer Portal
@@ -941,6 +976,7 @@ Describen trabajo técnico desde el rol developer: endpoints del API, infraestru
 | 1 | el cliente se registra | se envía POST /api/v1/customer-accounts | el API responde 201 y envía el enlace de verificación de un solo uso (24 h) |
 | 2 | el cliente está verificado | se envía GET /api/v1/customer-accounts/me/repairs | el API devuelve solo órdenes vinculadas a su cuenta, de cualquier taller |
 | 3 | un token de personal del taller | llama a un endpoint de cliente | el API responde 403 |
+| 4 | el cliente tiene una cuenta | se envía POST /api/v1/authentication/sign-in con el tipo de cuenta «Customer» | el API responde 200 con un JWT sin shop_id, que solo sirve en los endpoints de cliente |
 
 ### 3.6.7 EP08 · Platform & Quality
 
@@ -1237,26 +1273,27 @@ El *product backlog* es la lista ordenada de todo el trabajo del producto. Está
 | 66 | FT-78 | ES01 | Fuerza bruta en el inicio de sesión | EP06 | 3 | S7 |
 | 67 | FT-79 | NF12 | Observabilidad sin datos personales | EP08 | 2 | S7 |
 | 68 | FT-97 | US38 | Restablecer la contraseña | EP05 | 2 | S7 |
-| 69 | FT-80 | US34 | Crear una cuenta de cliente | EP07 | 3 | S8 |
-| 70 | FT-81 | US35 | Ver mis reparaciones | EP07 | 3 | S8 |
-| 71 | FT-82 | US36 | Vincular una orden a mi cuenta | EP07 | 3 | S8 |
-| 72 | FT-83 | TS20 | Endpoints de cuenta de cliente | EP07 | 3 | S8 |
-| 73 | FT-84 | ES10 | Vincular una orden ajena | EP06 | 2 | S8 |
-| 74 | FT-85 | NF05 | Retención y anonimización | EP08 | 2 | S8 |
-| 75 | FT-86 | NF06 | Respaldo y restauración | EP08 | 2 | S8 |
-| 76 | FT-87 | NF08 | Gestión de incidentes | EP08 | 1 | S8 |
-| 77 | FT-98 | US39 | Registrar un reingreso por garantía | EP02 | 3 | S8 |
-| 78 | FT-88 | US01 | Conocer la propuesta de valor | EP01 | 2 | S9 |
-| 79 | FT-89 | US02 | Conocer los beneficios por segmento | EP01 | 2 | S9 |
-| 80 | FT-90 | US03 | Acceder a la aplicación desde la landing | EP01 | 2 | S9 |
-| 81 | FT-91 | US04 | Cambiar el idioma de la landing | EP01 | 1 | S9 |
-| 82 | FT-92 | US23 | Cambiar el idioma de la aplicación | EP05 | 2 | S9 |
-| 83 | FT-99 | US40 | Cambiar entre modo claro y oscuro | EP05 | 2 | S9 |
-| 84 | FT-93 | NF09 | Internacionalización | EP08 | 1 | S9 |
-| 85 | FT-94 | NF01 | Accesibilidad WCAG 2.2 AA | EP08 | 3 | S9 |
-| 86 | FT-95 | NF02 | Rendimiento | EP08 | 2 | S9 |
-| 87 | FT-96 | NF11 | Verificación ASVS 5.0 nivel 2 | EP08 | 3 | S9 |
-| | | | **Total** | | **232** | |
+| 69 | FT-100 | US41 | Cambiar mi contraseña | EP05 | 2 | S7 |
+| 70 | FT-80 | US34 | Crear una cuenta de cliente | EP07 | 3 | S8 |
+| 71 | FT-81 | US35 | Ver mis reparaciones | EP07 | 3 | S8 |
+| 72 | FT-82 | US36 | Vincular una orden a mi cuenta | EP07 | 3 | S8 |
+| 73 | FT-83 | TS20 | Endpoints de cuenta de cliente | EP07 | 3 | S8 |
+| 74 | FT-84 | ES10 | Vincular una orden ajena | EP06 | 2 | S8 |
+| 75 | FT-85 | NF05 | Retención y anonimización | EP08 | 2 | S8 |
+| 76 | FT-86 | NF06 | Respaldo y restauración | EP08 | 2 | S8 |
+| 77 | FT-87 | NF08 | Gestión de incidentes | EP08 | 1 | S8 |
+| 78 | FT-98 | US39 | Registrar un reingreso por garantía | EP02 | 3 | S8 |
+| 79 | FT-88 | US01 | Conocer la propuesta de valor | EP01 | 2 | S9 |
+| 80 | FT-89 | US02 | Conocer los beneficios por segmento | EP01 | 2 | S9 |
+| 81 | FT-90 | US03 | Acceder a la aplicación desde la landing | EP01 | 2 | S9 |
+| 82 | FT-91 | US04 | Cambiar el idioma de la landing | EP01 | 1 | S9 |
+| 83 | FT-92 | US23 | Cambiar el idioma de la aplicación | EP05 | 2 | S9 |
+| 84 | FT-99 | US40 | Cambiar entre modo claro y oscuro | EP05 | 2 | S9 |
+| 85 | FT-93 | NF09 | Internacionalización | EP08 | 1 | S9 |
+| 86 | FT-94 | NF01 | Accesibilidad WCAG 2.2 AA | EP08 | 3 | S9 |
+| 87 | FT-95 | NF02 | Rendimiento | EP08 | 2 | S9 |
+| 88 | FT-96 | NF11 | Verificación ASVS 5.0 nivel 2 | EP08 | 3 | S9 |
+| | | | **Total** | | **234** | |
 
 | Sprint | Objetivo (sprint goal) | Stories | SP |
 |---|---|---|---|
@@ -1267,7 +1304,7 @@ El *product backlog* es la lista ordenada de todo el trabajo del producto. Está
 | Sprint 4 · Presupuestos | El técnico envía un presupuesto con tipo de repuesto y el cliente lo aprueba o rechaza con un toque. | 8 | 27 |
 | Sprint 5 · Avisos | El cliente recibe avisos por correo y WhatsApp sin que se pierda ninguno. **Release v0.2.0 · Presupuestos y avisos.** | 8 | 24 |
 | Sprint 6 · Cierre de la orden y personal | El taller cierra cada orden con constancia (entrega, devolución, abandono) y gestiona a su personal. | 8 | 23 |
-| Sprint 7 · Taller público y auditoría | Cada taller tiene su página pública, el dueño puede probar cualquier acción ante un reclamo y cualquier usuario puede restablecer su contraseña. **Release v0.3.0 · Plataforma multi-taller.** | 11 | 24 |
+| Sprint 7 · Taller público y auditoría | Cada taller tiene su página pública, el dueño puede probar cualquier acción ante un reclamo y cualquier usuario puede restablecer o cambiar su contraseña. **Release v0.3.0 · Plataforma multi-taller.** | 12 | 26 |
 | Sprint 8 · Portal del cliente | El cliente ve en una sola cuenta sus reparaciones de todos los talleres y el taller atiende los reingresos por garantía. | 9 | 22 |
 | Sprint 9 · Landing y release | La landing presenta el producto, todo funciona en dos idiomas y en modo claro y oscuro, y la versión pasa la verificación ASVS nivel 2. **Release v1.0.0 · Producto completo.** | 10 | 20 |
 
@@ -1275,7 +1312,7 @@ El *product backlog* es la lista ordenada de todo el trabajo del producto. Está
 
 El backlog está cargado en el proyecto FixTrack de Jira (`fixtrack.atlassian.net`, clave FT) con las mismas claves, story points, épicas y etiquetas (`landing`, `frontend`, `api`, `technical`, `security`, `nfr`).
 
-Las Figuras 11 a 15 muestran el backlog en Jira, de FT-13 a FT-96, sin repetir ninguna story. Se capturaron antes de agregar US38 (FT-97), US39 (FT-98) y US40 (FT-99), que se sumaron al revisar el diseño del capítulo 4; por eso el encabezado de la Figura 11 indica 84 actividades y 225 story points, y no las 87 y 232 de la sección 3.8. Todas están en «Por hacer» porque aún no empieza ningún sprint.
+Las Figuras 11 a 15 muestran el backlog en Jira, de FT-13 a FT-96, sin repetir ninguna story. Se capturaron antes de agregar US38 (FT-97), US39 (FT-98), US40 (FT-99) y US41 (FT-100), que se sumaron al diseñar las pantallas del capítulo 4 y el modelo del capítulo 5; por eso el encabezado de la Figura 11 indica 84 actividades y 225 story points, y no las 88 y 234 de la sección 3.8. Todas están en «Por hacer» porque aún no empieza ningún sprint.
 
 ![Backlog de FixTrack en Jira, stories FT-13 a FT-26, con el encabezado con 84 actividades y 225 story points](../assets/images/fig-11-jira-backlog-1.png)
 

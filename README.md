@@ -22,9 +22,11 @@ Exported PDF versions: [exports/](exports/) · Change history: [CHANGELOG.md](CH
 fixtrack-docs/
 ├─ docs/                Report chapters in Markdown (source of truth)
 ├─ assets/              Logo and images used by the report
+├─ design/              Design system, screens and navigable prototype
 ├─ diagrams/
 │  ├─ structurizr/      C4 model (workspace.dsl)
-│  └─ mermaid/          Standalone Mermaid sources, if any
+│  ├─ classes/          Class diagram of each bounded context
+│  └─ database/         PostgreSQL schema and its tests
 ├─ tools/export/        Markdown → PDF export (template, stylesheet, script)
 ├─ exports/             Exported PDF versions (read-only history)
 ├─ CHANGELOG.md
@@ -40,6 +42,8 @@ npm install                      # once
 npm run export                   # working copy  -> build/FixTrack_Informe_preview.pdf
 npm run export -- --release 1.0  # new version   -> exports/FixTrack_Informe_v1.0.pdf
 ```
+
+Chapter 5 can be checked against its sources: [diagrams/README.md](diagrams/README.md) explains how to open the C4 model and run the database tests.
 
 The table of contents is generated from the chapter headings (levels 1 to 3), with page numbers. Figures are written as an image alone in its paragraph followed by an italic caption that starts with "Figura", for example `*Figura 1. Análisis 5W2H de la problemática.*`; the export turns them into numbered figures and builds the list of figures (Índice de figuras). A released version is never overwritten; after exporting it, add its row to `exports/README.md` and its entry to `CHANGELOG.md`.
 

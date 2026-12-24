@@ -1051,12 +1051,12 @@
                 </td>
               </tr>
               <tr>
-                <td><strong>Pedro Quispe</strong></td>
+                <td>Lo escribe al aceptar</td>
                 <td>pedro@tallerelectrolima.pe</td>
                 <td><span class="role-chip">Técnico</span></td>
                 <td><span class="state-text is-pending">Invitación pendiente</span></td>
                 <td>
-                  <button type="button" class="icon-btn" aria-label="Acciones para Pedro Quispe" title="Cambiar rol / Desactivar">
+                  <button type="button" class="icon-btn" aria-label="Acciones para pedro@tallerelectrolima.pe" title="Reenviar o anular la invitación">
                     <span class="material-symbols-outlined">more_vert</span>
                   </button>
                 </td>
@@ -1098,4 +1098,5 @@ if(document.querySelector('link[href$="theme-dark.css"]')){const R=document.docu
 document.addEventListener('click',e=>{toast.hidden=true;const an=e.target.closest('a[href^="#"]');const go=an&&an.getAttribute('href').length>1&&document.querySelector(an.getAttribute('href'));if(go){e.preventDefault();go.scrollIntoView({behavior:'smooth'});return}if(!e.target.closest('.proto-hot,.fx-altc')){e.preventDefault();document.body.classList.add('proto-hint');setTimeout(()=>document.body.classList.remove('proto-hint'),900)}});
 document.addEventListener('submit',e=>e.preventDefault(),true);
 }</script>
+<script>{const c=document.querySelector('.user-chip');if(c){c.classList.add('proto-hot');c.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();location.href='a7c.html'})}}</script>
 </body></html>

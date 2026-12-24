@@ -218,6 +218,7 @@ flowchart TB
     A5 --> N1
     N1 --> C2
     N1 --> C3
+    L1 -->|"Sigue tu reparación"| C2
     C1 --> C2
     C2 --> C3R
     C2 --> C4
@@ -227,7 +228,7 @@ flowchart TB
 
 **Navegación del taller.** El *navigation rail* tiene cuatro destinos: Órdenes, Nueva orden, Configuración y Personal, menos de siete opciones, como pide la ley de Miller. La búsqueda por código, cliente o teléfono está siempre en la barra superior (H7). El detalle de la orden y el editor de presupuesto se abren desde la lista de órdenes y muestran una ruta de navegación (*breadcrumb*: «Órdenes / 7K2M-9QXA-C4RB1»).
 
-**Navegación del cliente.** El cliente no navega por un menú: llega directo a la pantalla que necesita desde el enlace del WhatsApp, el correo o el QR (H6). La página pública del taller (C1) es la única entrada manual, con el campo del código de seguimiento.
+**Navegación del cliente.** El cliente no navega por un menú: llega directo a la pantalla que necesita desde el enlace del WhatsApp, el correo o el QR (H6). Si solo tiene el código de seguimiento, puede escribirlo en la landing (L1) o en la página pública del taller (C1).
 
 **Etiquetado.** Todas las etiquetas usan el lenguaje ubicuo (sección 3.2): «Orden», «Presupuesto», «Diagnóstico», «Listo para recoger». Los estados se llaman igual en la aplicación del taller, en la vista del cliente y en los avisos.
 
@@ -909,7 +910,7 @@ La vista del cliente se diseñó primero para celular, la clase de ventana compa
 
 **User stories:** US16, US32.
 
-La página pública del taller es la única entrada manual del cliente. El campo del código explica dónde encontrarlo y, si el código no existe, el error dice cómo corregirlo (H9, H10). También ofrece escanear el QR (US17). La información del taller incluye la garantía por defecto (US32).
+El código se puede escribir en la landing o en la página pública del taller. El campo del código explica dónde encontrarlo y, si el código no existe, el error dice cómo corregirlo (H9, H10). También ofrece escanear el QR (US17). La información del taller incluye la garantía por defecto (US32).
 
 ![C1 Página pública del taller y consulta por código: wireframe y mockup](../assets/images/fig-102-c1-pagina-taller.png)
 

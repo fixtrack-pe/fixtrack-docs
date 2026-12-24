@@ -39,3 +39,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The web prototype now keeps the menu, the frame and the light or dark mode in sync when `index.html` is opened directly from the file system.
 - Warranty return: the technician records the reason for the decision, and the customer sees it in the quote when the warranty does not cover the fault (US39, scenario 3; figures 68, 69 and 130–134).
 - Tracking shows the quote as expired after its due date (figure 135).
+- Tracking code can be entered on the landing page or on the shop public page (sections 4.3 and 4.6.1, figure 16).
+- PDF export: table headers repeat on every page, screen headings stay with their text, landing captures are split in parts (figures 17–19, 128 and 129), and each wireframe fits with its mockup.
+- Prototype: the back arrow of the warranty quote no longer opens a shop screen.

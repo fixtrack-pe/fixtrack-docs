@@ -66,7 +66,7 @@ workspace "FixTrack" "Plataforma web para talleres de reparación de celulares y
         fixtrack.web -> fixtrack.api "Hace peticiones" "JSON/HTTPS"
         fixtrack.api -> fixtrack.db "Lee y guarda" "EF Core"
         fixtrack.api -> fixtrack.files "Guarda fotos, firmas y logos" "HTTPS"
-        fixtrack.api -> email "Envía correos" "HTTPS" "Far"
+        fixtrack.api -> email "Envía correos" "SMTP o HTTPS" "Far"
         fixtrack.api -> whatsapp "Envía plantillas" "HTTPS" "Far"
         fixtrack.api -> breached "Consulta contraseñas filtradas" "HTTPS"
         whatsapp -> fixtrack.api "Informa entregas y «STOP»" "Webhook firmado" "Back"
@@ -123,7 +123,7 @@ workspace "FixTrack" "Plataforma web para talleres de reparación de celulares y
         fixtrack.api.repairOrders  -> fixtrack.files "Fotos de ingreso" "HTTPS"
         fixtrack.api.quotes        -> fixtrack.files "Firmas" "HTTPS"
         fixtrack.api.shops         -> fixtrack.files "Logos" "HTTPS"
-        fixtrack.api.notifications -> email "Envía correos" "HTTPS" "Far"
+        fixtrack.api.notifications -> email "Envía correos" "SMTP o HTTPS" "Far"
         fixtrack.api.notifications -> whatsapp "Envía plantillas" "HTTPS" "Far"
 
         production = deploymentEnvironment "Producción" {
@@ -133,20 +133,20 @@ workspace "FixTrack" "Plataforma web para talleres de reparación de celulares y
                     landingInst = containerInstance fixtrack.landing
                 }
             }
-            azure = deploymentNode "Microsoft Azure" "" "Azure for Students" "Azure" {
-                swa = deploymentNode "Static Web Apps" "Entrega los archivos de la landing y de la aplicación." "Plan Free" {
+            azure = deploymentNode "Microsoft Azure" "" "Suscripción Azure for Students" "Azure" {
+                swa = deploymentNode "Static Web Apps" "Entrega los archivos de la landing y de la aplicación." "Plan Free, West US 2" {
                     static = infrastructureNode "Archivos estáticos" "Dos sitios con certificado TLS." "HTML, CSS, JavaScript"
                 }
-                app = deploymentNode "App Service" "" "Linux, .NET 10" {
+                app = deploymentNode "App Service" "" "Linux, .NET 10, Chile Central" {
                     apiInst = containerInstance fixtrack.api
                 }
-                pg = deploymentNode "Azure PostgreSQL" "" "Flexible Server" {
+                pg = deploymentNode "Azure PostgreSQL" "" "Flexible Server, Chile Central" {
                     dbInst = containerInstance fixtrack.db
                 }
-                st = deploymentNode "Storage Account" "" "Blob Storage privado" {
+                st = deploymentNode "Storage Account" "" "Blob Storage, Chile Central" {
                     containerInstance fixtrack.files
                 }
-                bk = deploymentNode "Respaldos" "" "Storage Account en otra región" {
+                bk = deploymentNode "Respaldos" "" "Storage Account, West US 2" {
                     backup = infrastructureNode "Copia diaria" "Copia cifrada de las 03:00 (NF06)." "pg_dump"
                 }
                 vault    = infrastructureNode "Key Vault" "Claves del JWT, de la base de datos y de los proveedores." "Azure Key Vault"

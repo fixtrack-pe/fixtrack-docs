@@ -2,7 +2,7 @@
 
 ## A Fuentes
 
-S1–S33 y los temas C1–C6 provienen de la investigación documental (lista completa en ese documento). S34–S53 se consultaron entre el 14 y el 16 de diciembre de 2026, S54–S56 el 19 de diciembre de 2026, S57–S62 el 20 de diciembre de 2026, S63 el 23 de diciembre de 2026 y S64–S80 el 24 de diciembre de 2026.
+S1–S33 y los temas C1–C6 provienen de la investigación documental (lista completa en ese documento). S34–S53 se consultaron entre el 14 y el 16 de diciembre de 2026, S54–S56 el 19 de diciembre de 2026, S57–S62 el 20 de diciembre de 2026, S63 el 23 de diciembre de 2026 y S64–S93 el 24 de diciembre de 2026.
 
 | ID       | Fuente                                                                                                                                                                 |
 |----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -66,6 +66,19 @@ S1–S33 y los temas C1–C6 provienen de la investigación documental (lista co
 | S78      | Kamil Grzybek — Modular Monolith with DDD, proyecto de referencia en .NET. github.com/kgrzybek/modular-monolith-with-ddd |
 | S79      | Microsoft — Localization in .NET. learn.microsoft.com/dotnet/core/extensions/localization |
 | S80      | TNG Technology Consulting — ArchUnitNET. github.com/TNG/ArchUnitNET |
+| S81      | Ken Schwaber y Jeff Sutherland — La Guía Scrum (2020): incremento y Definition of Done. scrumguides.org |
+| S82      | Vincent Driessen — A successful Git branching model (2010, con nota de 2020). nvie.com/posts/a-successful-git-branching-model |
+| S83      | Conventional Commits 1.0.0. conventionalcommits.org |
+| S84      | GitHub Docs — About protected branches; Events that trigger workflows (schedule); Usage limits. docs.github.com |
+| S85      | Semantic Versioning 2.0.0. semver.org |
+| S86      | Microsoft Q&A — Azure for Students: política «Allowed resource deployment regions». learn.microsoft.com/answers/questions/5826596 |
+| S87      | Microsoft — Azure Static Web Apps: preguntas frecuentes; regiones admitidas (Microsoft Q&A). learn.microsoft.com/azure/static-web-apps/faq |
+| S88      | Microsoft — Authenticate to Azure from GitHub Actions by OpenID Connect. learn.microsoft.com/azure/developer/github/connect-from-azure-openid-connect |
+| S89      | Google — Limits for sending and getting mail. support.google.com/mail/answer/22839 |
+| S90      | Resend Docs — Account quotas and limits; 403 error using resend.dev domain. resend.com/docs |
+| S91      | web.dev — SameSite cookies explained; «Same-site» and «same-origin». web.dev |
+| S92      | Microsoft — App Service: planes y precios; precio de B1 en Linux y dominios propios (Microsoft Q&A). azure.microsoft.com · learn.microsoft.com/answers/questions/5605657 y 5658353 |
+| S93      | GitHub Education — Student Developer Pack: dominios de Namecheap y .TECH. education.github.com/pack |
 
 ## B Trazabilidad del diseño
 

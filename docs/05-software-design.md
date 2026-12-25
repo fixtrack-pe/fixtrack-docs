@@ -658,10 +658,12 @@ Un ADR (*Architecture Decision Record*) resume una decisión, su motivo y lo que
 | ADR-09 | Las reglas críticas también en la base de datos | Segunda barrera ante errores del código | Solo en el dominio | Algunas reglas se escriben dos veces |
 | ADR-10 | .NET 10, EF Core 10 y PostgreSQL 16 | .NET 10 tiene soporte largo hasta noviembre de 2028 (S69) y Azure admite PostgreSQL 16 (S71) | Versiones sin soporte largo | Actualizar antes de esa fecha |
 | ADR-11 | Un solo proyecto de .NET, con una carpeta por context | Una sola persona mantiene el código, y mover una clase no exige cambiar referencias | Separar en proyectos, como S70 y S78; con dos por módulo serían unos 16 | El compilador no protege los límites; lo hacen las pruebas de arquitectura |
+| ADR-12 | Correo con Gmail SMTP, y Resend cuando haya un dominio propio | Gratis y llega a cualquier destinatario sin dominio (S89) | Resend desde el inicio: sin dominio verificado solo envía al correo de la cuenta (S90) | El remitente es una dirección de Gmail, y no se sabe si un correo rebota |
+| ADR-13 | Trabajos programados dentro del API; al despertar, ejecuta los pendientes | Un solo despliegue, y funciona con el plan gratuito | Azure Functions con temporizador: otra pieza que desplegar y vigilar | Con el plan F1 un aviso puede salir tarde; con B1 no ocurre |
 
 *Tabla 5.15. Decisiones de arquitectura.*
 
-Dos decisiones quedan para el capítulo 6, porque dependen del despliegue: cómo mantener activos los trabajos programados, dado que App Service descarga la aplicación tras 20 minutos sin visitas si *Always On* está apagado (S71), y qué proveedor de correo usar.
+ADR-12 y ADR-13 dependen del despliegue y se explican en las secciones 6.4.5 y 6.4.6.
 
 ## 5.13 Comprobación del diseño
 

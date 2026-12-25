@@ -217,7 +217,39 @@ Dos datos están por confirmar en el Sprint 0, antes de crear cada recurso:
 
 ## 6.6 Plan de sprints
 
-> Pendiente. Se completa en la rama `feature/chapter-06-implementation`.
+Los objetivos y las stories de cada sprint están en la sección 3.8. Aquí se muestra cuándo sale cada versión. Los días son hábiles y se cuentan desde el inicio del Sprint 0, cuya fecha fija el autor.
+
+| Días | Sprint | SP | Versión |
+|---|---|---|---|
+| 1–2 | Sprint 0 · Preparación | 17 | — |
+| 3–4 | Sprint 1 · Talleres y acceso | 25 | — |
+| 5–6 | Sprint 2 · Ingreso del equipo | 25 | — |
+| 7–8 | Sprint 3 · Órdenes y seguimiento | 25 | **v0.1.0** |
+| 9–10 | Sprint 4 · Presupuestos | 27 | — |
+| 11–12 | Sprint 5 · Avisos | 24 | **v0.2.0** |
+| 13–14 | Sprint 6 · Cierre de la orden y personal | 23 | — |
+| 15–16 | Sprint 7 · Taller público y auditoría | 26 | **v0.3.0** |
+| 17–18 | Sprint 8 · Portal del cliente | 22 | — |
+| 19–20 | Sprint 9 · Landing y release | 20 | **v1.0.0** |
+| | **Total** | **234** | |
+
+*Tabla 6.9. Calendario de sprints y versiones.*
+
+**Es una hipótesis exigente.** 25 story points en dos días es mucho para una persona, incluso con IA. Se mide la velocidad real en los Sprints 1 y 2, y en la retrospectiva del Sprint 2 se decide:
+
+- Si se completan 20 SP o más por sprint, el plan sigue igual.
+- Si se completan menos, los siete sprints restantes pasan a 3 días y el total sube de 20 a 27 días hábiles.
+- La calidad no se negocia: se reduce el alcance, nunca la Definition of Done. Lo primero en salir es lo que menos afecta al flujo central: el portal del cliente (Sprint 8) y el modo oscuro.
+
+| Riesgo | Señal | Respuesta |
+|---|---|---|
+| La IA produce más código del que se alcanza a revisar | Pull requests grandes o revisiones apuradas | Un pull request por story; no se empieza otra sin fusionar la anterior |
+| Un servicio no está disponible en la suscripción | Error al crear el recurso | Se crea todo en el Sprint 0. La alternativa es West US 2 |
+| El crédito se agota | Alerta del 50 % | Volver a F1 y apagar la base de datos |
+| Meta demora la aprobación de las plantillas | Siguen «en revisión» en el Sprint 4 | Enviarlas en el Sprint 3; mientras tanto, solo correo |
+| No se consigue un dominio | Sprint 7 sin dominio | Comprar uno o publicar v1.0.0 con la limitación de 6.4.7 |
+
+*Tabla 6.10. Riesgos de la entrega.*
 
 ## 6.7 Sprint 0
 

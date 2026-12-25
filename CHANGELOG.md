@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0] - 2026-12-24
+
+First complete version of the report: chapters 1 to 6 and annexes, before the development starts. PDF: [`FixTrack_Informe_v1.0.pdf`](exports/FixTrack_Informe_v1.0.pdf).
+
 ### Added
 
 - Repository structure: six chapters plus annexes in `docs/`, `assets/`, `diagrams/` and `exports/`.

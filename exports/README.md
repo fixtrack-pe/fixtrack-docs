@@ -6,4 +6,6 @@ How to create a version: see [Exporting the report to PDF](../README.md#exportin
 
 | Version | Date | File | Summary |
 |---|---|---|---|
-| — | — | — | No version exported yet. The first one (v1.0) is created when the report is published. |
+| 1.0 | 2026-12-24 | [FixTrack_Informe_v1.0.pdf](FixTrack_Informe_v1.0.pdf) | Complete report before the development starts: chapters 1 to 6 and annexes, 250 pages. |
+
+The images of the PDF are reduced to 240 dpi after exporting, to keep the file below the size recommended by GitHub (50 MB).

@@ -188,7 +188,32 @@ La copia diaria la hace un flujo de GitHub Actions a las 03:00: abre el acceso a
 
 ## 6.5 Costos
 
-> Pendiente. Se completa en la rama `feature/chapter-06-implementation`.
+Precios en dólares, sin impuestos, consultados el 24 de diciembre de 2026. El crédito de Azure for Students es de 100 USD por 12 meses (S48).
+
+| Servicio | Desarrollo | Demo con cliente y v1.0.0 |
+|---|---|---|
+| Landing y aplicación | 0 | 0 |
+| API | 0 (F1) | 13.14 al mes (B1) |
+| Base de datos | 0 durante 12 meses, si la suscripción incluye las 750 horas gratis | Igual |
+| Fotos y copias | 0 hasta 5 GB durante 12 meses | Igual |
+| Secretos y monitoreo | Según uso; se espera menos de 1 | Según uso; se espera menos de 1 |
+| GitHub Actions | 0 | 0 |
+| Correo | 0 (Gmail) | 0 (Gmail o Resend) |
+| WhatsApp | 0 con el número de prueba (S47) | 0 con el número de prueba |
+| Dominio | No se usa | Gratis el primer año con el GitHub Student Developer Pack, si se obtiene (S93) |
+
+*Tabla 6.8. Costo por etapa.*
+
+**El crédito alcanza para unos 7 meses de B1** (100 ÷ 13.14 = 7.6), no para un año. Por eso el plan B1 se activa para las demos y la versión final, y se vuelve a F1 cuando no se usa.
+
+Dos datos están por confirmar en el Sprint 0, antes de crear cada recurso:
+
+- **El precio en Chile Central.** 13.14 USD es el precio de lista en Estados Unidos (S92) y puede variar por región.
+- **Las horas gratis de PostgreSQL.** Son para clientes nuevos de Azure (S48). Si no se aplican, la base de datos también consume el crédito; en ese caso se apaga cuando no se usa.
+
+**Control del gasto.** Se crean alertas de presupuesto al 25, 50 y 80 % del crédito antes de crear cualquier otro recurso. Una alerta avisa, pero no detiene el gasto. La suscripción no tiene tarjeta asociada, así que no hay un cobro inesperado: si el crédito se agota, los servicios se detienen.
+
+**Si un taller real lo usara**, habría que sumar un servidor propio de base de datos y los mensajes de WhatsApp. A unos S/ 0.10 por mensaje (S44), un taller con 100 órdenes al mes y 4 avisos por orden pagaría cerca de S/ 40 al mes. Es un ejemplo de cálculo, no una medición.
 
 ## 6.6 Plan de sprints
 

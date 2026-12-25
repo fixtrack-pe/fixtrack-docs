@@ -253,4 +253,24 @@ Los objetivos y las stories de cada sprint están en la sección 3.8. Aquí se m
 
 ## 6.7 Sprint 0
 
-> Pendiente. Se completa en la rama `feature/chapter-06-implementation`.
+**Objetivo:** un «hola mundo» de punta a punta, desplegado y verificado. Demuestra que la arquitectura, el pipeline y Azure funcionan juntos.
+
+**Antes de empezar**, el autor prepara lo que ninguna story incluye:
+
+- alertas de gasto y, desde el primer día, los recursos de Azure;
+- protección de `main` y `develop` en los repositorios;
+- `CLAUDE.md` en cada repositorio de código, con las reglas de los capítulos 5 y 6;
+- cuenta de Gmail de FixTrack con verificación en dos pasos.
+
+| Orden | Story | SP | Se demuestra con |
+|---|---|---|---|
+| 1 | TS13 · Esqueleto por capas | 3 | `GET /api/v1/health` responde 200 y la app muestra ese estado |
+| 2 | TS14 · Integración continua | 3 | Un pull request con una prueba rota no se puede fusionar |
+| 3 | NF13 · Calidad del código | 2 | El pipeline mide la cobertura, y las pruebas de arquitectura detectan un uso prohibido entre contexts |
+| 4 | TS15 · Migraciones y semilla | 2 | Una base vacía queda lista con un comando, y pasan las pruebas de `diagrams/database/` |
+| 5 | TS16 · Errores y logging | 2 | Un error devuelve Problem Details, sin detalles internos |
+| 6 | TS06 · OpenAPI | 2 | La documentación se abre en la demo y no en producción |
+| 7 | TS17 · Despliegue continuo | 3 | Una fusión a `develop` aparece en la demo sin pasos manuales |
+| | **Total** | **17** | |
+
+*Tabla 6.11. Stories del Sprint 0, en orden.*

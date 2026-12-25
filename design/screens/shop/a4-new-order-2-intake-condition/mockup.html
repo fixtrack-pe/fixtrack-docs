@@ -1,0 +1,1167 @@
+<!DOCTYPE html><html lang="es-PE"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A4-2 – Nueva orden: Estado de ingreso (Mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <style data-stitch-css-vh="1f397f5c914af872===
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-container: #E9EFEC;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .material-symbols-outlined.filled {
+      font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 500, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+    }
+
+    .app-shell {
+      width: 1440px;
+      min-height: 1024px;
+      margin: 0 auto;
+      display: flex;
+      background-color: var(--fx-surface);
+    }
+
+    /* Navigation Rail */
+    .nav-rail {
+      width: 104px;
+      flex-shrink: 0;
+      background-color: var(--fx-surface-container);
+      border-right: 1px solid var(--fx-outline-variant);
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .shop-monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rail-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .rail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 56px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .rail-icon-pill {
+      width: 56px;
+      height: 32px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rail-item.is-selected {
+      color: var(--fx-on-surface);
+      font-weight: 700;
+    }
+
+    .rail-item.is-selected .rail-icon-pill {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+    }
+
+    /* Main Wrapper */
+    .main-wrapper {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      height: 64px;
+      padding: 8px 32px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 460px;
+      height: 44px;
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      border-radius: 22px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--fx-on-surface);
+      width: 100%;
+    }
+
+    .search-box input::placeholder { color: var(--fx-on-surface-variant); }
+
+    .top-bar-right { display: flex; align-items: center; gap: 16px; }
+
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle .is-active {
+      font-weight: 700;
+      color: var(--fx-primary);
+      text-decoration: underline;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 12px 4px 4px;
+      border-radius: 24px;
+      border: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface-low);
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .user-name { font-size: 13px; font-weight: 600; color: var(--fx-on-surface); }
+
+    /* Main Content */
+    .main-content {
+      padding: 28px 32px 48px;
+      max-width: 784px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 36px;
+      color: var(--fx-on-surface);
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step.is-done .step-num {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+    }
+
+    .step.is-current .step-num {
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+    }
+
+    .step.is-future .step-num {
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      color: var(--fx-on-surface-variant);
+    }
+
+    .step-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fx-on-surface);
+      white-space: nowrap;
+    }
+
+    .step.is-future .step-label {
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .step-connector {
+      flex: 1;
+      height: 2px;
+      background-color: var(--fx-outline-variant);
+    }
+
+    .step-connector.is-done {
+      background-color: var(--fx-primary);
+    }
+
+    /* Form Card */
+    .form-card {
+      max-width: 720px;
+      width: 100%;
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--fx-on-surface);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+    }
+
+    /* Condition Checklist */
+    .condition-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .condition-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 8px;
+      background-color: var(--fx-surface-lowest);
+    }
+
+    .condition-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fx-on-surface);
+    }
+
+    .chip-pair {
+      display: inline-flex;
+      gap: 8px;
+    }
+
+    .status-chip {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--fx-outline);
+      background-color: var(--fx-surface-lowest);
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .status-chip.is-selected {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      border-color: var(--fx-primary-container);
+    }
+
+    /* Accessories checkboxes */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .check-card {
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 8px;
+      background-color: var(--fx-surface-lowest);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fx-on-surface);
+      cursor: pointer;
+    }
+
+    .check-card input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--fx-primary);
+    }
+
+    /* Photo upload area */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .photo-slot {
+      height: 112px;
+      border: 1.5px dashed var(--fx-outline);
+      border-radius: 10px;
+      background-color: var(--fx-surface-lowest);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--fx-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .textarea-field {
+      width: 100%;
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 84px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--fx-on-surface);
+      resize: vertical;
+      outline: none;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-outlined {
+      background-color: var(--fx-surface-lowest);
+      color: var(--fx-primary);
+      border: 1.5px solid var(--fx-outline);
+    }
+
+    .btn-filled {
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      border: none;
+    }
+  ">
+    :root {
+      --fx-surface: #F4FBF8;
+      --fx-surface-container: #E9EFEC;
+      --fx-surface-low: #EFF5F2;
+      --fx-surface-lowest: #FFFFFF;
+      --fx-on-surface: #171D1B;
+      --fx-on-surface-variant: #3C4946;
+      --fx-primary: #006B5F;
+      --fx-on-primary: #FFFFFF;
+      --fx-primary-container: #2DD4BF;
+      --fx-on-primary-container: #00201C;
+      --fx-outline: #6C7A76;
+      --fx-outline-variant: #C4D0CC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fx-surface);
+      color: var(--fx-on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+
+    .app-shell {
+      width: 1440px;
+      min-height: 1024px;
+      margin: 0 auto;
+      display: flex;
+      background-color: var(--fx-surface);
+    }
+
+    /* Navigation Rail */
+    .nav-rail {
+      width: 104px;
+      flex-shrink: 0;
+      background-color: var(--fx-surface-container);
+      border-right: 1px solid var(--fx-outline-variant);
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 1024px;
+    }
+
+    .shop-monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rail-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .rail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 56px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .rail-icon-pill {
+      width: 56px;
+      height: 32px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rail-item.is-selected {
+      color: var(--fx-on-surface);
+      font-weight: 700;
+    }
+
+    .rail-item.is-selected .rail-icon-pill {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+    }
+
+    /* Main Wrapper */
+    .main-wrapper {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      height: 64px;
+      padding: 8px 32px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 460px;
+      height: 44px;
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      border-radius: 22px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--fx-on-surface);
+      width: 100%;
+    }
+
+    .search-box input::placeholder { color: var(--fx-on-surface-variant); }
+
+    .top-bar-right { display: flex; align-items: center; gap: 16px; }
+
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .lang-toggle .is-active {
+      font-weight: 700;
+      color: var(--fx-primary);
+      text-decoration: underline;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 12px 4px 4px;
+      border-radius: 24px;
+      border: 1px solid var(--fx-outline-variant);
+      background-color: var(--fx-surface-low);
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .user-name { font-size: 13px; font-weight: 600; color: var(--fx-on-surface); }
+
+    /* Main Content */
+    .main-content {
+      padding: 28px 32px 48px;
+      max-width: 784px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 36px;
+      color: var(--fx-on-surface);
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step.is-done .step-num {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+    }
+
+    .step.is-current .step-num {
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+    }
+
+    .step.is-future .step-num {
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      color: var(--fx-on-surface-variant);
+    }
+
+    .step-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fx-on-surface);
+      white-space: nowrap;
+    }
+
+    .step.is-future .step-label {
+      font-weight: 500;
+      color: var(--fx-on-surface-variant);
+    }
+
+    .step-connector {
+      flex: 1;
+      height: 2px;
+      background-color: var(--fx-outline-variant);
+    }
+
+    .step-connector.is-done {
+      background-color: var(--fx-primary);
+    }
+
+    /* Form Card */
+    .form-card {
+      max-width: 720px;
+      width: 100%;
+      background-color: var(--fx-surface-low);
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--fx-on-surface);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--fx-outline-variant);
+    }
+
+    /* Condition Checklist */
+    .condition-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .condition-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 8px;
+      background-color: var(--fx-surface-lowest);
+    }
+
+    .condition-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fx-on-surface);
+    }
+
+    .chip-pair {
+      display: inline-flex;
+      gap: 8px;
+    }
+
+    .status-chip {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--fx-outline);
+      background-color: var(--fx-surface-lowest);
+      color: var(--fx-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .status-chip.is-selected {
+      background-color: var(--fx-primary-container);
+      color: var(--fx-on-primary-container);
+      border-color: var(--fx-primary-container);
+    }
+
+    /* Accessories checkboxes */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .check-card {
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--fx-outline-variant);
+      border-radius: 8px;
+      background-color: var(--fx-surface-lowest);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fx-on-surface);
+      cursor: pointer;
+    }
+
+    .check-card input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--fx-primary);
+    }
+
+    /* Photo upload area */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .photo-slot {
+      height: 112px;
+      border: 1.5px dashed var(--fx-outline);
+      border-radius: 10px;
+      background-color: var(--fx-surface-lowest);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--fx-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .textarea-field {
+      width: 100%;
+      background-color: var(--fx-surface-lowest);
+      border: 1.5px solid var(--fx-outline);
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 84px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--fx-on-surface);
+      resize: vertical;
+      outline: none;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--fx-outline-variant);
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-outlined {
+      background-color: var(--fx-surface-lowest);
+      color: var(--fx-primary);
+      border: 1.5px solid var(--fx-outline);
+    }
+
+    .btn-filled {
+      background-color: var(--fx-primary);
+      color: var(--fx-on-primary);
+      border: none;
+    }
+  </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}.nav-rail{height:auto!important;align-self:stretch;min-height:1024px}</style>
+<style>
+    .bar-tools { display: flex; align-items: center; flex: none; }
+    .top-bar > .bar-tools { margin-left: auto; }
+    .theme-toggle { width: 40px; height: 48px; flex: none; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-toggle .material-symbols-outlined { font-size: 22px; }
+    .form-panel .bar-tools { position: absolute; top: 20px; right: 24px; color: var(--fx-on-surface-variant); }
+    .form-panel .lang-toggle { position: static; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="nav-rail" aria-label="Navegación principal">
+      <div class="shop-monogram" aria-label="Taller Electro Lima">TE</div>
+
+      <nav class="rail-items">
+        <button type="button" class="rail-item">
+          <span class="rail-icon-pill">
+            <span class="material-symbols-outlined">assignment</span>
+          </span>
+          <span>Órdenes</span>
+        </button>
+        <button type="button" class="rail-item is-selected" aria-current="page">
+          <span class="rail-icon-pill">
+            <span class="material-symbols-outlined filled">add_circle</span>
+          </span>
+          <span>Nueva orden</span>
+        </button>
+        <button type="button" class="rail-item">
+          <span class="rail-icon-pill">
+            <span class="material-symbols-outlined">settings</span>
+          </span>
+          <span>Configuración</span>
+        </button>
+        <button type="button" class="rail-item">
+          <span class="rail-icon-pill">
+            <span class="material-symbols-outlined">badge</span>
+          </span>
+          <span>Personal</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div class="search-box">
+          <span class="material-symbols-outlined">search</span>
+          <input type="search" placeholder="Buscar por código, cliente o teléfono" aria-label="Buscar por código, cliente o teléfono">
+        </div>
+
+        <div class="top-bar-right">
+          <div class="bar-tools"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro"><span class="material-symbols-outlined">dark_mode</span></button><button type="button" class="lang-toggle" aria-label="Cambiar idioma">
+            <span class="is-active">ES</span>
+            <span>|</span>
+            <span>EN</span>
+          </button></div>
+
+          <div class="user-chip">
+            <div class="avatar-circle" aria-hidden="true">JH</div>
+            <span class="user-name">Jorge Huamán</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <h1 class="page-title">Nueva orden</h1>
+
+        <!-- Horizontal Stepper -->
+        <ol class="stepper" aria-label="Pasos de nueva orden">
+          <li class="step is-done">
+            <span class="step-num">
+              <span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+            </span>
+            <span class="step-label">Cliente y equipo</span>
+          </li>
+          <span class="step-connector is-done" aria-hidden="true"></span>
+          <li class="step is-current" aria-current="step">
+            <span class="step-num">2</span>
+            <span class="step-label">Estado de ingreso</span>
+          </li>
+          <span class="step-connector" aria-hidden="true"></span>
+          <li class="step is-future">
+            <span class="step-num">3</span>
+            <span class="step-label">Confirmación</span>
+          </li>
+        </ol>
+
+        <!-- Centered Form Card (max 720px) -->
+        <form class="form-card">
+          <!-- Checklist of conditions -->
+          <section class="form-section" aria-label="Condición física del equipo">
+            <h2 class="section-title">Condición física</h2>
+            <div class="condition-list">
+              <div class="condition-row">
+                <span class="condition-name">Pantalla</span>
+                <div class="chip-pair">
+                  <button type="button" class="status-chip">OK</button>
+                  <button type="button" class="status-chip is-selected">Con daño</button>
+                </div>
+              </div>
+              <div class="condition-row">
+                <span class="condition-name">Carcasa</span>
+                <div class="chip-pair">
+                  <button type="button" class="status-chip is-selected">OK</button>
+                  <button type="button" class="status-chip">Con daño</button>
+                </div>
+              </div>
+              <div class="condition-row">
+                <span class="condition-name">Botones</span>
+                <div class="chip-pair">
+                  <button type="button" class="status-chip is-selected">OK</button>
+                  <button type="button" class="status-chip">Con daño</button>
+                </div>
+              </div>
+              <div class="condition-row">
+                <span class="condition-name">Cámara</span>
+                <div class="chip-pair">
+                  <button type="button" class="status-chip is-selected">OK</button>
+                  <button type="button" class="status-chip">Con daño</button>
+                </div>
+              </div>
+              <div class="condition-row">
+                <span class="condition-name">Carga</span>
+                <div class="chip-pair">
+                  <button type="button" class="status-chip">OK</button>
+                  <button type="button" class="status-chip is-selected">Con daño</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Accessories -->
+          <section class="form-section" aria-label="Accesorios recibidos">
+            <h2 class="section-title">Accesorios</h2>
+            <div class="checkbox-grid">
+              <label class="check-card">
+                <input type="checkbox">
+                <span>Cargador</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" checked>
+                <span>Funda</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox">
+                <span>Chip</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox">
+                <span>Tarjeta de memoria</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Photo upload area -->
+          <section class="form-section" aria-label="Fotos de ingreso">
+            <h2 class="section-title">Fotos de ingreso <span style="font-weight:400;font-size:14px;color:var(--fx-on-surface-variant)">(hasta 6)</span></h2>
+            <div class="photo-grid">
+              <button type="button" class="photo-slot">
+                <span class="material-symbols-outlined">add_a_photo</span>
+                <span>Foto 1</span>
+              </button>
+              <button type="button" class="photo-slot">
+                <span class="material-symbols-outlined">add_a_photo</span>
+                <span>Foto 2</span>
+              </button>
+              <button type="button" class="photo-slot">
+                <span class="material-symbols-outlined">add_a_photo</span>
+                <span>Foto 3</span>
+              </button><button type="button" class="photo-slot">
+                <span class="material-symbols-outlined">add_a_photo</span>
+                <span>Foto 4</span>
+              </button><button type="button" class="photo-slot">
+                <span class="material-symbols-outlined">add_a_photo</span>
+                <span>Foto 5</span>
+              </button><button type="button" class="photo-slot">
+                <span class="material-symbols-outlined">add_a_photo</span>
+                <span>Foto 6</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Notes -->
+          <section class="form-section" aria-label="Notas de ingreso">
+            <label class="section-title" for="notasIngreso" style="border-bottom: none; padding-bottom: 0;">
+              Notas <span style="font-weight: 400; color: var(--fx-on-surface-variant); font-size: 14px;">(opcional)</span>
+            </label>
+            <textarea id="notasIngreso" class="textarea-field" placeholder="Observaciones adicionales al recibir el equipo">Rayones leves en la parte superior de la pantalla. Ingresa encendido.</textarea>
+          </section>
+
+          <!-- Footer -->
+          <div class="card-footer">
+            <button type="button" class="btn btn-outlined">
+              <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
+              Atrás
+            </button>
+            <button type="button" class="btn btn-filled">
+              Siguiente
+              <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

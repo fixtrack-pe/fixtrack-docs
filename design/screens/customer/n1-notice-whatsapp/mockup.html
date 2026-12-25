@@ -1,0 +1,643 @@
+<!DOCTYPE html><html lang="es-PE"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N1a – Notificación WhatsApp (Mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <style data-stitch-css-vh="27bd82c04b193725===
+    :root {
+      --wa-bg: #EFEAE2;
+      --wa-header: #FFFFFF;
+      --wa-border: #E2E5E7;
+      --wa-text-primary: #111B21;
+      --wa-text-secondary: #54656F;
+      --wa-text-muted: #667781;
+      --wa-bubble-green: #D9FDD3;
+      --wa-bubble-border: #C5E8BF;
+      --wa-verified: #25D366;
+      --wa-green-solid: #00A884;
+      --wa-link: #027EB5;
+      --wa-notice-bg: #FFEECD;
+      --wa-notice-text: #54411C;
+      --wa-composer-bg: #F0F2F5;
+      --ft-accent: #2DD4BF;
+      --ft-on-accent: #00201C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #E5E9EA;
+      color: var(--wa-text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--wa-bg);
+      background-image: radial-gradient(rgba(17, 27, 33, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .material-symbols-outlined.filled {
+      font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 500, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+    }
+
+    /* WhatsApp Chat Header */
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 6px 8px 4px;
+      background-color: var(--wa-header);
+      border-bottom: 1px solid var(--wa-border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--wa-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .shop-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background-color: var(--ft-accent);
+      color: var(--ft-on-accent);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-info {
+      flex: 1;
+      min-width: 0;
+      margin-left: 4px;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .header-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--wa-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .verified-icon {
+      font-size: 17px;
+      color: var(--wa-verified);
+      flex-shrink: 0;
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      color: var(--wa-text-secondary);
+    }
+
+    /* Chat Body */
+    .chat-body {
+      flex: 1;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .date-pill {
+      align-self: center;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 1px rgba(11, 20, 26, 0.1);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--wa-text-secondary);
+      letter-spacing: 0.3px;
+    }
+
+    .notice-pill {
+      align-self: center;
+      background-color: var(--wa-notice-bg);
+      box-shadow: 0 1px 1px rgba(11, 20, 26, 0.08);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 11px;
+      color: var(--wa-notice-text);
+      text-align: center;
+      max-width: 92%;
+    }
+
+    /* Message Bubbles */
+    .bubble-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 88%;
+    }
+
+    .bubble {
+      background-color: var(--wa-bubble-green);
+      border: 1px solid var(--wa-bubble-border);
+      box-shadow: 0 1px 1.5px rgba(11, 20, 26, 0.12);
+      border-radius: 0 12px 12px 12px;
+      padding: 10px 14px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .bubble-text {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--wa-text-primary);
+    }
+
+    .bubble-link {
+      font-family: &#39;JetBrains Mono&#39;, monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--wa-link);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .bubble-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--wa-text-muted);
+    }
+
+    /* Quick Action Button attached to Message 2 */
+    .bubble-cta {
+      margin-top: 4px;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--wa-border);
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 1.5px rgba(11, 20, 26, 0.1);
+      color: var(--wa-link);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 0 14px;
+    }
+
+    .bubble-cta .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    /* Bottom Composer Bar */
+    .composer-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background-color: var(--wa-composer-bg);
+      border-top: 1px solid var(--wa-border);
+    }
+
+    .composer-input {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 24px;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 1px rgba(11, 20, 26, 0.08);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--wa-text-muted);
+    }
+
+    .mic-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--wa-green-solid);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(11, 20, 26, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+  ">
+    :root {
+      --wa-bg: #EFEAE2;
+      --wa-header: #FFFFFF;
+      --wa-border: #E2E5E7;
+      --wa-text-primary: #111B21;
+      --wa-text-secondary: #54656F;
+      --wa-text-muted: #667781;
+      --wa-bubble-green: #D9FDD3;
+      --wa-bubble-border: #C5E8BF;
+      --wa-verified: #25D366;
+      --wa-green-solid: #00A884;
+      --wa-link: #027EB5;
+      --wa-notice-bg: #FFEECD;
+      --wa-notice-text: #54411C;
+      --wa-composer-bg: #F0F2F5;
+      --ft-accent: #2DD4BF;
+      --ft-on-accent: #00201C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #E5E9EA;
+      color: var(--wa-text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 884px;
+      background-color: var(--wa-bg);
+      background-image: radial-gradient(rgba(17, 27, 33, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+
+    /* WhatsApp Chat Header */
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 6px 8px 4px;
+      background-color: var(--wa-header);
+      border-bottom: 1px solid var(--wa-border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--wa-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .shop-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background-color: var(--ft-accent);
+      color: var(--ft-on-accent);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-info {
+      flex: 1;
+      min-width: 0;
+      margin-left: 4px;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .header-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--wa-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .verified-icon {
+      font-size: 17px;
+      color: var(--wa-verified);
+      flex-shrink: 0;
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      color: var(--wa-text-secondary);
+    }
+
+    /* Chat Body */
+    .chat-body {
+      flex: 1;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .date-pill {
+      align-self: center;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 1px rgba(11, 20, 26, 0.1);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--wa-text-secondary);
+      letter-spacing: 0.3px;
+    }
+
+    .notice-pill {
+      align-self: center;
+      background-color: var(--wa-notice-bg);
+      box-shadow: 0 1px 1px rgba(11, 20, 26, 0.08);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 11px;
+      color: var(--wa-notice-text);
+      text-align: center;
+      max-width: 92%;
+    }
+
+    /* Message Bubbles */
+    .bubble-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 88%;
+    }
+
+    .bubble {
+      background-color: var(--wa-bubble-green);
+      border: 1px solid var(--wa-bubble-border);
+      box-shadow: 0 1px 1.5px rgba(11, 20, 26, 0.12);
+      border-radius: 0 12px 12px 12px;
+      padding: 10px 14px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .bubble-text {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--wa-text-primary);
+    }
+
+    .bubble-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--wa-link);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .bubble-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--wa-text-muted);
+    }
+
+    /* Quick Action Button attached to Message 2 */
+    .bubble-cta {
+      margin-top: 4px;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--wa-border);
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 1.5px rgba(11, 20, 26, 0.1);
+      color: var(--wa-link);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 0 14px;
+    }
+
+    .bubble-cta .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    /* Bottom Composer Bar */
+    .composer-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background-color: var(--wa-composer-bg);
+      border-top: 1px solid var(--wa-border);
+    }
+
+    .composer-input {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 24px;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 1px rgba(11, 20, 26, 0.08);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--wa-text-muted);
+    }
+
+    .mic-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--wa-green-solid);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(11, 20, 26, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+  </style>
+<style>::placeholder{color:var(--fx-on-surface-variant)!important;opacity:1}.status-chip.is-progress{background-color:var(--fx-primary-container);color:var(--fx-on-primary-container)}</style>
+</head>
+<body>
+  <div class="screen">
+    <!-- WhatsApp Top Bar -->
+    <header class="chat-header">
+      <button type="button" class="icon-btn" aria-label="Volver">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+
+      <div class="shop-avatar" aria-label="Logo de FixTrack" style="background-color:#FFFFFF"><svg viewBox="-3 -3 98 124" width="22" height="28" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"><path stroke="#D97706" d="M32 98 V74 A5 5 0 0 1 37 69 H62"/><path stroke="#006B5F" d="M16 52 V34 A18 18 0 0 1 34 16 H76"/><path stroke="#006B5F" d="M32 44 V38 A5 5 0 0 1 37 33 H76"/><path stroke="#006B5F" d="M16 94 V70 A18 18 0 0 1 34 52 H65"/></g><circle cx="76" cy="24.5" r="12.5" fill="#006B5F"/><circle cx="65" cy="60.5" r="12.5" fill="#006B5F"/><circle cx="24" cy="102" r="13" fill="#D97706"/></svg></div>
+
+      <div class="header-info">
+        <div class="header-title-row">
+          <span class="header-name">FixTrack</span>
+        </div>
+        <div class="header-subtitle">Cuenta de empresa</div>
+      </div>
+
+      <button type="button" class="icon-btn" aria-label="Llamar">
+        <span class="material-symbols-outlined">call</span>
+      </button>
+      <button type="button" class="icon-btn" aria-label="Más opciones">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
+    </header>
+
+    <!-- Chat Thread -->
+    <main class="chat-body" aria-label="Mensajes de FixTrack para Lucía">
+      <div class="notice-pill">
+        FixTrack te envía los avisos de tu taller. Responde STOP para dejar de recibirlos.
+      </div>
+
+      <div class="date-pill">18 DIC 2026</div>
+
+      <!-- Message 1 -->
+      <div class="bubble-wrap">
+        <div class="bubble">
+          <p class="bubble-text">
+            Hola Lucía, <strong>Taller Electro Lima</strong> recibió tu Samsung Galaxy A54. Sigue tu reparación aquí:
+            <span class="bubble-link">fixtrack.pe/t/7K2M-9QXA-C4RB1</span>
+          </p>
+          <div class="bubble-footer">
+            <span>10:15 a. m.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Message 2 -->
+      <div class="date-pill">19 DIC 2026</div>
+<div class="bubble-wrap">
+        <div class="bubble">
+          <p class="bubble-text">
+            <strong>Taller Electro Lima</strong> te envió un presupuesto de <strong>S/ 180.00</strong>. Revísalo y apruébalo aquí.
+          </p>
+          <div class="bubble-footer">
+            <span>11:00 a. m.</span>
+          </div>
+        </div>
+        <button type="button" class="bubble-cta">
+          <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+          <span>Ver presupuesto</span>
+        </button>
+      </div>
+
+      <div class="date-pill">HOY</div>
+
+      <!-- Message 3 -->
+      <div class="bubble-wrap">
+        <div class="bubble">
+          <p class="bubble-text">
+            ¡Tu equipo está listo para recoger en <strong>Taller Electro Lima</strong>! Horario: lunes a sábado, 9:00 a. m. a 7:00 p. m. Tienes 15 días para recogerlo.
+          </p>
+          <div class="bubble-footer">
+            <span>4:10 p. m.</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Input Bar -->
+    <footer class="composer-bar">
+      <div class="composer-input">
+        <span>Escribe un mensaje</span>
+        <span class="material-symbols-outlined" aria-hidden="true">attach_file</span>
+      </div>
+      <button type="button" class="mic-btn" aria-label="Nota de voz">
+        <span class="material-symbols-outlined">mic</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

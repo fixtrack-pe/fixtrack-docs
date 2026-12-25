@@ -1,0 +1,20 @@
+{
+  "name": "fixtrack-docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "FixTrack project report (in Spanish) and its PDF export tooling.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "export": "node tools/export/export.mjs"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0",
+    "markdown-it": "15.1.0",
+    "markdown-it-anchor": "10.1.0",
+    "pagedjs-cli": "0.4.3"
+  }
+}

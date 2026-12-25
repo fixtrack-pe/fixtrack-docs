@@ -1,0 +1,10 @@
+node_modules/
+build/
+.DS_Store
+Thumbs.db
+~$*
+# Files that the local tools of diagrams/ create
+diagrams/structurizr/workspace.json
+diagrams/structurizr/.structurizr/
+__pycache__/
+.pytest_cache/

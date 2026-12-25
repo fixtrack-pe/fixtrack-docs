@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo FixTrack</title>
+<meta name="claude:search" content="Prototipo navegable de FixTrack, una plataforma para talleres de reparación de celulares y laptops. Se recorren las pantallas tocando sus botones, como en la aplicación real: el flujo del cliente que sigue su reparación y aprueba el presupuesto, y el flujo del taller que registra una orden. Pantallas en un marco de celular o de escritorio sobre fondo oscuro.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E1513;--card:#1A211F;--hi:#252B2A;--ink:#DDE4E1;--muted:#BBCAC5;--line:#3C4946;--tq:#2DD4BF;--tq2:#57F1DB;--am:#FFAD3A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tq2);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px clamp(16px,3vw,32px);border-bottom:1px solid var(--line)}
+.top img{height:30px}
+.top h1{font-size:17px;font-weight:600;margin:0;color:var(--muted)}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 60px)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+aside{padding:20px;border-right:1px solid var(--line)}
+@media(max-width:900px){aside{border-right:0;border-bottom:1px solid var(--line)}}
+aside h2{font-size:13px;font-weight:600;color:var(--muted);margin:18px 0 8px}
+.flow{display:flex;flex-direction:column;gap:4px}
+.flow button{display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;min-height:44px;cursor:pointer;font-size:15px}
+.flow button:hover{background:var(--hi)}
+.flow button.on{background:rgba(45,212,191,.14);color:var(--tq2)}
+.flow b{flex:none;width:44px;font:600 12px/1 Inter;color:var(--muted)}
+.flow button.on b{color:var(--tq2)}
+.note{font-size:14px;color:var(--muted);margin:0 0 4px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 12px 40px}
+#frame{width:100%;display:flex;justify-content:center}
+.cur{font-size:14px;color:var(--muted)}
+.cur strong{color:var(--ink)}
+.phone{width:414px;max-width:100%;border:12px solid #252B2A;border-radius:44px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.phone iframe{display:block;width:390px;height:780px;border:0;max-width:100%}
+.desk{width:100%;max-width:1180px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.desk .bar{height:30px;background:#252B2A;display:flex;align-items:center;gap:6px;padding:0 12px}
+.desk .bar i{width:9px;height:9px;border-radius:50%;background:#3C4946}
+.desk .vp{position:relative;overflow:hidden}
+.desk iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.tip{font-size:13px;color:var(--muted);text-align:center;max-width:520px}
+</style>
+<header class="top">
+  <img src="assets/fixtrack-logo-horizontal-dark.svg" alt="FixTrack">
+  <h1>Prototipo navegable</h1>
+</header>
+<div class="wrap">
+  <aside>
+    <p class="note">Elige un flujo y toca los botones de cada pantalla para avanzar. Datos de ejemplo.</p>
+    <div id="flows"></div>
+  </aside>
+  <main class="stage">
+    <div class="cur" id="cur"></div>
+    <div id="frame"></div>
+    <p class="tip">Si tocas fuera de un elemento interactivo, se resaltan en turquesa las zonas que puedes tocar.</p>
+  </main>
+</div>
+<script>
+{
+const S={"l1": ["Landing page", "d", "L1"], "l1m": ["Landing en celular", "m", "L1"], "a1": ["Registro del taller", "d", "A1"], "a12": ["Registro: tu cuenta", "d", "A1-2"], "a2": ["Inicio de sesión", "d", "A2"], "a2r1": ["Recuperar contraseña", "d", "A2-r1"], "a2r2": ["Nueva contraseña", "d", "A2-r2"], "a3": ["Órdenes", "d", "A3"], "a3l": ["Órdenes cargando", "d", "A3"], "a3e": ["Sin órdenes todavía", "d", "A3e"], "a3m": ["Órdenes en celular", "m", "A3"], "a41": ["Nueva orden: cliente y equipo", "d", "A4.1"], "a42": ["Nueva orden: estado de ingreso", "d", "A4.2"], "a43": ["Nueva orden: confirmación", "d", "A4.3"], "a41m": ["Nueva orden en celular: cliente y equipo", "m", "A4.1"], "a42m": ["Nueva orden en celular: estado de ingreso", "m", "A4.2"], "a43m": ["Nueva orden en celular: confirmación", "m", "A4.3"], "a5": ["Orden esperando aprobación", "d", "A5"], "a5r": ["Orden en reparación", "d", "A5"], "a5l": ["Orden lista para recoger", "d", "A5"], "a5n": ["Menú de acciones", "d", "A5"], "a5m": ["Detalle en celular", "m", "A5"], "a5d1": ["Cambiar estado", "d", "A5"], "a5d2": ["Registrar entrega", "d", "A5"], "a5d3": ["Aprobación presencial", "d", "A5"], "a5d4": ["Regenerar código", "d", "A5"], "a5d5": ["Auditoría", "d", "A5"], "a6": ["Diagnóstico y presupuesto", "d", "A6"], "a6e": ["Presupuesto vencido", "d", "A6e"], "a7": ["Configuración: perfil", "d", "A7"], "a7p": ["Configuración: plazos y avisos", "d", "A7"], "a7i": ["Configuración: idioma", "d", "A7"], "a8": ["Personal", "d", "A8"], "n1a": ["Aviso por WhatsApp", "m", "N1a"], "n1b": ["Aviso por correo", "m", "N1b"], "c1": ["Página del taller y consulta", "m", "C1"], "c2l": ["Seguimiento cargando", "m", "C2"], "c2a": ["Presupuesto por responder", "m", "C2"], "c2": ["Seguimiento de la orden", "m", "C2"], "c2r": ["Listo para recoger", "m", "C2"], "c2d": ["Por devolver", "m", "C2"], "c2e": ["Equipo entregado y garantía", "m", "C2"], "c3": ["Aprobar presupuesto", "m", "C3"], "c3x": ["Presupuesto con repuesto alternativo", "m", "C3"], "c3b": ["Confirmar rechazo", "m", "C3b"], "c3c": ["Presupuesto aprobado", "m", "C3c"], "c3d": ["Presupuesto en solo lectura", "m", "C3"], "c4a": ["Crear cuenta", "m", "C4"], "c4b": ["Mis reparaciones", "m", "C4"], "a5rec": ["Orden recibida", "d", "A5"], "a5dia": ["Orden en diagnóstico", "d", "A5"], "a5dev": ["Orden por devolver", "d", "A5"], "a5pl": ["Equipo que nadie recogió", "d", "A5"], "a5e": ["Orden entregada", "d", "A5"], "a5g": ["Reingreso por garantía", "d", "A5"], "a5rg": ["Reingreso en reparación", "d", "A5"], "a6g": ["Reingreso no cubierto: presupuesto", "d", "A6"], "c3g": ["Reingreso no cubierto: vista del cliente", "m", "C3"], "c2v": ["Seguimiento con presupuesto vencido", "m", "C2"], "a5mr": ["Orden recibida en celular", "m", "A5"], "a5d6": ["El cliente desiste", "d", "A5"], "a5d7": ["Registrar devolución", "d", "A5"], "a5d8": ["Marcar como abandonado", "d", "A5"], "a5d9": ["Registrar reingreso", "d", "A5"], "a8l": ["Personal: lista y acciones", "d", "A8"], "a8x": ["Desactivar cuenta", "d", "A8"], "c1n": ["Taller no encontrado", "m", "C1"], "c3v": ["Presupuesto vencido", "m", "C3"], "c3r": ["Presupuesto rechazado", "m", "C3"], "c4v": ["Verificar el correo", "m", "C4"], "c4e": ["Mis reparaciones sin órdenes", "m", "C4"], "c4l": ["Confirmar código para vincular", "m", "C4"], "c4i": ["Inicio de sesión del cliente", "m", "C4"], "c4m": ["Mi cuenta", "m", "C4"], "a8i": ["Aceptar la invitación", "d", "A8"], "a5d10": ["Corregir datos del cliente", "d", "A5"], "a5d11": ["Registrar una llamada", "d", "A5"], "a7c": ["Menú de mi cuenta", "d", "A7"], "a7cp": ["Cambiar mi contraseña", "d", "A7"]};
+const F=[["Cliente: aviso, aprobación y entrega", ["n1a", "c2a", "c3", "c3b", "c2d", "c3r", "c3c", "c2", "c3d", "n1b", "c2r", "c2e"]], ["Cliente: consulta y casos especiales", ["c1", "c1n", "c2l", "c3x", "c3v", "c2v"]], ["Cliente: su cuenta", ["c4a", "c4v", "c4i", "c4e", "c4l", "c4b", "c4m"]], ["Taller: de la landing a la primera orden", ["l1", "a1", "a12", "a2", "a2r1", "a2r2", "a3e", "a41", "a42", "a43"]], ["Taller: del ingreso al presupuesto", ["a5rec", "a5dia", "a5d6", "a6", "a6e"]], ["Taller: aprobar, reparar y entregar", ["a3l", "a3", "a5", "a5n", "a5d10", "a5d3", "a5d4", "a5d5", "a5r", "a5d1", "a5l", "a5d2", "a5e"]], ["Taller: devolución, abandono y garantía", ["a5dev", "a5d7", "a5pl", "a5d11", "a5d8", "a5d9", "a5g", "a5rg", "a6g", "c3g"]], ["Taller: en celular", ["l1m", "a3m", "a41m", "a42m", "a43m", "a5mr", "a5m"]], ["Taller: configuración y personal", ["a7", "a7p", "a7i", "a7c", "a7cp", "a8l", "a8", "a8i", "a8x"]]];
+const code=k=>S[k][2];
+document.getElementById('flows').innerHTML=F.map(([t,ks])=>`<h2>${t}</h2><div class="flow">`+ks.map(k=>`<button data-k="${k}"><b>${code(k)}</b>${S[k][0]}</button>`).join('')+'</div>').join('');
+const fr=document.getElementById('frame'),cur=document.getElementById('cur');
+let kind='',ifr=null,theme='';
+function fit(){ if(kind!=='d'||!ifr) return; const vp=fr.querySelector('.vp'); const w=vp.clientWidth; const s=w/1440; ifr.style.transform=`scale(${s})`; vp.style.height=(900*s)+'px'; }
+const ro=new ResizeObserver(fit);
+function show(k){
+  const t=S[k][1];
+  if(t!==kind){
+    kind=t;
+    fr.innerHTML=t==='m'?`<div class="phone"><iframe name="${theme}" title="Pantalla del prototipo"></iframe></div>`:`<div class="desk"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><iframe name="${theme}" title="Pantalla del prototipo"></iframe></div></div>`;
+    ifr=fr.querySelector('iframe');
+    if(t==='d'){ro.observe(fr.querySelector('.vp'));}
+  }
+  ifr.src='pages/'+k+'.html'; mark(k); fit();
+}
+function mark(k){
+  cur.innerHTML=`<strong>${code(k)}</strong> · ${S[k][0]}`;
+  document.querySelectorAll('.flow button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  try{history.replaceState(null,'','#'+k)}catch(e){}
+}
+document.querySelector('aside').addEventListener('click',e=>{const b=e.target.closest('button[data-k]'); if(b) show(b.dataset.k);});
+// Las pantallas avisan cuál es y en qué modo está, para que funcione también al abrir el archivo sin servidor.
+addEventListener('message',e=>{
+  if(!ifr||e.source!==ifr.contentWindow||!e.data) return;
+  const {page:m,theme:t}=e.data;
+  if(t==='fx-dark'||t==='fx-light') theme=t;
+  if(m&&Object.hasOwn(S,m)){ if(S[m][1]!==kind) show(m); else mark(m); }
+});
+const h=location.hash.slice(1);
+show(S[h]?h:'n1a');
+}
+</script>
+</body>
+</html>

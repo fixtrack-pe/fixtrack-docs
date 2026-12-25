@@ -1,0 +1,88 @@
+/* Print stylesheet for the FixTrack report (Paged.js). Palette A "Taller confiable". */
+:root {
+  --primary: #006B5F;
+  --primary-soft: #E6F4F1;
+  --accent: #D97706;
+  --text: #1A211F;
+  --muted: #5B6662;
+  --line: #DCE4E1;
+}
+
+@page {
+  size: A4;
+  margin: 22mm 18mm 20mm 18mm;
+  @bottom-left { content: "FixTrack · " string(chapter); font: 8pt Inter, sans-serif; color: var(--muted); }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Inter, sans-serif; color: var(--muted); }
+}
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+@page toc { @bottom-left { content: "FixTrack · Contenido"; } }
+
+html { font-family: Inter, "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: var(--text); line-height: 1.45; }
+body { margin: 0; }
+
+/* Cover */
+.cover { page: cover; height: 297mm; padding: 45mm 25mm; box-sizing: border-box; background: #0E1513; color: #DDE4E1; break-after: page; }
+.cover-logo { height: 56px; }
+.cover-title { font-size: 30pt; color: #57F1DB; margin: 26mm 0 6mm; border: 0; }
+.cover-line { width: 60mm; height: 3px; background: #F59E0B; margin-bottom: 10mm; }
+.cover-meta { display: grid; grid-template-columns: 32mm 1fr; row-gap: 3mm; font-size: 11pt; margin: 0; }
+.cover-meta dt { font-weight: 700; color: #869490; }
+.cover-meta dd { margin: 0; }
+
+/* Table of contents: every heading level 1-3, with its page number */
+.toc { page: toc; break-after: page; }
+.toc-title { font-size: 18pt; color: var(--primary); margin: 0 0 6mm; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { margin: 1.6mm 0; border-bottom: 1px dotted var(--line); }
+.toc a { color: var(--text); text-decoration: none; display: block; }
+.toc a::after { content: target-counter(attr(href), page); float: right; color: var(--muted); }
+.toc-l1 { font-weight: 700; margin-top: 4mm !important; }
+.toc-l2 { padding-left: 7mm; }
+.toc-l3 { padding-left: 14mm; font-size: 9.5pt; }
+
+/* Chapters */
+.chapter { break-before: page; }
+h1 { string-set: chapter content(); font-size: 20pt; color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 2mm; margin: 0 0 6mm; }
+h2 { font-size: 14pt; color: var(--primary); margin: 8mm 0 3mm; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 5mm 0 2mm; break-after: avoid; }
+.intro { break-inside: avoid; }
+/* Story cards: the heading, its metadata line and its user story stay with the scenarios table */
+h4 { font-size: 10.5pt; margin: 5mm 0 1.5mm; break-after: avoid; }
+h4 + p, h4 + p + p { break-after: avoid; margin: 1mm 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: var(--primary); }
+blockquote { margin: 3mm 0; padding: 2mm 4mm; background: var(--primary-soft); border-left: 3px solid var(--primary); color: var(--muted); }
+blockquote p { margin: 0; }
+
+/* Tables never split a row; short tables stay on one page */
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 3mm 0 5mm; }
+th { background: var(--primary); color: #fff; text-align: left; padding: 2mm; }
+td { border-bottom: 1px solid var(--line); padding: 1.7mm 2mm; vertical-align: top; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+
+code { font-family: "Cascadia Code", Consolas, monospace; font-size: 8.5pt; background: #EFF5F2; padding: 0 1mm; border-radius: 2px; }
+pre { background: #F4FBF8; border: 1px solid var(--line); border-radius: 4px; padding: 3mm; font-size: 8pt; break-inside: avoid; white-space: pre-wrap; }
+pre code { background: none; padding: 0; }
+
+figure.figure { margin: 5mm 0; text-align: center; break-inside: avoid; }
+figure.figure img { max-width: 100%; max-height: 150mm; }
+figcaption { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+.lof { break-before: page; }
+.lof .toc-l2 { padding-left: 0; }
+figure.diagram img, img { max-width: 100%; }
+figure.diagram img { max-height: 110mm; width: auto; }
+figure.diagram { margin: 4mm 0; text-align: center; break-inside: avoid; }
+figure.figure img[src*="-wireframe.png"], figure.figure img[src*="-mockup.png"] { max-width: 150mm; }
+/* Landing captures are split in parts, side by side, so they can use the full width */
+figure.figure img[src*="-l1-"] { max-width: 100% !important; max-height: 160mm; }
+/* Desktop captures: tuned so that a wireframe and its mockup leave less empty space */
+figure.figure img[src*="-wireframe.png"]:not([src*="-l1-"]), figure.figure img[src*="-mockup.png"]:not([src*="-l1-"]) { max-height: 95mm; }
+figure.figure { margin: 3mm 0; }
+/* Software design diagrams (chapter 5) are dense: they may use almost the whole page */
+figure.figure img[src*="-sw-"] { max-width: 100%; max-height: 205mm; }
+figure.figure img[src*="-sw-es-agregados-"] { max-height: 104mm; }
+figure.figure img[src*="-sw-cls-"][src*="-servicios"] { max-height: 84mm; }
+figure.figure img[src*="-sw-er-mapa"] { max-height: 165mm; }
+/* Long class and column names wrap inside table cells */
+td code { overflow-wrap: break-word; }

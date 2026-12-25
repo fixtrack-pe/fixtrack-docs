@@ -30,7 +30,34 @@ flowchart LR
 
 ## 6.2 Definition of Ready y Definition of Done
 
-> Pendiente. Se completa en la rama `feature/chapter-06-implementation`.
+La **Definition of Ready** (definición de listo para empezar) evita comenzar una story que no se entiende. No es parte de la Guía Scrum; es un acuerdo de este proyecto. La **Definition of Done** (definición de terminado) sí lo es: describe la calidad que debe tener el incremento (S81).
+
+**Una story está lista para empezar cuando:**
+
+- tiene su texto «Como / quiero / para» y sus escenarios, sin dudas abiertas;
+- mide 5 story points o menos;
+- su pantalla está diseñada en el capítulo 4, si tiene una;
+- se sabe qué clases, tablas y endpoints toca (Anexo B);
+- las stories de las que depende están terminadas.
+
+**Una story está terminada cuando:**
+
+| Criterio | Cómo se comprueba |
+|---|---|
+| Todos sus escenarios funcionan | Una prueba automática por escenario; si no es posible, una prueba manual anotada en Jira |
+| El código es sano | Compilación, linters (revisores de estilo) y análisis estático sin errores (NF13) |
+| Está probada | Cobertura de al menos 80 % en Domain y Application (NF13) |
+| Respeta la arquitectura | Pasan las pruebas de límites entre capas y contexts (sección 5.6) |
+| Es segura | Sin secretos en el código ni dependencias con vulnerabilidades altas o críticas. Si lee o escribe datos de un taller, tiene su prueba cruzada (NF10) |
+| Se entiende en dos idiomas | Los textos nuevos están en español e inglés (NF09) |
+| Es accesible | Se usa con teclado y pasa axe, un revisor automático de accesibilidad, si tiene pantalla (NF01) |
+| Está revisada | El autor leyó todo el cambio y puede explicarlo |
+| Está integrada | Fusionada a `develop` y comprobada en la demo |
+| Está documentada | OpenAPI actualizado, y el informe también si cambió una decisión |
+
+*Tabla 6.2. Definition of Done de una story.*
+
+**Un sprint está terminado** cuando sus stories cumplen la tabla anterior y la demo funciona de principio a fin. **Un release está terminado** cuando, además, pasó la lista ASVS 5.0 nivel 2 y el escaneo con OWASP ZAP (NF11), se probó restaurar un respaldo (NF06) y tiene su etiqueta y sus notas de versión. NF06 y NF11 están en los Sprints 8 y 9; antes de ellos, cada release anota lo que todavía no puede comprobar.
 
 ## 6.3 GitFlow y convenciones
 

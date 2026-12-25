@@ -61,7 +61,23 @@ La **Definition of Ready** (definición de listo para empezar) evita comenzar un
 
 ## 6.3 GitFlow y convenciones
 
-> Pendiente. Se completa en la rama `feature/chapter-06-implementation`.
+GitFlow es un modelo de ramas de Vincent Driessen (S82). Separa el trabajo en curso de lo publicado, y sirve cuando el producto sale por versiones, como aquí.
+
+| Rama | Para qué sirve | Nace de | Se fusiona en |
+|---|---|---|---|
+| `main` | Solo versiones publicadas. Cada fusión lleva una etiqueta | — | — |
+| `develop` | Integra las stories terminadas. Se publica en la demo | `main` | — |
+| `feature/ft-29-create-repair-order` | Una story | `develop` | `develop` |
+| `release/0.1.0` | Preparar una versión: solo correcciones y notas | `develop` | `main` y `develop` |
+| `hotfix/0.1.1` | Corregir algo urgente ya publicado | `main` | `main` y `develop` |
+
+*Tabla 6.3. Ramas de cada repositorio.*
+
+**Commits.** Siguen Conventional Commits (S83): un tipo, el módulo entre paréntesis y qué cambia, en inglés. Por ejemplo, `feat(quotes): reject answers to expired quotes`. Los tipos son `feat`, `fix`, `test`, `refactor`, `docs`, `build`, `ci` y `chore`. Cada commit trata un solo tema y deja el proyecto compilando.
+
+**Pull requests.** Uno por story, con la clave de Jira, qué cambia y cómo se probó. Se fusiona con un *merge commit*, que conserva los commits de la rama. `main` y `develop` están protegidas: no aceptan push directo ni fusiones con el pipeline en rojo (S84). No se exige la aprobación de otra persona porque el autor trabaja solo y GitHub no permite aprobar un pull request propio; lo compensan la lectura completa del cambio y los controles automáticos.
+
+**Versiones.** Siguen Semantic Versioning (S85): mayor, menor y corrección. Mientras el número empieza en 0, el producto está en desarrollo y puede cambiar. Los repositorios de landing, frontend y API comparten el número, para saber qué versiones funcionan juntas. `fixtrack-docs` tiene su propia numeración.
 
 ## 6.4 Despliegue en Azure
 

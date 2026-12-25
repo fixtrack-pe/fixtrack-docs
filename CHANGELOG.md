@@ -46,6 +46,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `diagrams/`: C4 model in Structurizr, class diagram of each bounded context, and the database schema (29 tables) with 91 tests that name the stories they check.
 - Annex B: traceability of the 88 stories to components, classes, tables and tests. Annex A: sources S64–S80.
 - US41 Change password (FT-100, EP05, 2 SP, sprint 7); totals updated to 88 stories and 234 SP.
+- Chapter 6, Implementation & Delivery: path of a story, Definition of Ready and Done, GitFlow and conventions, Azure deployment, costs, sprint calendar with risks, and Sprint 0 (figures 190–193, tables 6.1–6.11).
+- ADR-12 (Gmail SMTP now, Resend with an own domain) and ADR-13 (scheduled jobs inside the API). Annex A: sources S81–S93.
+- C4 deployment views with the Azure regions of the project.
 - Seven new screens (section 4.6.25, figures 136–147): customer sign-in, account menus, staff invitation, correcting the contact data of a customer, registering a pickup call and changing the password. The Figma file and the prototype have 75 views. The heuristic evaluation adds findings 38–49 (table 4.8).
 
 ### Changed

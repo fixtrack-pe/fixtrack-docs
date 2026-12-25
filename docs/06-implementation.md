@@ -81,7 +81,110 @@ GitFlow es un modelo de ramas de Vincent Driessen (S82). Separa el trabajo en cu
 
 ## 6.4 Despliegue en Azure
 
-> Pendiente. Se completa en la rama `feature/chapter-06-implementation`.
+Todo FixTrack corre en Azure, con la suscripción para estudiantes del autor (sección 1.3).
+
+### 6.4.1 Dónde corre cada parte
+
+| Parte | Servicio | Región |
+|---|---|---|
+| Landing y aplicación web | Static Web Apps, plan Free | West US 2 |
+| API y trabajos programados | App Service en Linux, plan F1 o B1 | Chile Central |
+| Base de datos | PostgreSQL Flexible Server, B1ms | Chile Central |
+| Fotos, firmas y logos | Blob Storage | Chile Central |
+| Copia diaria | Blob Storage | West US 2 |
+| Secretos y monitoreo | Key Vault y Application Insights | Chile Central |
+
+*Tabla 6.4. Servicios de Azure y su región.*
+
+Azure for Students solo permite crear recursos en unas pocas regiones, distintas para cada suscripción (S86). La del proyecto admite cinco: Chile Central, Brazil South, Canada Central, West US 2 y West US 3. Se consultaron con Azure CLI el 24 de diciembre de 2026.
+
+- **Chile Central** es la más cercana a Lima. Ofrece los planes F1, B1 y B1ms. El API y la base de datos están juntos porque cada petición hace varias consultas.
+- **West US 2** es la única de las cinco que admite Static Web Apps (S87). La distancia no afecta: los archivos se reparten por todo el mundo (S87).
+- La copia diaria queda en otra región, para que una falla en Chile Central no se lleve también el respaldo.
+
+![Despliegue en Azure: navegador, Static Web Apps, App Service y servicios externos](../assets/images/fig-191-sw-c4-5a-acceso.png)
+
+*Figura 191. C4 despliegue: usuarios y servicios externos.*
+
+![Despliegue en Azure: API, base de datos, archivos, secretos, monitoreo y respaldo](../assets/images/fig-192-sw-c4-5b-datos.png)
+
+*Figura 192. C4 despliegue: datos, secretos y monitoreo.*
+
+### 6.4.2 Entornos
+
+| Entorno | Para qué | Dónde | Datos |
+|---|---|---|---|
+| Local | Programar y probar | PC del autor, con PostgreSQL 16 en Docker | Semilla ficticia (TS15) |
+| Demo | Mostrar cada sprint. Se publica con cada fusión a `develop` | Azure | Ficticios |
+| Producción | La versión publicada. Se publica con cada release en `main` | Azure | Ficticios, mientras no haya un taller real |
+
+*Tabla 6.5. Entornos.*
+
+Demo y producción comparten el plan de App Service y el servidor de base de datos para no duplicar el costo, pero tienen aplicaciones, bases de datos, usuarios y claves distintas. Antes de atender a un taller real, producción debe tener su propio servidor. En local, los correos no salen: los captura Mailpit, una bandeja de prueba.
+
+### 6.4.3 Integración y despliegue continuos
+
+La **integración continua** (CI) comprueba cada cambio; el **despliegue continuo** (CD) lo publica sin pasos manuales. Ambos usan GitHub Actions, gratis en repositorios públicos (S53).
+
+```mermaid
+flowchart LR
+    A["Comprobar"] --> B["Migrar"] --> C["Publicar"] --> D["Verificar"]
+    D -->|"falla"| E["Volver a la<br>versión anterior"]
+```
+
+*Figura 193. Pipeline de integración y despliegue.*
+
+1. **Comprobar.** Compila, corre las pruebas con un PostgreSQL real, mide la cobertura y busca vulnerabilidades y secretos (TS14, NF13).
+2. **Migrar.** Aplica las migraciones con un usuario de base de datos que solo tiene el pipeline. Una migración agrega primero y borra en un release posterior, para que la versión anterior siga funcionando.
+3. **Publicar.** Sube el mismo paquete que pasó las pruebas, con su número de versión.
+4. **Verificar.** Llama a `GET /api/v1/health`. Si no responde bien, vuelve a publicar el paquete anterior y avisa (TS17). El plan B1 no tiene *deployment slots*, que son copias para cambiar de versión sin corte, así que puede haber una interrupción breve.
+
+El pipeline entra a Azure con **OpenID Connect**: GitHub presenta un token de corta duración y Azure lo acepta solo si viene de este repositorio. Así no se guarda ninguna contraseña de Azure en GitHub (S88). Se usa una identidad administrada, que se crea dentro de la suscripción y no requiere permisos del directorio de la universidad.
+
+### 6.4.4 Secretos
+
+| Secreto | Dónde vive |
+|---|---|
+| Firma del JWT, claves de WhatsApp, correo y base de datos | Key Vault. El API los lee con su identidad administrada |
+| Secretos del entorno local | `user-secrets` de .NET, fuera del repositorio |
+| Identificadores de Azure para el pipeline | Secretos del entorno en GitHub |
+
+*Tabla 6.6. Dónde se guarda cada secreto.*
+
+Ninguno se escribe en el código, en Jira ni en una conversación con la IA. Si uno se filtra, se reemplaza de inmediato y se anota en la bitácora de incidentes (NF08); borrar el commit no basta, porque alguien pudo copiarlo.
+
+### 6.4.5 Trabajos programados
+
+Los trabajos vencen presupuestos, recuerdan recojos, anonimizan datos y envían la bandeja de salida (TS19, TS07). Corren dentro del API (ADR-13), y su comportamiento depende del plan:
+
+- **F1 (gratis):** la aplicación se detiene tras 20 minutos sin visitas (S71). Al despertar, revisa qué trabajos quedaron pendientes y los ejecuta. Un aviso puede salir tarde, pero no se pierde, porque está guardado en la base de datos.
+- **B1:** con *Always On* la aplicación no se detiene, y los trabajos corren a su hora.
+
+En ambos casos, un presupuesto vencido no se puede aprobar aunque el trabajo no haya corrido: la base de datos compara la fecha al recibir la respuesta. Si hubiera dos copias del API, un candado en PostgreSQL permite que solo una ejecute cada trabajo.
+
+### 6.4.6 Correo
+
+El correo sale por **Gmail SMTP** (ADR-12). SMTP es el protocolo estándar para enviar correo. Se usa una cuenta creada solo para FixTrack, con verificación en dos pasos y una *app password*, una clave que solo sirve para una aplicación. El límite es de 500 correos al día (S89), suficiente para la demo.
+
+Tiene dos limitaciones: los correos salen de una dirección de Gmail, no de FixTrack, y la aplicación no se entera si uno rebota. Cuando haya un dominio propio, se cambia a **Resend**, cuyo plan gratuito permite 3000 correos al mes y 100 al día; sin dominio verificado, Resend solo deja enviar al correo de la propia cuenta (S90). El cambio afecta a una clase, `EmailSender`, y a la configuración.
+
+### 6.4.7 Dominio y sesión
+
+Sin dominio propio, la aplicación y el API quedan en direcciones de Azure que el navegador considera sitios distintos. La cookie que renueva la sesión es `SameSite=Strict` (NF14), y el navegador no la envía entre sitios distintos (S91). La consecuencia es que **en la nube, sin dominio, hay que volver a ingresar al recargar la página o a los 15 minutos**. En local no ocurre.
+
+No se debilita la cookie para evitarlo. La solución es un dominio con dos subdominios, `app.` y `api.`, que cuentan como el mismo sitio. El plan F1 no admite dominios propios (S92), así que ambos cambios van juntos: **dominio y plan B1, a más tardar antes de v1.0.0**. En el informe se usa `fixtrack.pe` como ejemplo; el nombre final depende de su disponibilidad.
+
+### 6.4.8 Respaldo y recuperación
+
+| Falla | Qué se hace | Pérdida máxima |
+|---|---|---|
+| Se borra o daña un dato | Azure guarda respaldos automáticos y permite volver a un momento de los últimos 7 días (S71) | Minutos |
+| Se pierde el servidor o la región | Se restaura la copia diaria de West US 2 (NF06) | 24 horas |
+| Una versión sale mal | Se publica el paquete anterior; la base de datos no se revierte | Ninguna |
+
+*Tabla 6.7. Recuperación ante fallas.*
+
+La copia diaria la hace un flujo de GitHub Actions a las 03:00: abre el acceso a la base solo mientras copia, cifra el archivo y lo sube. Una tarea programada en GitHub puede retrasarse, y se desactiva en repositorios públicos sin actividad durante 60 días (S84). Por eso el monitoreo avisa si pasan más de 24 horas sin una copia nueva. Al terminar cada sprint, desde que exista NF06, se restaura una copia en un entorno limpio y se anota el resultado.
 
 ## 6.5 Costos
 
